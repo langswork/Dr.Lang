@@ -150,8 +150,10 @@
   /* 桌面打开时居中，不拉伸 */
   @media (min-width:900px){
     body{background:#f2f2ef}
-    .wrap{background:var(--paper);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
-    .topbar{position:sticky}
+    /* 只让正文那一列变成纸面卡片；顶栏里的 .wrap 必须保持原样，
+       否则它会被拉成 100vh 高、盖住整个页面（之前 Blank 就是这里） */
+    .topbar .wrap{background:transparent;min-height:0;box-shadow:none}
+    body > .wrap{background:var(--paper);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
   }
   @media (max-width:360px){
     .hero h1{font-size:29px}
