@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  /* 手机访问根链接 → 自动跳到竖屏版；电脑/投影保持横版。
+     想强制看横版，加 ?desktop=1 */
+  (function () {
+    var narrow = window.matchMedia('(max-width: 820px)').matches;
+    var forceDesktop = /(?:^|[?&])desktop=1(?:&|$)/.test(location.search);
+    if (narrow && !forceDesktop) location.replace('mobile.html');
+  })();
+</script>
 <title>五个商业模型速查 · PEST 五力 SWOT 4P 4C</title>
 <!-- GZ:FONTS:START · 字体由 guizang-design 字体清单生成；需要把字体内置进 HTML 时用 gz-fonts.mjs embed（卡片 skill 的 render.mjs 会自动内置） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1273,16 +1282,18 @@
     flex:1;
     display:flex;align-items:center
   }
-  .timeline-h::before{
-    content:"";position:absolute;
-    top:50%;left:5%;right:5%;height:1px;
+  .timeline-h::before{display:none}
+  /* 海面：一条极简的起伏线，替代原来的虚线轴 */
+  .timeline-h .tl-wave{
+    position:absolute;left:3%;right:3%;top:50%;
     transform:translateY(-50%);
-    background:repeating-linear-gradient(to right,currentColor 0 4px,transparent 4px 8px);
-    opacity:.35;pointer-events:none;z-index:0
+    width:94%;height:44px;
+    color:var(--ink);opacity:.42;
+    pointer-events:none;z-index:0
   }
   .timeline-h .tl-row{
     position:relative;width:100%;
-    display:grid;grid-template-columns:repeat(5,1fr);
+    display:grid;grid-template-columns:repeat(6,1fr);
     align-items:center
   }
   .timeline-h .th-node{
@@ -1298,22 +1309,22 @@
   .timeline-h .th-node.accent .dot{background:var(--accent)}
   .timeline-h .th-node .label{
     position:absolute;left:50%;transform:translateX(-50%);
-    width:13vw;text-align:center;
+    width:12.2vw;text-align:center;
     display:flex;flex-direction:column;gap:.4vh}
   .timeline-h .th-node.up .label{bottom:calc(50% + 22px)}
   .timeline-h .th-node.down .label{top:calc(50% + 22px)}
   .timeline-h .th-node .yr{
-    font-family:var(--mono);font-size:max(min(14px,1.944vh),.78vw);letter-spacing:.05em;
+    font-family:var(--mono);font-size:max(min(17px,2.32vh),1.0vw);letter-spacing:.05em;
     color:var(--text-helper);font-weight:500
   }
   .timeline-h .th-node.accent .yr{color:var(--accent-ink)}
   .timeline-h .th-node .name{
-    font-family:var(--sans);font-size:max(min(16px,2.222vh),min(1.05vw,1.867vh));font-weight:400;
+    font-family:var(--sans);font-size:max(min(21px,2.9vh),min(1.38vw,2.4vh));font-weight:500;
     color:var(--text-primary);line-height:1.2;letter-spacing:-.005em
   }
   .timeline-h .th-node.accent .name{color:var(--accent-ink)}
   .timeline-h .th-node .desc{
-    font-family:var(--sans),var(--sans-zh);font-size:max(min(16px,2.222vh),.84vw);
+    font-family:var(--sans),var(--sans-zh);font-size:max(min(18px,2.5vh),1.0vw);
     color:var(--text-secondary);font-weight:400;line-height:1.4
   }
 
@@ -1724,7 +1735,7 @@
     <canvas class="ascii-bg" aria-hidden="true"></canvas>
     <div class="chrome-min">
       <div class="l">五个商业模型 · FIVE FRAMEWORKS</div>
-      <div class="r">FIELD NOTE · 01 / 09</div>
+      <div class="r">FIELD NOTE · 01 / 10</div>
     </div>
 
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2.6vh">
@@ -1735,7 +1746,7 @@
       <div data-anim="bottom" style="display:grid;grid-template-rows:auto auto;gap:1.6vh;border-top:1px solid rgba(var(--accent-on-rgb),.25);padding-top:2vh">
         <div data-anim="lead" class="lead" style="max-width:54ch;color:rgba(var(--accent-on-rgb),.88)">缩写里的每个字母，就是一次提问——天要变吗、这行赚钱吗、我们能赢吗、怎么打、顾客怎么想。</div>
         <div style="display:flex;justify-content:space-between;align-items:end">
-          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.62)">PEST · 五力 · SWOT · 4P · 4C</div>
+          <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.62)">PEST · 五力 · SWOT → STP → 4P · 4C</div>
           <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.62)">→ swipe / arrow keys</div>
         </div>
       </div>
@@ -1748,16 +1759,20 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">一条主线 · THE CHAIN</div>
-      <div class="r">02 / 09</div>
+      <div class="r">02 / 10</div>
     </div>
 
     <div data-anim="line" style="display:flex;flex-direction:column;gap:1.8vh">
       <div class="t-cat accent">从看天到换位检验</div>
       <h2 class="h-xl-zh">一条线，看透五个模型</h2>
-      <p class="lead" style="color:var(--text-secondary);max-width:62ch">判断（PEST · 五力 · SWOT）之后是动作（4P · 4C），中间由 STP 定航线衔接。</p>
+      <p class="lead" style="color:var(--text-secondary);max-width:62ch">判断（PEST · 五力 · SWOT）给结论，STP 把它变成航线，4P · 4C 才是动作。</p>
     </div>
 
     <div class="timeline-h" style="margin-top:6vh">
+      <svg class="tl-wave" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,22.0 L20,25.3 L40,27.8 L60,28.9 L80,28.5 L100,26.6 L120,23.7 L140,20.3 L160,17.4 L180,15.5 L200,15.1 L220,16.2 L240,18.7 L260,22.0 L280,25.3 L300,27.8 L320,28.9 L340,28.5 L360,26.6 L380,23.7 L400,20.3 L420,17.4 L440,15.5 L460,15.1 L480,16.2 L500,18.7 L520,22.0 L540,25.3 L560,27.8 L580,28.9 L600,28.5 L620,26.6 L640,23.7 L660,20.3 L680,17.4 L700,15.5 L720,15.1 L740,16.2 L760,18.7 L780,22.0 L800,25.3 L820,27.8 L840,28.9 L860,28.5 L880,26.6 L900,23.7 L920,20.3 L940,17.4 L960,15.5 L980,15.1 L1000,16.2"
+              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="9 8" stroke-dashoffset="0"/>
+      </svg>
       <div class="tl-row">
         <div class="th-node up"><span class="dot"></span>
           <div class="label"><span class="yr">PEST</span><span class="name">看天</span><span class="desc">宏观环境</span></div>
@@ -1768,10 +1783,13 @@
         <div class="th-node up"><span class="dot"></span>
           <div class="label"><span class="yr">SWOT</span><span class="name">看船</span><span class="desc">企业自身</span></div>
         </div>
-        <div class="th-node down"><span class="dot"></span>
-          <div class="label"><span class="yr">4P</span><span class="name">怎么划</span><span class="desc">卖方动作</span></div>
+        <div class="th-node down accent"><span class="dot"></span>
+          <div class="label"><span class="yr">STP</span><span class="name">定航线</span><span class="desc">选客 · 占位</span></div>
         </div>
         <div class="th-node up"><span class="dot"></span>
+          <div class="label"><span class="yr">4P</span><span class="name">怎么划</span><span class="desc">卖方动作</span></div>
+        </div>
+        <div class="th-node down"><span class="dot"></span>
           <div class="label"><span class="yr">4C</span><span class="name">换位检验</span><span class="desc">买方视角</span></div>
         </div>
       </div>
@@ -1784,7 +1802,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">PEST · 看天 · 天要变了吗</div>
-      <div class="r">03 / 09</div>
+      <div class="r">03 / 10</div>
     </div>
 
     <div data-anim="line" style="display:flex;flex-direction:column;gap:1.8vh">
@@ -1839,7 +1857,7 @@
 
     <div data-anim="foot" style="margin-top:3vh;padding:2.4vh 2vw;background:var(--accent);color:var(--accent-on);display:flex;align-items:center;gap:2.4vw">
       <span class="t-cat" style="color:var(--accent-on)">判断标准</span>
-      <span style="font-weight:400;font-size:max(min(18px,2.5vh),min(1.25vw,2.2vh));line-height:1.45;color:var(--accent-on)">这条因素会不会改变行业的成本结构、需求规模或竞争规则——不会的，不写。</span>
+      <span style="font-weight:400;font-size:max(min(18px,2.5vh),min(1.25vw,2.2vh));line-height:1.45;color:var(--accent-on)">这条因素会不会改变行业的成本结构、需求规模或竞争规则。</span>
     </div>
   </div>
 </section>
@@ -1849,7 +1867,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">FIVE FORCES · 看海 · 这行赚不赚钱</div>
-      <div class="r">04 / 09</div>
+      <div class="r">04 / 10</div>
     </div>
 
     <div data-anim="line" style="display:flex;flex-direction:column;gap:1.6vh">
@@ -1902,7 +1920,7 @@
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">SWOT · 看船 · 我们能赢吗</div>
-      <div class="r">05 / 09</div>
+      <div class="r">05 / 10</div>
     </div>
 
     <div data-anim="line" style="display:flex;flex-direction:column;gap:1.6vh">
@@ -1959,12 +1977,54 @@
   </div>
 </section>
 
-<!-- ============ 06 · 4P vs 4C ============ -->
+<!-- ============ 06 · STP 定航线 ============ -->
+<section class="slide" data-layout="S19" data-animate="grid-reveal" data-slide-id="stp">
+  <div class="canvas-card">
+    <div class="chrome-min">
+      <div class="l">STP · 定航线 · 先打谁</div>
+      <div class="r">06 / 10</div>
+    </div>
+
+    <div data-anim="line" style="display:flex;flex-direction:column;gap:1.6vh">
+      <div class="t-cat accent">Segmentation · Targeting · Positioning</div>
+      <h2 class="h-xl-zh">STP：把判断变成航线</h2>
+      <p class="lead" style="color:var(--text-secondary);max-width:64ch">前面三个模型回答"能不能做"，STP 回答"先打谁"。靶子定了，4P 才知道往哪打。</p>
+    </div>
+
+    <div class="sub-grid-3-2" style="margin-top:4vh">
+      <article class="sub-card" style="border-radius:0">
+        <span class="nb-corner">S</span>
+        <div class="ttl">分群 Segmentation</div>
+        <div class="t-meta" style="color:var(--text-helper);letter-spacing:.12em;margin-bottom:1vh">把市场切开</div>
+        <div class="desc">按需求、场景、支付力切块；同一块里的人，痛快点和犹豫点要长得像</div>
+      </article>
+      <article class="sub-card" style="border-radius:0">
+        <span class="nb-corner">T</span>
+        <div class="ttl">选群 Targeting</div>
+        <div class="t-meta" style="color:var(--text-helper);letter-spacing:.12em;margin-bottom:1vh">只挑一块</div>
+        <div class="desc">看三件事：够不够大、我们赢不赢、值不值得放弃别的；选定就集中火力</div>
+      </article>
+      <article class="sub-card" style="border-radius:0">
+        <span class="nb-corner">P</span>
+        <div class="ttl">占位 Positioning</div>
+        <div class="t-meta" style="color:var(--text-helper);letter-spacing:.12em;margin-bottom:1vh">一句话钉住</div>
+        <div class="desc">在这块人心里占哪个词；这句定位要能指导 4P 的每一个动作，而不是口号</div>
+      </article>
+    </div>
+
+    <div data-anim="foot" style="margin-top:3vh;padding:2.4vh 2vw;background:var(--accent);color:var(--accent-on);display:flex;align-items:center;gap:2.4vw">
+      <span class="t-cat" style="color:var(--accent-on)">衔接</span>
+      <span style="font-weight:400;font-size:max(min(18px,2.5vh),min(1.25vw,2.2vh));line-height:1.45;color:var(--accent-on)">SWOT 告诉我们"能赢在哪"，STP 把它翻译成"先服务谁、占哪个词"——4P 从这里开始有靶子。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · 4P vs 4C ============ -->
 <section class="slide" data-layout="S08" data-animate="duo-mirror" data-slide-id="four-p-four-c">
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">卖方动作 vs 买方视角 · 4P / 4C</div>
-      <div class="r">06 / 09</div>
+      <div class="r">07 / 10</div>
     </div>
 
     <div data-anim="line" style="display:flex;flex-direction:column;gap:1.6vh">
@@ -2000,12 +2060,12 @@
   </div>
 </section>
 
-<!-- ============ 07 · 五力 vs SWOT ============ -->
+<!-- ============ 08 · 五力 vs SWOT ============ -->
 <section class="slide dark" data-layout="S08" data-animate="duo-mirror" data-slide-id="ff-vs-swot">
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">五力 vs SWOT · 怎么分工</div>
-      <div class="r">07 / 09</div>
+      <div class="r">08 / 10</div>
     </div>
 
     <div data-anim="line" style="display:flex;flex-direction:column;gap:1.6vh">
@@ -2039,7 +2099,7 @@
   </div>
 </section>
 
-<!-- ============ 08 · 收束 ============ -->
+<!-- ============ 09 · 收束 ============ -->
 <section class="slide split" data-layout="SWISS-CLOSING-ASCII" data-animate="split-statement" data-slide-id="closing">
   <div class="canvas-card">
     <div class="split-half">
@@ -2047,14 +2107,14 @@
       <div class="half b-accent" style="padding:5.6vh 3.6vw 4.4vh;justify-content:space-between;position:relative;overflow:hidden">
         <canvas class="ascii-bg" aria-hidden="true"></canvas>
         <div class="chrome-min" style="margin-bottom:0;position:relative;z-index:1">
-          <div class="l">08 / 09</div>
+          <div class="l">09 / 10</div>
           <div class="r">CLOSING</div>
         </div>
 
         <div data-anim="manifesto" style="display:flex;flex-direction:column;gap:2vh;position:relative;z-index:1">
           <div class="t-meta" style="color:rgba(var(--accent-on-rgb),.78);letter-spacing:.22em;margin-bottom:1.6vh">MANIFESTO</div>
           <h2 style="font-family:var(--sans),var(--sans-zh);font-size:min(8vw,14vh);line-height:.94;letter-spacing:-.025em;font-weight:200;color:var(--accent-on)">先判断<br/>后动作</h2>
-          <div style="font-family:var(--sans),var(--sans-zh);font-size:max(min(14px,1.944vh),min(1vw,1.778vh));line-height:1.6;color:rgba(var(--accent-on-rgb),.82);font-weight:400;max-width:36ch;margin-top:1.4vh">前三个（PEST · 五力 · SWOT）是判断，后三个（STP · 4P · 4C）是动作。</div>
+          <div style="font-family:var(--sans),var(--sans-zh);font-size:max(min(14px,1.944vh),min(1vw,1.778vh));line-height:1.6;color:rgba(var(--accent-on-rgb),.82);font-weight:400;max-width:36ch;margin-top:1.4vh">前三个（PEST · 五力 · SWOT）是判断，STP 定航线，后两个（4P · 4C）是动作。</div>
         </div>
 
         <div data-anim="signature" style="display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(var(--accent-on-rgb),.25);padding-top:2vh;position:relative;z-index:1">
@@ -2082,7 +2142,7 @@
             <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.8vh);line-height:.9;color:var(--text-primary)">02</div>
             <div>
               <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(min(18px,2.5vh),min(1.8vw,3.2vh));line-height:1.2;letter-spacing:-.015em;color:var(--text-primary);margin-bottom:1vh">判断与动作分开</h3>
-              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(min(16px,2.222vh),.94vw);line-height:1.6;color:var(--text-secondary);font-weight:400">前三个是判断，后三个是动作，先想清楚再动手。</p>
+              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(min(16px,2.222vh),.94vw);line-height:1.6;color:var(--text-secondary);font-weight:400">前三个是判断，STP 选战场，4P · 4C 才是动作。</p>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:auto 1fr;gap:min(2vw,3.556vh) 2vw;align-items:start;padding:2.6vh 0;border-top:1px solid var(--border-subtle);border-bottom:2px solid var(--accent)">
@@ -2100,13 +2160,13 @@
   </div>
 </section>
 
-<!-- ============ 09 · THANKS ============ -->
+<!-- ============ 10 · THANKS ============ -->
 <section class="slide accent" data-layout="S09" data-animate="statement" data-slide-id="thanks">
   <div class="canvas-card">
     <canvas class="ascii-bg" aria-hidden="true"></canvas>
     <div class="chrome-min">
       <div class="l">THANK YOU · 感谢聆听</div>
-      <div class="r">09 / 09</div>
+      <div class="r">10 / 10</div>
     </div>
 
     <div style="flex:1;padding:0;display:grid;place-items:center;align-content:center;gap:3.2vh">

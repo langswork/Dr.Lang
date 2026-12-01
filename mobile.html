@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafaf8">
+<title>五个商业模型 · 手机版</title>
+<style>
+  :root{
+    --paper:#fafaf8; --paper-2:#f0f0ee; --ink:#0a0a0a;
+    --muted:#737373; --secondary:#525252;
+    --line:#dedeDA; --line-soft:#e8e8e4;
+    --accent:#FFD500; --accent-ink:#7a5f00; --accent-soft:#fbf6e1;
+    --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:rgba(250,250,248,.94);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:baseline;justify-content:space-between;height:52px}
+  .topbar b{font-size:14px;letter-spacing:.02em}
+  .topbar span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+  /* ---------- 首屏 ---------- */
+  .hero{padding:44px 0 32px;border-bottom:1px solid var(--line)}
+  .kicker{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .hero h1{
+    font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:14px 0 12px;
+  }
+  .hero h1 em{font-style:normal;background:var(--accent);padding:0 .18em}
+  .hero p{font-size:15.5px;color:var(--secondary);max-width:34em}
+  .hero .chain{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;
+    font-family:var(--mono);font-size:12px;color:var(--secondary);
+  }
+  .hero .chain i{font-style:normal;color:var(--muted)}
+
+  /* ---------- 章节 ---------- */
+  section{padding:44px 0;border-bottom:1px solid var(--line-soft)}
+  section:last-of-type{border-bottom:0}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+  .sec-no{
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);
+    padding-top:6px;min-width:2.4em;
+  }
+  .sec-title h2{font-size:23px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+  .sec-title .en{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);
+    text-transform:uppercase;display:block;margin-top:6px;
+  }
+
+  /* ---------- 主线三段 ---------- */
+  .stage{display:grid;gap:0}
+  .stage-item{
+    display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .stage-item:first-child{border-top:0}
+  .stage-item .dot{
+    width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px;margin-top:2px;
+  }
+  .stage-item.key .dot{background:var(--accent);border-color:var(--accent)}
+  .stage-item h3{font-size:16px;font-weight:600;letter-spacing:.01em}
+  .stage-item p{font-size:14px;color:var(--secondary);margin-top:4px}
+  .stage-item .models{
+    font-family:var(--mono);font-size:12px;color:var(--accent-ink);
+    letter-spacing:.04em;margin-top:6px;
+  }
+
+  /* ---------- 通用条目 ---------- */
+  .items{display:grid;gap:12px}
+  .item{
+    border:1px solid var(--line);background:#fff;padding:16px;
+  }
+  .item .head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .item .tag{
+    font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;
+    background:var(--paper-2);padding:2px 8px;min-width:2.2em;text-align:center;
+  }
+  .item.key .tag{background:var(--accent)}
+  .item h3{font-size:16px;font-weight:600;letter-spacing:.01em}
+  .item h3 small{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px;font-family:var(--mono)}
+  .item p{font-size:14px;color:var(--secondary);line-height:1.7}
+  .item p.q{color:var(--ink);font-size:13.5px;margin-top:6px}
+  .item p.q b{font-weight:600}
+
+  /* ---------- SWOT 四格 ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cell{border:1px solid var(--line);background:#fff;padding:14px}
+  .cell .tag{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .cell h3{font-size:15px;font-weight:600;margin:6px 0 4px}
+  .cell p{font-size:13px;color:var(--secondary);line-height:1.65}
+  .cell.warn{background:var(--paper-2)}
+
+  /* ---------- 提示条 ---------- */
+  .note{
+    margin-top:16px;padding:14px 16px;background:var(--accent-soft);
+    border-left:3px solid var(--accent);font-size:14px;line-height:1.7;color:var(--ink);
+  }
+  .note b{font-weight:600}
+  .note .lead{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent-ink);
+    display:block;margin-bottom:6px;
+  }
+
+  /* ---------- 4P / 4C 对照 ---------- */
+  .pairs{display:grid;gap:0;border-top:1px solid var(--line)}
+  .pair{
+    display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;gap:8px;
+    padding:14px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .pair .l b,.pair .r b{display:block;font-size:14.5px;font-weight:600}
+  .pair .l span,.pair .r span{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .pair .r{text-align:right}
+  .pair .arrow{text-align:center;color:var(--muted);font-size:13px}
+
+  /* ---------- 收束 ---------- */
+  .rules{counter-reset:r;display:grid;gap:14px}
+  .rule{display:grid;grid-template-columns:30px 1fr;gap:12px}
+  .rule::before{
+    counter-increment:r;content:counter(r,decimal-leading-zero);
+    font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px;
+  }
+  .rule h3{font-size:15.5px;font-weight:600}
+  .rule p{font-size:14px;color:var(--secondary);margin-top:3px}
+
+  /* ---------- 页脚 ---------- */
+  footer{padding:34px 0 48px;color:var(--muted)}
+  footer .line{height:1px;background:var(--line);margin-bottom:18px}
+  footer p{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em}
+  footer a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+
+  /* 桌面打开时居中，不拉伸 */
+  @media (min-width:900px){
+    body{background:#f2f2ef}
+    .wrap{background:var(--paper);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
+    .topbar{position:sticky}
+  }
+  @media (max-width:360px){
+    .hero h1{font-size:29px}
+    .sec-title h2{font-size:21px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <b>五个商业模型 · 速查</b>
+    <span>MOBILE</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ 首屏 ============ -->
+  <header class="hero">
+    <div class="kicker">Field Note · 2026</div>
+    <h1>五个模型<br><em>各管一段</em></h1>
+    <p>从宏观到执行，一层管一层。缩写里的每个字母，都是一次提问：天要变吗、这行赚钱吗、我们能赢吗、先打谁、怎么打。</p>
+    <div class="chain">
+      <span>PEST</span><i>·</i><span>五力</span><i>·</i><span>SWOT</span>
+      <i>→</i><span>STP</span><i>→</i><span>4P</span><i>·</i><span>4C</span>
+    </div>
+  </header>
+
+  <!-- ============ 00 主线 ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">00</div>
+      <div class="sec-title">
+        <h2>一条主线：判断 → 定航线 → 动作</h2>
+        <span class="en">The Chain</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-item">
+        <div class="dot">1</div>
+        <div>
+          <h3>先判断：能不能做</h3>
+          <p>看外部环境、看行业格局、看自己有几斤几两。这一段只回答事实，不谈动作。</p>
+          <div class="models">PEST · 五力 · SWOT</div>
+        </div>
+      </div>
+      <div class="stage-item key">
+        <div class="dot">2</div>
+        <div>
+          <h3>定航线：先打谁</h3>
+          <p>把判断结论翻译成"服务哪一群人、在他们心里占哪个词"。靶子定不下来，后面全是空转。</p>
+          <div class="models">STP</div>
+        </div>
+      </div>
+      <div class="stage-item">
+        <div class="dot">3</div>
+        <div>
+          <h3>再动作：怎么打</h3>
+          <p>用 4P 排动作，再用 4C 换到顾客视角验一遍。同一套动作，两套语言。</p>
+          <div class="models">4P · 4C</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 PEST ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div class="sec-title">
+        <h2>PEST · 看天：天要变了吗</h2>
+        <span class="en">Macro Environment</span>
+      </div>
+    </div>
+
+    <div class="items">
+      <article class="item">
+        <div class="head"><span class="tag">P</span><h3>政治<small>Political</small></h3></div>
+        <p>政策取向、法规监管、税收补贴、贸易与外资。</p>
+        <p class="q">例：双碳目标、数据安全法、平台反垄断。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">E</span><h3>经济<small>Economic</small></h3></div>
+        <p>增速、利率、通胀、居民收入、消费信心。</p>
+        <p class="q">例：利率下行、消费趋理性、储蓄率上升。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">S</span><h3>社会<small>Social</small></h3></div>
+        <p>人口结构、家庭形态、城镇化、价值观。</p>
+        <p class="q">例：老龄化、单身经济、国潮偏好。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">T</span><h3>技术<small>Technological</small></h3></div>
+        <p>迭代速度、研发投入、数字基础设施。</p>
+        <p class="q">例：大模型、新能源、智能驾驶。</p>
+      </article>
+    </div>
+
+    <div class="note">
+      <span class="lead">判断标准</span>
+      这条因素会不会改变行业的成本结构、需求规模或竞争规则。
+    </div>
+  </section>
+
+  <!-- ============ 02 五力 ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div class="sec-title">
+        <h2>波特五力 · 看海：这行赚不赚钱</h2>
+        <span class="en">Five Forces · Porter</span>
+      </div>
+    </div>
+
+    <div class="items">
+      <article class="item">
+        <div class="head"><span class="tag">01</span><h3>现有竞争者对抗</h3></div>
+        <p>同行打得凶不凶：集中度、增速、退出壁垒。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">02</span><h3>潜在进入者威胁</h3></div>
+        <p>别人进来容易吗：规模经济、品牌渠道、资本门槛。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">03</span><h3>替代品威胁</h3></div>
+        <p>能否换个方案满足同一需求：替代性价比、转换成本。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">04</span><h3>供应商议价能力</h3></div>
+        <p>上游能否拿走利润：集中度、切换成本、前向一体化。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">05</span><h3>购买者议价能力</h3></div>
+        <p>下游能否压走利润：大客户占比、价格敏感度。</p>
+      </article>
+    </div>
+
+    <div class="note">
+      <span class="lead">口诀</span>
+      利润往哪漏：<b>横向漏给同行</b> · <b>纵向漏给上下游</b> · <b>外面漏给新进入者与替代品</b>。
+    </div>
+  </section>
+
+  <!-- ============ 03 SWOT ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div class="sec-title">
+        <h2>SWOT · 看船：我们能赢吗</h2>
+        <span class="en">Strengths · Weaknesses · Opportunities · Threats</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="cell">
+        <div class="tag">S · 内部有利</div>
+        <h3>优势</h3>
+        <p>品牌、渠道、成本、专利——凭什么赢？</p>
+      </div>
+      <div class="cell warn">
+        <div class="tag">W · 内部不利</div>
+        <h3>劣势</h3>
+        <p>成本高、渠道弱、人才缺口——在哪会输？</p>
+      </div>
+      <div class="cell">
+        <div class="tag">O · 外部有利</div>
+        <h3>机会</h3>
+        <p>政策红利、技术拐点、需求迁移——借什么风？</p>
+      </div>
+      <div class="cell warn">
+        <div class="tag">T · 外部不利</div>
+        <h3>威胁</h3>
+        <p>替代技术、监管收紧、价格战——什么要命？</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="lead">配对 · TOWS</span>
+      <b>SO</b> 增长 · <b>WO</b> 补短 · <b>ST</b> 防御 · <b>WT</b> 收缩——价值在配对，不在罗列。
+    </div>
+  </section>
+
+  <!-- ============ 04 STP ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <div class="sec-title">
+        <h2>STP · 定航线：先打谁</h2>
+        <span class="en">Segmentation · Targeting · Positioning</span>
+      </div>
+    </div>
+
+    <div class="items">
+      <article class="item">
+        <div class="head"><span class="tag">S</span><h3>分群<small>Segmentation</small></h3></div>
+        <p>按需求、场景、支付力把市场切开。标准只有一条：同一块里的人，痛快点和犹豫点要长得像。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">T</span><h3>选群<small>Targeting</small></h3></div>
+        <p>只挑一块。看三件事：够不够大、我们赢不赢、值不值得放弃别的。选定就集中火力。</p>
+      </article>
+      <article class="item">
+        <div class="head"><span class="tag">P</span><h3>占位<small>Positioning</small></h3></div>
+        <p>在这块人心里占住一个词。这句定位要能指导 4P 的每一个动作，而不是一句口号。</p>
+      </article>
+    </div>
+
+    <div class="note">
+      <span class="lead">为什么放在这里</span>
+      前面三个模型回答"能不能做"，STP 回答"先打谁"。<b>靶子定了，4P 才知道往哪打</b>；SWOT 说"能赢在哪"，STP 把它翻译成"先服务谁、占哪个词"。
+    </div>
+  </section>
+
+  <!-- ============ 05 4P / 4C ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div class="sec-title">
+        <h2>4P / 4C：同一套动作，两套语言</h2>
+        <span class="en">Seller's Action vs Buyer's View</span>
+      </div>
+    </div>
+
+    <div class="pairs">
+      <div class="pair">
+        <div class="l"><b>Product 产品</b><span>我给什么</span></div>
+        <div class="arrow">→</div>
+        <div class="r"><b>Customer 需求</b><span>顾客买到什么</span></div>
+      </div>
+      <div class="pair">
+        <div class="l"><b>Price 价格</b><span>换多少</span></div>
+        <div class="arrow">→</div>
+        <div class="r"><b>Cost 成本</b><span>顾客付出多少</span></div>
+      </div>
+      <div class="pair">
+        <div class="l"><b>Place 渠道</b><span>在哪卖</span></div>
+        <div class="arrow">→</div>
+        <div class="r"><b>Convenience 便利</b><span>是否买得到</span></div>
+      </div>
+      <div class="pair">
+        <div class="l"><b>Promotion 传播</b><span>怎么说</span></div>
+        <div class="arrow">→</div>
+        <div class="r"><b>Communication 沟通</b><span>听得懂吗</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="lead">换位检验</span>
+      先把 4P 排完，再逐条换到 4C 问一遍：顾客要的是这个吗、愿意付这个价吗、买得到吗、听得懂吗。答不上来的那条，就是动作里的漏洞。
+    </div>
+  </section>
+
+  <!-- ============ 06 收束 ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div class="sec-title">
+        <h2>三条收束</h2>
+        <span class="en">Takeaways</span>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule">
+        <div>
+          <h3>逐层收窄</h3>
+          <p>PEST 看天 → 五力看海 → SWOT 看船，从宏观到企业，一层比一层近。</p>
+        </div>
+      </div>
+      <div class="rule">
+        <div>
+          <h3>判断与动作分开</h3>
+          <p>前三个是判断，STP 选战场，4P · 4C 才是动作。先想清楚，再动手。</p>
+        </div>
+      </div>
+      <div class="rule">
+        <div>
+          <h3>换位检验</h3>
+          <p>同一套动作，用 4C 的买方语言再问一遍。这是最便宜的一次自我审查。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="line"></div>
+    <p>五个商业模型速查 · 2026 · 手机版</p>
+    <p style="margin-top:8px">电脑端请用 <a href="./index.html">横版演示</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
