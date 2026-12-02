@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}选股筛选 · Aladdin{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h2 class="page-title">🔎 选股筛选器</h2>
+  <span class="page-sub">Idea Generation · 基于 Anthropic Financial Services screen skill 框架</span>
+</div>
+
+{# 筛选条件 #}
+<div class="card" style="padding:14px 18px">
+  <form method="get" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">行业分类</label>
+      <select name="category" class="select">
+        <option value="">全部</option>
+        <option value="AI科技" {{ 'selected' if active_category == 'AI科技' }}>AI科技</option>
+        <option value="能源" {{ 'selected' if active_category == '能源' }}>能源</option>
+        <option value="美股科技" {{ 'selected' if active_category == '美股科技' }}>美股科技</option>
+      </select>
+    </div>
+    <div>
+      <label class="field-label">信号</label>
+      <select name="signal" class="select">
+        <option value="">全部</option>
+        <option value="买入" {{ 'selected' if active_signal == '买入' }}>买入</option>
+        <option value="观察" {{ 'selected' if active_signal == '观察' }}>观察</option>
+        <option value="等待" {{ 'selected' if active_signal == '等待' }}>等待</option>
+        <option value="回避" {{ 'selected' if active_signal == '回避' }}>回避</option>
+      </select>
+    </div>
+    <div>
+      <label class="field-label">综合分下限</label>
+      <input type="number" name="min_score" value="{{ min_score or '' }}" min="0" max="100" step="5"
+             class="input" style="width:70px;padding:4px 8px">
+    </div>
+    <div>
+      <label class="field-label">排序</label>
+      <select name="sort" class="select">
+        <option value="composite" {{ 'selected' if active_sort == 'composite' }}>综合分↓</option>
+        <option value="fundamental" {{ 'selected' if active_sort == 'fundamental' }}>基本面↓</option>
+        <option value="technical" {{ 'selected' if active_sort == 'technical' }}>技术面↓</option>
+        <option value="risk" {{ 'selected' if active_sort == 'risk' }}>风险面↑</option>
+        <option value="name" {{ 'selected' if active_sort == 'name' }}>名称</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">筛选</button>
+    <a href="/screener" style="font-size:12px;color:var(--muted)">重置</a>
+  </form>
+</div>
+
+{# 结果 #}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+    <span style="font-weight:650">结果: {{ results|length }} 只</span>
+    {% if results %}
+    <span style="font-size:13px;color:var(--muted)">
+      均分 {{ "%.1f"|format(results|sum(attribute='composite') / results|length) }} ·
+      买入 {{ results|selectattr('signal', 'equalto', '买入')|list|length }} 只 · 等待 {{ results|selectattr('signal', 'equalto', '等待')|list|length }} 只
+    </span>
+    {% endif %}
+  </div>
+
+  {% if not results %}
+  <div class="notes">无匹配结果,请放宽筛选条件</div>
+  {% else %}
+  <div class="cards-grid">
+  {% for s in results %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <div>
+        <a href="/stock/{{ s.code }}" style="font-weight:650;font-size:16px">{{ s.name }}</a>
+        <span class="hero-sub">{{ s.code }} · {{ s.sector or "—" }} · {{ s.category }}</span>
+      </div>
+      <span class="chip {{ s.status }}"><span class="dot"></span>{{ s.signal }}</span>
+    </div>
+
+    <div style="display:flex;gap:20px;align-items:center;margin-top:10px">
+      <div>
+        <div class="hero">{{ "%.1f"|format(s.composite) }}</div>
+        <div class="hero-sub">综合分 · {{ s.trade_date }}</div>
+        {% if s.detail.last_close %}
+        {# 评分卡补上价格与今日涨跌幅(审计 L2):选股时最需要一眼看到的两个数字,
+           之前只有综合分,得点进明细页才有价格。正绿负红、无数据用 --muted。 #}
+        {% set sym = '$' if s.market == 'us' else 'HK$' if s.market == 'hk' else '¥' %}
+        <div style="font-size:13px;font-weight:650;margin-top:4px">{{ sym }}{{ "%.2f"|format(s.detail.last_close) }}
+          <span style="font-size:11px;font-weight:600;color:var({{ '--good' if s.change_pct and s.change_pct > 0 else ('--critical' if s.change_pct and s.change_pct < 0 else '--muted') }})">
+            {{ ("%+.2f%%"|format(s.change_pct)) if s.change_pct is not none else "—" }}
+          </span>
+        </div>
+        {% endif %}
+      </div>
+      <div style="flex:1;min-width:0">
+        {% for k, lbl in dim_labels.items() %}
+        <div class="dimbar">
+          <span class="lbl">{{ lbl }}</span>
+          <span class="track"><span class="fill" style="width:{{ s.detail.v22.modules[k] or 0 }}%"></span></span>
+          <span class="val">{{ "%.0f"|format(s.detail.v22.modules[k]) if s.detail.v22.modules[k] is not none else "—" }}</span>
+        </div>
+        {% endfor %}
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 {{ s.detail.v22.confidence if s.detail.v22.confidence is not none else '暂无' }}{{ '%' if s.detail.v22.confidence is not none else '' }} · 长期视角</div>
+      </div>
+    </div>
+
+    <div style="margin-top:8px;font-size:13px">
+      <a href="/stock/{{ s.code }}" style="margin-left:8px">明细 →</a>
+    </div>
+  </div>
+  {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
