@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -80,7 +81,8 @@ app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")
           name="static")
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
-ALLOWED_HOSTS = ("127.0.0.1", "localhost", "testserver")  # testserver 供 TestClient
+# testserver 供 TestClient。ALADDIN_PUBLIC=1 时允许 Render 域名只读访问。
+ALLOWED_HOSTS = ("127.0.0.1", "localhost", "testserver")
 
 
 @app.middleware("http")
@@ -89,8 +91,11 @@ async def local_access_guard(request: Request, call_next):
     DNS rebinding 打中(审计实测:跨站 POST 可清空持仓/触发扫描)。
     带 Host/Origin 的请求必须指向本机地址,否则拒绝。"""
     host = (request.headers.get("host") or "").split(":")[0]
-    if host not in ALLOWED_HOSTS:
+    public = os.environ.get("ALADDIN_PUBLIC") == "1"
+    if host not in ALLOWED_HOSTS and not (public and host.endswith(".onrender.com")):
         return JSONResponse({"detail": "仅限本机访问"}, status_code=403)
+    if public and request.method in ("POST", "PUT", "DELETE"):
+        return JSONResponse({"detail": "公开站只读"}, status_code=403)
     origin = request.headers.get("origin")
     if request.method in ("POST", "PUT", "DELETE") and origin:
         # 前缀匹配 + 端口硬编码会把 "http://127.0.0.1:8080.evil.com" 也放进来,
