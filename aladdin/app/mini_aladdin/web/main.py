@@ -91,8 +91,9 @@ async def local_access_guard(request: Request, call_next):
     DNS rebinding 打中(审计实测:跨站 POST 可清空持仓/触发扫描)。
     带 Host/Origin 的请求必须指向本机地址,否则拒绝。"""
     host = (request.headers.get("host") or "").split(":")[0]
-    public = os.environ.get("ALADDIN_PUBLIC") == "1"
-    if host not in ALLOWED_HOSTS and not (public and host.endswith(".onrender.com")):
+    # 公开评分卡认域名,不依赖 Render 环境变量是否已保存。
+    public = host.endswith(".onrender.com") or os.environ.get("ALADDIN_PUBLIC") == "1"
+    if host not in ALLOWED_HOSTS and not public:
         return JSONResponse({"detail": "仅限本机访问"}, status_code=403)
     if public and request.method in ("POST", "PUT", "DELETE"):
         return JSONResponse({"detail": "公开站只读"}, status_code=403)
