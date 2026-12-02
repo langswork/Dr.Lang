@@ -207,7 +207,15 @@ def _latest_scores(include_raw: bool = True) -> list[dict]:
 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request, cat: str | None = None):
-    scores = _latest_scores()
+    try:
+        scores = _latest_scores()
+    except Exception as exc:
+        return HTMLResponse(
+            f"<pre>scorecard failed\n{type(exc).__name__}: {exc}\n"
+            f"ALADDIN_DB={os.environ.get('ALADDIN_DB')}\n"
+            f"cwd={os.getcwd()}</pre>",
+            status_code=500,
+        )
     # 标签计数用全池(每个标签都能看到自己有多少只);
     # 默认视图只含 A 股五层,美股科技/消费品走各自标签(2026-11-21 五层分类)
     counts = {c: sum(1 for s in scores if s["layer"] == c) for c in CATEGORIES}

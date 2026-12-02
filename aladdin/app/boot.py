@@ -11,7 +11,8 @@ gz = root / "snapshot.db.gz"
 if gz.exists() and (not db.exists() or db.stat().st_size < 1000):
     with gzip.open(gz, "rb") as src, db.open("wb") as dst:
         shutil.copyfileobj(src, dst)
-os.environ.setdefault("ALADDIN_DB", str(db))
+os.environ["ALADDIN_DB"] = str(db)
+print(f"ALADDIN_DB={db} exists={db.exists()} size={db.stat().st_size if db.exists() else 0}", flush=True)
 os.execvp("uvicorn", [
     "uvicorn", "mini_aladdin.web.main:app",
     "--host", "0.0.0.0", "--port", os.environ.get("PORT", "10000"),
