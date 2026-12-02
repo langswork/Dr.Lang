@@ -1,0 +1,63 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+    <div style="min-width:0">
+      <span style="color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums">#{{ s_rank }}</span>
+      <a href="/stock/{{ s.code }}" style="color:inherit;font-size:16px;font-weight:650">{{ s.name }}</a>
+      <span class="hero-sub">{{ s.code }} · {{ s.sector or "—" }}</span>
+    </div>
+    <span class="chip {{ s.status }}"><span class="dot"></span>{{ "研究建议 · " if s.signal == "买入" }}{{ s.signal }}</span>
+  </div>
+
+  <div style="display:flex;gap:20px;align-items:center;margin-top:10px">
+    <div style="flex:0 0 auto">
+      <div class="hero">{{ "%.1f"|format(s.composite) }}</div>
+      <div class="hero-sub">综合分 · {{ s.trade_date }}</div>
+      {% if s.detail.last_close %}
+      {# 价格旁带今日涨跌幅(审计 L2):只看一个静态价格看不出今天的动静。
+         正绿负红、无数据("—")用 --muted,与页面既有色板一致。 #}
+      {% set sym = '$' if s.market == 'us' else 'HK$' if s.market == 'hk' else '¥' %}
+      <div style="font-size:13px;font-weight:650;margin-top:4px">{{ sym }}{{ "%.2f"|format(s.detail.last_close) }}
+        <span style="font-size:11px;font-weight:600;color:var({{ '--good' if s.change_pct and s.change_pct > 0 else ('--critical' if s.change_pct and s.change_pct < 0 else '--muted') }})">
+          {{ ("%+.2f%%"|format(s.change_pct)) if s.change_pct is not none else "—" }}
+        </span>
+      </div>
+      {% endif %}    </div>
+    <div style="flex:1;min-width:0">
+      {% for k, lbl in dim_labels.items() %}
+      <div class="dimbar">
+        <span class="lbl">{{ lbl }}</span>
+        <span class="track"><span class="fill" style="width:{{ s.detail.v22.modules[k] or 0 }}%;animation-delay:{{ loop.index0 * 70 }}ms"></span></span>
+        <span class="val">{{ "%.0f"|format(s.detail.v22.modules[k]) if s.detail.v22.modules[k] is not none else "—" }}</span>
+      </div>
+      {% endfor %}
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 {{ s.detail.v22.confidence if s.detail.v22.confidence is not none else '暂无' }}{{ '%' if s.detail.v22.confidence is not none else '' }} · 长期视角</div>
+      {% set ir = s.detail.implied_return %}
+      {% set dy = s.detail.valuation_detail.dividend_yield if s.detail.valuation_detail is defined else none %}
+      {% if dy is not none or (ir and ir.rate is not none) %}
+      <div style="display:flex;gap:14px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums">
+        {% set pb = s.detail.valuation_detail.pb if s.detail.valuation_detail is defined else none %}
+        {% if pb is not none %}
+        <span>市净率 <b>{{ "%.2f"|format(pb) }}</b></span>
+        {% endif %}
+        {% if dy is not none %}
+        <span>股息 <b>{{ "%.2f"|format(dy) }}%</b></span>
+        {% endif %}
+        {% if ir and ir.rate is not none %}
+        <span style="color:var({{ '--good' if ir.gap is not none and ir.gap >= 0 else '--warning' }})">隐含回报 <b>{{ "%.1f"|format(ir.rate) }}%</b>
+          <span style="color:var(--muted)">· 距 10% {{ "%+.1f"|format(ir.gap) }}pp</span>
+        </span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap">
+    <div style="font-size:13px">
+      {% if s.detail.suggestion %}
+      <span style="color:var(--good);font-weight:600">建议区间 {{ s.detail.suggestion.price_low }}~{{ s.detail.suggestion.price_high }} · 止损 {{ s.detail.suggestion.stop_loss }}</span> ·
+      {% endif %}
+    </div>
+    <a href="/stock/{{ s.code }}" style="font-size:13px;flex:0 0 auto">明细 →</a>
+  </div>
+</div>
