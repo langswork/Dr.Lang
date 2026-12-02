@@ -1,0 +1,359 @@
+# 数据库路径(相对项目根目录)
+db_path: data/mini_aladdin.db
+
+stock_pool:
+# 2026-11-21 起按黄仁勋五层理论重新分类展示(layer 字段):能源/芯片/基础建设/模型/应用。
+# layer 仅用于首页标签展示;category(评分分位分组)与 sector(行业适配器)保持不变,评分不受影响。
+  # ---- 能源层(12 只) ----
+  - { code: "601857", name: 中国石油, sector: 石油油气, category: 能源, layer: 能源 }
+  - { code: "600938", name: 中国海油, sector: 石油油气, category: 能源, layer: 能源 }
+  - { code: "601088", name: 中国神华, sector: 煤炭, category: 能源, layer: 能源 }
+  - { code: "600900", name: 长江电力, sector: 电力, category: 能源, layer: 能源 }
+  - { code: "601985", name: 中国核电, sector: 电力, category: 能源, layer: 能源 }
+  - { code: "300750", name: 宁德时代, sector: 新能源, category: 能源, layer: 能源 }
+  - { code: "601012", name: 隆基绿能, sector: 新能源, category: 能源, layer: 能源 }
+  - { code: "600406", name: 国电南瑞, sector: 电网设备, category: 能源, layer: 能源 }
+  - { code: "600025", name: 华能水电, sector: 电力, category: 能源, layer: 能源 }
+  - { code: "600674", name: 川投能源, sector: 电力, category: 能源, layer: 能源 }
+  - { code: "600886", name: 国投电力, sector: 电力, category: 能源, layer: 能源 }
+  - { code: "003816", name: 中国广核, sector: 电力, category: 能源, layer: 能源 }
+  # ---- 芯片层(13 只:芯片设计/制造/封测/设备) ----
+  - { code: "688256", name: 寒武纪, sector: 算力芯片, layer: 芯片 }
+  - { code: "688041", name: 海光信息, sector: 算力芯片, layer: 芯片 }
+  - { code: "688981", name: 中芯国际, sector: 算力芯片, layer: 芯片 }
+  - { code: "688008", name: 澜起科技, sector: 算力芯片, layer: 芯片 }
+  - { code: "603986", name: 兆易创新, sector: 算力芯片, layer: 芯片 }
+  - { code: "603501", name: 豪威集团, sector: 算力芯片, layer: 芯片 }
+  - { code: "300474", name: 景嘉微, sector: 算力芯片, layer: 芯片 }
+  - { code: "600584", name: 长电科技, sector: 算力芯片, layer: 芯片 }
+  - { code: "300661", name: 圣邦股份, sector: 算力芯片, layer: 芯片 }
+  - { code: "002371", name: 北方华创, sector: 半导体设备, layer: 芯片 }
+  - { code: "688012", name: 中微公司, sector: 半导体设备, layer: 芯片 }
+  - { code: "688072", name: 拓荆科技, sector: 半导体设备, layer: 芯片 }
+  - { code: "688120", name: 华海清科, sector: 半导体设备, layer: 芯片 }
+  # ---- 基础建设层(21 只:服务器/光模块/通信/数据/安全/IDC) ----
+  - { code: "000977", name: 浪潮信息, sector: 算力服务器, layer: 基础建设 }
+  - { code: "603019", name: 中科曙光, sector: 算力服务器, layer: 基础建设 }
+  - { code: "000938", name: 紫光股份, sector: 算力服务器, layer: 基础建设 }
+  - { code: "601138", name: 工业富联, sector: 算力服务器, layer: 基础建设 }
+  - { code: "000034", name: 神州数码, sector: 算力服务器, layer: 基础建设 }
+  - { code: "002261", name: 拓维信息, sector: 算力服务器, layer: 基础建设 }
+  - { code: "002463", name: 沪电股份, sector: 算力服务器, layer: 基础建设 }
+  - { code: "002916", name: 深南电路, sector: 算力服务器, layer: 基础建设 }
+  - { code: "300308", name: 中际旭创, sector: 光模块, layer: 基础建设 }
+  - { code: "300502", name: 新易盛, sector: 光模块, layer: 基础建设 }
+  - { code: "002281", name: 光迅科技, sector: 光模块, layer: 基础建设 }
+  - { code: "300394", name: 天孚通信, sector: 光模块, layer: 基础建设 }
+  - { code: "000063", name: 中兴通讯, sector: 通信设备, layer: 基础建设 }
+  - { code: "600498", name: 烽火通信, sector: 通信设备, layer: 基础建设 }
+  - { code: "300229", name: 拓尔思, sector: 数据要素, layer: 基础建设 }
+  - { code: "688787", name: 海天瑞声, sector: 数据要素, layer: 基础建设 }
+  - { code: "603881", name: 数据港, sector: 数据要素, layer: 基础建设 }
+  - { code: "300383", name: 光环新网, sector: 数据要素, layer: 基础建设 }
+  - { code: "300454", name: 深信服, sector: 网络安全, layer: 基础建设 }
+  - { code: "688561", name: 奇安信, sector: 网络安全, layer: 基础建设 }
+  - { code: "600845", name: 宝信软件, sector: 工业软件, layer: 基础建设 }
+  # ---- 模型层(3 只:自研基础大模型) ----
+  - { code: "002230", name: 科大讯飞, sector: AI应用软件, layer: 模型 }
+  - { code: "601360", name: 三六零, sector: AI应用软件, layer: 模型 }
+  - { code: "300418", name: 昆仑万维, sector: AI应用软件, layer: 模型 }
+  # ---- 应用层(16 只:办公/安防/行业软件/端侧/机器人/医疗) ----
+  - { code: "688111", name: 金山办公, sector: AI应用软件, layer: 应用 }
+  - { code: "002415", name: 海康威视, sector: AI应用软件, layer: 应用 }
+  - { code: "002236", name: 大华股份, sector: AI应用软件, layer: 应用 }
+  - { code: "300624", name: 万兴科技, sector: AI应用软件, layer: 应用 }
+  - { code: "600588", name: 用友网络, sector: 工业软件, layer: 应用 }
+  - { code: "002410", name: 广联达, sector: 工业软件, layer: 应用 }
+  - { code: "301269", name: 华大九天, sector: 工业软件, layer: 应用 }
+  - { code: "600570", name: 恒生电子, sector: 工业软件, layer: 应用 }
+  - { code: "002594", name: 比亚迪, sector: 智能驾驶, layer: 应用 }
+  - { code: "002920", name: 德赛西威, sector: 智能驾驶, layer: 应用 }
+  - { code: "300124", name: 汇川技术, sector: 机器人, layer: 应用 }
+  - { code: "002747", name: 埃斯顿, sector: 机器人, layer: 应用 }
+  - { code: "002475", name: 立讯精密, sector: 消费电子, layer: 应用 }
+  - { code: "002241", name: 歌尔股份, sector: 消费电子, layer: 应用 }
+  - { code: "000725", name: 京东方A, sector: 消费电子, layer: 应用 }
+  - { code: "603259", name: 药明康德, sector: 医药科技, layer: 应用 }
+  # ---- 美股科技股(10 只;用户指定,2026-09-20;market=us 走 yfinance,news_keyword 供新浪新闻搜索) ----
+  - { code: "MSFT", name: 微软, sector: 工业软件, category: 美股科技, layer: 美股科技, market: us, news_keyword: 微软 }
+  - { code: "GOOGL", name: 谷歌, sector: AI应用软件, category: 美股科技, layer: 美股科技, market: us, news_keyword: 谷歌 }
+  - { code: "NVDA", name: 英伟达, sector: 算力芯片, category: 美股科技, layer: 美股科技, market: us, news_keyword: 英伟达 }
+  - { code: "AMZN", name: 亚马逊, sector: 工业软件, category: 美股科技, layer: 美股科技, market: us, news_keyword: 亚马逊 }
+  - { code: "AVGO", name: 博通, sector: 算力芯片, category: 美股科技, layer: 美股科技, market: us, news_keyword: 博通 }
+  - { code: "META", name: Meta, sector: AI应用软件, category: 美股科技, layer: 美股科技, market: us, news_keyword: Meta }
+  - { code: "AAPL", name: 苹果, sector: 消费电子, category: 美股科技, layer: 美股科技, market: us, news_keyword: 苹果 }
+  - { code: "ORCL", name: 甲骨文, sector: 工业软件, category: 美股科技, layer: 美股科技, market: us, news_keyword: 甲骨文 }
+  - { code: "NOW", name: ServiceNow, sector: 工业软件, category: 美股科技, layer: 美股科技, market: us, news_keyword: ServiceNow }
+  - { code: "AMD", name: 超威半导体, sector: 算力芯片, category: 美股科技, layer: 美股科技, market: us, news_keyword: AMD }
+  # ---- 消费品 A 股 TOP20(2026-11-21 数据筛选:申万行业归属 + 腾讯总市值排名前20) ----
+  - { code: "600519", name: 贵州茅台, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "000333", name: 美的集团, sector: 家用电器, category: 消费品, layer: 消费品 }
+  - { code: "000858", name: 五粮液, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "002714", name: 牧原股份, sector: 农林牧渔, category: 消费品, layer: 消费品 }
+  - { code: "000651", name: 格力电器, sector: 家用电器, category: 消费品, layer: 消费品 }
+  - { code: "600690", name: 海尔智家, sector: 家用电器, category: 消费品, layer: 消费品 }
+  - { code: "603288", name: 海天味业, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "600887", name: 伊利股份, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "600809", name: 山西汾酒, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "300999", name: 金龙鱼, sector: 农林牧渔, category: 消费品, layer: 消费品 }
+  - { code: "002050", name: 三花智控, sector: 家用电器, category: 消费品, layer: 消费品 }
+  - { code: "000568", name: 泸州老窖, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "300498", name: 温氏股份, sector: 农林牧渔, category: 消费品, layer: 消费品 }
+  - { code: "601888", name: 中国中免, sector: 商贸零售, category: 消费品, layer: 消费品 }
+  - { code: "000895", name: 双汇发展, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "605499", name: 东鹏饮料, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "002311", name: 海大集团, sector: 农林牧渔, category: 消费品, layer: 消费品 }
+  - { code: "600600", name: 青岛啤酒, sector: 食品饮料, category: 消费品, layer: 消费品 }
+  - { code: "603195", name: 公牛集团, sector: 轻工制造, category: 消费品, layer: 消费品 }
+  - { code: "600415", name: 小商品城, sector: 商贸零售, category: 消费品, layer: 消费品 }
+  - { code: "9992.HK", name: 泡泡玛特, sector: 潮流消费, category: 消费品, layer: 消费品, market: hk, news_keyword: 泡泡玛特 }
+  - { code: "9896.HK", name: 名创优品, sector: 新零售, category: 消费品, layer: 消费品, market: hk, news_keyword: 名创优品 }
+
+# 基准指数:默认沪深300(新浪源可得);931071 中证人工智能需东财源,可用时切换
+benchmark: sh000300
+
+# 五维权重(2026-09-18 评分语义修复后重校准)
+# 历史:①"报告期+45天"口径校准曾选风险重仓(0.1/0.2/0.7),后证明是前视偏差的
+# 误导;②修正 PIT 口径后取平台点 0.6/0.1/0.3(验证夏普0.9~1.2);③2026-09-18
+# 评分语义修复(基本面覆盖率剔除死权重/风险百分位化/缺失维度剔除)后再次校准:
+# 三维最优 0.7/0.2/0.1,train_sharpe 1.674 / valid_sharpe 1.232,过拟合检测未标记。
+# 2026-09-20 权重改为用户指定 40/30/15/10/5(替代回测校准值 0.49/0.20/0.10/0.14/0.07),
+# 与《A股科技股_AI评测模型_设计说明文档_V1.0》第三节的长期模型权重一致。
+# 用户已实际持仓,希望:低波动标的得分更高(风险面 30%)、舆情日频噪音影响更小(5%)。
+# 回测校准值仍可在 /backtest 页查看;注意风险面已百分位化(中位50),权重放大后
+# 全池综合分向中位靠拢,分布更窄(均值 52.8/σ9.2 vs 旧 56.8)。
+weights:
+  fundamental: 0.40     # 用户指定(2026-09-20)
+  policy: 0.15          # 用户指定
+  sentiment: 0.05       # 用户指定:舆情是日频噪音,权重最小
+  technical: 0.10       # 用户指定
+  risk: 0.30            # 用户指定:风险已百分位化,权重大则全池向中位 50 靠拢
+
+# 信号阈值(2026-09-20 起按《A股科技股_AI评测模型_设计说明文档_V1.0》第八节:五档直白标签)
+signal:
+  scoring_version: 11    # 打分规则版本。改权重/阈值/打分语义时必须 +1。
+                         # v11 = 12-01 V2.6:utility 历史分位改用市净率(受管制资产不用 PE)。
+                         # v1 = 09-17 权重重校准前;v2 = 09-18 语义修复+重校准;
+                         # v3 = 09-20 五维权重 40/30/15/10/5;v4 = 09-20 文档五档标签;
+                         # v5 = 09-20 V2.2 引擎(三模块×三周期,五维权重与标签阈值废弃,
+                         #      规则在 v22 段与 scoring/v22.py);
+                         # v6 = 09-20 仅保留长期视角(短/中期不评价);
+                         # v7 = 11-19 稳定投资:高波动/深回撤否决长期封顶观察,
+                         #      黄色拥挤度否决对长期降一级(见 v22.stability_veto)。
+                         # v8 = 11-28 V2.3:新增股息率维度,公用事业专用锚点。
+                         # v9 = 11-29 V2.4:状态带下移(buy 80/observe 65)、成长钟形曲线、
+                         #      资源股(resources)锚点、blend 0.15/0.65/0.20、
+                         #      质量在售豁免、max_drawdown 40→55。
+  buy_candidate: 62      # 买入:综合分 >= 62(≈全池 P80)且基本面/风险达标且价格未透支
+  watch: 51              # <51 回避(卖出,若已持仓);51~62 观察
+  risk_floor: 60         # 买入门槛:风险面 >= 60(≈风险分 P72;文档原值 60 在本分布可用)
+  quality_floor: 65      # 买入/等待门槛:基本面 >= 65(≈基本面分 P78;文档原值 70 按分布折算)
+  stretch_pct: 80        # 等待触发:基本面达标但近一年涨幅 >= 80%(估值/买点透支的代理指标)
+  # 文档第八节触发条件与本系统分布的对应(文档的 80/70/60 是理想分布,本系统综合分
+  # 上限 ~69、基本面 P80=66、风险 P72=60):买入 = 综合分≥62 且基本面≥65 且风险≥60
+  # 且无一级否决且近一年涨幅<80%;等待 = 基本面≥65 但涨幅≥80%;回避 = 一级否决
+  # 或综合分<51 或数据可信度D;卖出 = 已持仓且触发回避条件;其余观察。
+  # 实测(09-18 数据):买入 3 / 等待 3 / 观察 26 / 回避 21。
+
+# 美股信号阈值(2026-09-20 用户要求"美股按自己的坐标打分,A股机制不变"):
+# 美股五维分里的基本面/风险面已是美股10只内部的百分位,阈值也按美股池分布重锚定
+# (方法同 A 股:买入≈池内 P80、观察下界≈P40、质量线≈基本面 P80、风险门槛≈风险 P72)。
+# 美股池目前只有 10 只,锚点较粗;新增美股后应按下述方法重算。
+signal_us:
+  buy_candidate: 58      # 美股池 P80(10只:66.2/56.5/55.7/55.5/53.5/47.5/45.1/42.3/36.8/34.5)
+  watch: 48              # 美股池 P40
+  risk_floor: 61         # 美股风险分 P72(85/64/49/56/34/92/50/44/12/16)
+  quality_floor: 61      # 美股基本面 P80(63/55/56/63/66/17/43/44/44/50)
+  stretch_pct: 80        # 与 A 股同一口径
+
+# ===== V2.2 评测引擎(科技股AI评测系统_V2.2 文档;2026-09-20 起生效,替代上面的五维权重)=====
+# 三大模块:基本面 F / 估值预期 V / 市场时机 T(文档第17节)。政策/舆情不再进分数(文档第26节)。
+# 模块内子权重与打分曲线见 scoring/v22.py;周期权重/状态带/门控阈值在此配置(文档第12节)。
+v22:
+  # 2026-09-20 用户决定:只评价长期(1年以上),短/中期不再输出。
+  # 长 = 75% 基本面 + 20% 估值 + 5% 时机;黄色警报只记录不降级(V2.0 §8 不动长期质量)。
+  horizon_weights:
+    long:  {F: 0.75, V: 0.20, T: 0.05}
+  # 状态带(文档第17节,绝对分;V2.4 下移修复"0 买入不可达"):80-100 买入 / 65-79 观察 / 55-64 等待 / 40-54 卖出 / 0-39 回避
+  bands: {buy: 80, observe: 65, wait: 55, sell: 40}
+  # 置信度门控(文档第15节)
+  confidence_gates:
+    core_coverage_floor: 70   # 核心覆盖<70%:禁止强方向状态(封顶观察/托底等待)
+    facts_only: 50            # 置信度<50:仅陈述事实(强制等待)
+    observe_cap: 70           # 置信度<70:状态上限观察
+  # 买入附加条件(V2.0 §10):核心基本面≥70 且数据覆盖率≥80%
+  buy_gates:
+    fundamental_floor: 70
+    coverage_floor: 80
+  # 橙/黄否决代理阈值(V2.0 §8;数据源缺失时用,补齐事件源后替换)
+  veto_proxies:
+    debt_orange: 75           # 资产负债率≥75% -> 橙色(债务压力)
+    crowd_yellow_pct: 80      # 近一年涨幅≥80% -> 黄色(拥挤度;11-19 起对长期也降一级)
+  # 稳定投资否决(2026-11-19 用户要求:长周期稳定 ~10% 年化,不追高波动)。
+  # 触发任一 -> 长期状态封顶观察(scoring/v22.py 稳定投资特殊规则;V2.4 起
+  # "质量在售" F≥78 且 V≥62 且覆盖≥85 时不封顶,仅降级观察并标注豁免)。
+  stability_veto:
+    vol_top_pct: 10           # 60日年化波动率处于同组前10%(反向分位 <=10)
+    max_drawdown_pct: 55      # 近250交易日最大回撤 >=55%(V2.4: 40→55,放松避免误伤慢牛回撤)
+  # 行业适配器(V2.0 §5):先识别赛道再选估值/经营指标。当前所有适配器可用的
+  # 指标子集相同(同行PE分位/自身PE历史分位/美股FCF收益率),Forward PE/PEG/
+  # EV/Sales、ARR/NRR/Rule of 40 等依赖商业数据源,标注未接入但结构就位。
+  adapters:
+    semiconductor: {sectors: [算力芯片, 半导体设备], valuation: [peer_pe, hist_pe],
+                    note: "半导体:PE 分位为主;Forward PE/PEG/周期中枢待接入"}
+    hardware: {sectors: [算力服务器, 光模块, 消费电子, 通信设备],
+               valuation: [peer_pe, hist_pe], note: "硬件:PE 分位为主;PEG/订单数据待接入"}
+    software: {sectors: [AI应用软件, 数据要素, 工业软件, 网络安全],
+               valuation: [peer_pe, hist_pe], note: "软件/SaaS:EV/Sales、Rule of 40、ARR 待接入"}
+    industrial: {sectors: [智能驾驶, 机器人], valuation: [peer_pe, hist_pe],
+                 note: "工业:PE 分位为主;订单/产能利用率待接入"}
+    energy_bench: {sectors: [石油油气, 煤炭, 电力, 新能源, 电网设备],
+                   valuation: [peer_pe, hist_pe], note: "能源基准组:PE+PB 分位"}
+    medtech: {sectors: [医药科技], valuation: [peer_pe, hist_pe],
+              note: "医药科技:管线/审批数据待接入"}
+    us_tech: {sectors: [美股科技], valuation: [peer_pe, fcf_yield],
+              note: "美股科技:FCF 收益率可用;Forward PE 有数据但历史分位缺"}
+  utility_sectors: ["电力", "电网设备"]  # V2.3 公用事业专用锚点:按 stock_pool 的 sector 字段匹配(V2.4:煤炭/石油油气移到 resource_sectors)
+  resource_sectors: ["煤炭", "石油油气"]  # V2.4 资源股:现金流桶权重 0.90,成长用 _GROWTH_RES 周期曲线,roe/debt 复用通用锚点
+
+  # 一致预期/revision 已用券商研报代理(broker_reports 表,东财研报数据)
+
+# 三周期动态权重(V1.0 遗留,已被上面 v22.horizon_weights 替代;保留占位避免旧配置引用报错)
+period_weights:
+  short:  {fundamental: 0.25, policy: 0.20, sentiment: 0.10, technical: 0.20, risk: 0.25}
+  mid:    {fundamental: 0.35, policy: 0.20, sentiment: 0.05, technical: 0.10, risk: 0.30}
+  long:   {fundamental: 0.40, policy: 0.15, sentiment: 0.05, technical: 0.10, risk: 0.30}
+
+# 组合与风控
+portfolio:
+  target_capital: 1000000    # 目标资金规模(元),用于流动性测算
+  max_position_pct: 0.15     # 单票仓位上限
+  max_sector_pct: 0.40       # 单一细分赛道上限
+  stop_loss_pct: 0.12        # 个股止损线
+  portfolio_drawdown_pct: 0.08
+
+# 合规检查(第9节;block 项不通过则建议单以 blocked 状态入库)
+compliance:
+  blacklist: []              # 股票代码或名称,防范内幕交易嫌疑
+  disclosure_window_days: 10 # 距定期报告披露截止日N天内提示波动风险
+  min_holding_days: 5        # 约定最短持有期,未满反向操作提示
+
+# 年报深度解析(7.6;巨潮资讯,季度检查幂等)
+reports:
+  lookback_years: 2
+  per_stock: 1               # 每次最多解析每股几期新报告
+  force_reparse: false       # 逃生口:true 忽略已入库期间强制重解析(修正坏提取后改回 false)
+
+# 数据源
+data:
+  primary_source: sina       # sina | eastmoney(自动降级)
+  tushare_token: ""  # 留空则读环境变量 TUSHARE_TOKEN
+  history_days: 900          # 拉取历史交易日数(覆盖3年回测窗口)
+  astock_enabled: true       # 盘后数据(龙虎榜/资金流/研报/筹码)随完整采集同步,失败不阻断评分
+  lhb_backfill_days: 10      # 龙虎榜首次回填的交易日数(盘后约18:00发布,15:45采集为T-1)
+
+# 政策面/舆情面
+policy:
+  news_days: 7               # 新闻联播回溯天数(每天一次请求,较慢)
+  backfill_days: 90          # 空档回填窗口:与评分的90天窗口对齐,缺失日期逐步补回
+  backfill_per_run: 5        # 每轮最多回填几天(限速:每天一次请求约30秒)
+  half_life_days: 30         # 时间衰减半衰期
+  # 各板块政策关键词(命中新闻联播文本计分)
+  sector_keywords:
+    算力芯片: [人工智能, 大模型, 算力, 芯片, 半导体, 集成电路, 智能计算]
+    算力服务器: [人工智能, 大模型, 算力, 服务器, 数据中心, 东数西算, 智能计算]
+    光模块: [算力, 数据中心, 光通信, 光模块, 新型基础设施]
+    AI应用软件: [人工智能, 大模型, 数字经济, 软件, 智能化, 数据要素]
+    数据要素: [数据要素, 数据中心, 大数据, 数字经济, 算力, 东数西算]
+    石油油气: [能源, 油气, 能源安全, 保供]
+    煤炭: [能源, 煤炭, 能源安全, 保供]
+    电力: [电力, 能源, 电网, 特高压]
+    新能源: [新能源, 光伏, 风电, 储能, 双碳, 碳中和]
+    电网设备: [电网, 特高压, 电力, 能源, 新型电力系统, 智能电网]
+    消费电子: [消费电子, 智能手机, AR, VR, 可穿戴, 面板]
+    通信设备: [5G, 6G, 通信, 光通信, 基站, 网络设备]
+    智能驾驶: [智能驾驶, 自动驾驶, 新能源汽车, 智能化, 车联网]
+    机器人: [机器人, 工业自动化, 智能制造, 人形机器人]
+    工业软件: [工业软件, 云计算, SaaS, 信创, 数字化]
+    网络安全: [网络安全, 数据安全, 信息安全, 信创]
+    半导体设备: [半导体, 芯片, 集成电路, 半导体设备, 光刻]
+    医药科技: [医药, 创新药, 生物医药, 医疗器械]
+    医药科技: [创新药, 生物医药, 医药, CXO, 研发外包]
+    半导体设备: [半导体设备, 光刻, 刻蚀, 薄膜, 国产替代, 芯片设备]
+    指数基金: [ETF, 指数, 被动投资, 科创板]
+  negative_keywords: [出口管制, 制裁, 数据安全审查, 反垄断调查]
+
+sentiment:
+  news_lookback_days: 14     # 媒体情感窗口
+  heat_short_days: 7         # 热度短窗
+  heat_long_days: 30         # 热度长窗
+
+# 回测与权重校准(第12节;政策/舆情历史不可重建,回测仅用基本面+技术+风险)
+backtest:
+  top_n: 5                   # 每月调仓持有综合分前N名(30只池)
+  lookback_days: 750         # 回测窗口(交易日,约3年)
+  train_ratio: 0.67          # 训练期占比(前2/3),其余为验证期
+  # 财报可用性按法定披露截止日(年报/一季报 04-30,半年报 08-31,三季报 10-31),
+  # 规则在 backtest/engine.py _report_available_date;旧"报告期+45天"口径对年报前视
+  overfit_sharpe_drop: 0.30  # 验证期夏普较训练期下降超此比例判定过拟合
+
+# 投研增强(Anthropic Financial Services 集成;Phase1)
+research:
+  enabled: true
+  llm_backend: deepseek             # claude | deepseek | mock
+  output_dir: data/reports
+
+  thesis:
+    enabled: true
+    auto_update_on_score: true      # 每日评分后自动检查论点
+    conviction_threshold_update: 5  # 综合分变动 >5 触发更新
+
+  catalyst:
+    enabled: true
+    scan_days: 30                   # 扫描未来 N 天催化剂
+    auto_scan_weekly: true
+
+  sector_overview:
+    enabled: true
+    refresh_weekly: false           # Phase2 启用
+
+  morning_note:
+    enabled: false                  # Phase3 启用
+    generate_daily: false
+
+# 定时任务(随 Web 服务启动;也可独立运行 python -m mini_aladdin.scheduler)
+schedule:
+  enabled: true
+  timezone: Asia/Shanghai
+  pipeline_time: "18:05"     # 每个交易日收盘后跑全流程(周一~周五)
+  # 注:2026-09-18 从 15:45 改到 18:05。实测新浪源 T 日线 16:20 尚无、17:42 已有,
+  # 15:45 跑固定只能拿到 T-1 行情(评分滞后一个交易日);18:05 留有 ~20 分钟余量,
+  # 当天收盘当天评分。若某日数据源延迟,T 拿不到会自动退化为 T-1,与原行为一致。
+  backtest_day: sat          # 每周回测更新
+  backtest_time: "10:00"
+  report_time: "11:00"       # 每月第一个周日检查新披露年报/半年报(幂等)
+
+# LLM 评分后端(第6节可插拔架构)
+llm:
+  mode: single               # single | pipeline
+  primary: deepseek          # mock | claude | deepseek | xuanyuan | fingpt
+  prescreen: null
+  claude:
+    model: claude-sonnet-4-6
+    max_retries: 3
+    api_key: ""              # 留空则读环境变量 ANTHROPIC_API_KEY
+  deepseek:
+    model: deepseek-chat     # deepseek-chat | deepseek-reasoner
+    base_url: https://api.deepseek.com
+    max_retries: 3
+    api_key: ""  # 留空则读环境变量 DEEPSEEK_API_KEY
+  xuanyuan:
+    serve_mode: vllm
+    endpoint: http://127.0.0.1:8000/v1
+    model_path: ""
+    quantization: 4bit
+    temperature: 0
+  fingpt:
+    enabled: false
+    base_model_path: ""
+    lora_path: ""
