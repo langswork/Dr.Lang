@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ signal }}评分卡 · Aladdin{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h2 class="page-title">{{ signal }}</h2>
+  <span class="page-sub">{{ stats.total }} 只 · 均分 {{ stats.avg_score }}</span>
+  <a href="/{{ '?cat=' ~ active_cat if active_cat else '' }}" class="page-sub-right" style="font-size:13px">← 返回首页</a>
+</div>
+
+<div class="chiprow">
+  {% for sig, n in sig_counts.items() %}
+  <a href="/signal/{{ sig }}{{ '?cat=' ~ active_cat if active_cat else '' }}" class="chip{{ ' active' if sig == signal else '' }}">
+    {{ sig }} {{ n }}
+  </a>
+  {% endfor %}
+</div>
+
+{% if not scores %}
+<div class="card">当前范围内没有「{{ signal }}」信号的股票。可点右上角「立即更新」刷新评分,或返回首页看其他信号。</div>
+{% endif %}
+
+<div class="cards-grid">
+{% for s in scores %}
+{% set s_rank = loop.index %}
+{% include "_score_card.html" %}
+{% endfor %}
+</div>
+
+<p class="notes">信号二级页:与首页同款评分卡,按长期最终状态(经置信度门控与否决修正)分组;分数为长期视角原始分。</p>
+{% endblock %}
