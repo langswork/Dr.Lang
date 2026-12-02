@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}行业全景 · Aladdin{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h2 class="page-title">🏭 行业全景分析</h2>
+  <span class="page-sub">{{ overview.generated_at }} 生成</span>
+  <span class="page-sub-right">基于 Anthropic Financial Services sector-overview 框架</span>
+</div>
+
+{# 空态(审计 L8):全池还没评分(采集未跑/股票池为空)时 themes 为空,
+   之前整页只剩标题,和功能坏掉的样子没区别 #}
+{% if not overview.themes %}
+<div class="card" style="text-align:center;padding:32px;color:var(--muted)">
+  <div style="font-size:40px;margin-bottom:8px">🏭</div>
+  <div>暂无行业数据。需先跑一次流水线生成评分(点右上角「立即更新」或等 18:05 自动更新)。</div>
+</div>
+{% endif %}
+
+{# 主题分组 #}
+{% for theme, sectors in overview.themes.items() %}
+<div style="margin-bottom:20px">
+  <h3 class="section-title">{{ theme }}</h3>
+
+  {% for sec in sectors %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+      <div>
+        <span style="font-size:16px;font-weight:650">{{ sec.sector }}</span>
+        <span style="color:var(--muted);font-size:13px;margin-left:8px">{{ sec.stock_count }} 只覆盖 · 均分 {{ "%.1f"|format(sec.avg_composite) }}</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <span class="chip good">{{ sec.buy_count }} 候选</span>
+        <span class="chip warning">{{ sec.watch_count }} 观察</span>
+        {% if sec.avoid_count %}<span class="chip serious">{{ sec.avoid_count }} 回避</span>{% endif %}
+      </div>
+    </div>
+
+    {% if sec.meta.drivers %}
+    <div style="margin-bottom:8px;font-size:13px;color:var(--ink-2)">
+      核心驱动力:
+      {% for d in sec.meta.drivers %}
+      <span style="display:inline-block;background:var(--grid);padding:1px 8px;border-radius:999px;margin:2px 3px">{{ d }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="scroll-x">
+    <table class="grid">
+      <thead><tr><th>#</th><th>股票</th><th>综合</th><th>基本面</th><th>估值</th><th>时机</th><th>信号</th></tr></thead>
+      <tbody>
+      {% for s in sec.stocks %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><a href="/stock/{{ s.code }}">{{ s.name }}</a></td>
+        <td style="font-weight:650">{{ "%.0f"|format(s.composite) }}</td>
+        <td>{{ "%.0f"|format(s.fundamental) if s.fundamental is not none else "—" }}</td>
+        <td>{{ "%.0f"|format(s.valuation) if s.valuation is not none else "—" }}</td>
+        <td>{{ "%.0f"|format(s.timing) if s.timing is not none else "—" }}</td>
+        <td><span class="chip {{ 'good' if s.signal == '买入' else 'warning' if s.signal in ('观察','等待') else 'serious' }}">{{ s.signal }}</span></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+{% endblock %}
