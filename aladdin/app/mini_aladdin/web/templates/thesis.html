@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}投资论点 — Aladdin{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <span class="page-sub">{{ has_thesis }}/{{ total }} 只有投资论点</span>
+  <span class="page-sub">· 论点按 thesis-tracker 方法论维护</span>
+</div>
+
+<div class="cards-grid">
+{% for c in cards %}
+  <div class="card">
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">
+      <a href="/stock/{{ c.code }}" style="font-weight:650;font-size:16px">{{ c.name }}</a>
+      <span style="color:var(--muted);font-size:12px">{{ c.code }}</span>
+      <span style="color:var(--muted);font-size:12px">{{ c.sector }}</span>
+    </div>
+    {% if c.scorecard %}
+      <p style="font-size:13px;margin-bottom:6px;color:var(--ink-2)">
+        <strong>{{ c.scorecard.direction | upper }}</strong> · {{ c.scorecard.thesis[:80] }}{% if c.scorecard.thesis|length > 80 %}…{% endif %}
+      </p>
+      <div style="display:flex;gap:8px;align-items:center;font-size:12px;margin-bottom:4px">
+        <span class="chip {% if c.scorecard.conviction == 'high' %}good{% elif c.scorecard.conviction == 'low' %}serious{% else %}warning{% endif %}">
+          <span class="dot"></span>{{ {'high':'高确信','medium':'中确信','low':'低确信'}.get(c.scorecard.conviction, c.scorecard.conviction) }}
+        </span>
+        {% if c.scorecard.target_price %}
+        <span style="color:var(--muted)">目标价 {{ c.scorecard.target_price }}</span>
+        {% endif %}
+        <span style="color:var(--muted)">更新 {{ c.scorecard.update_count }} 次</span>
+      </div>
+      {% if c.scorecard.pillars %}
+      <div style="font-size:11px;color:var(--muted)">
+        {% for p in c.scorecard.pillars[:3] %}
+        <span class="chip" style="font-size:11px">
+          {{ {'improving':'↑','concerning':'↓','stable':'→','watch':'⚠'}.get(p.trend,'→') }} {{ p.pillar[:40] }}{% if p.pillar|length > 40 %}…{% endif %}
+        </span>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <a href="/thesis?code={{ c.code }}" style="font-size:11px">详情 →</a>
+    {% else %}
+      <p style="color:var(--muted);font-size:13px">暂无投资论点 · <a href="/thesis?code={{ c.code }}">创建论点</a></p>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+
+{% endblock %}
