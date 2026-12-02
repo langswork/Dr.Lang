@@ -21,7 +21,11 @@ from fastapi.templating import Jinja2Templates
 from .. import DISCLAIMER, __version__
 from ..config import load_config
 from ..db import get_db
-from ..scheduler import build_scheduler
+try:
+    from ..scheduler import build_scheduler
+except ImportError:  # 公开站不装 apscheduler,只展示评分快照
+    def build_scheduler():
+        return None
 
 # uvicorn 只配置了自己的 uvicorn.* logger,root logger 无 handler——
 # web 触发的流水线/业务日志全部被静默丢弃,运行中卡在哪一步完全不可见。
