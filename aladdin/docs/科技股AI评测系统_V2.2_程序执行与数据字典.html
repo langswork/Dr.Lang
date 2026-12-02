@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科技股 AI 评测系统 V2.2 程序执行与数据字典 · Aladdin</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="../index.html">← 首页</a>
+  <span class="doc-title">科技股 AI 评测系统 V2.2 程序执行与数据字典</span>
+</header>
+<main><article><p><strong>TECH STOCK AI RATING SYSTEM</strong></p>
+<p><strong>科技股 AI 评测系统 V2.2</strong></p>
+<p>程序执行规范 · 数据字典 · API / Agent Contract</p>
+<p><strong>V2.0 定框架 → V2.1 定算法 → V2.2 定字段、数据管线与程序接口</strong></p>
+<h2>0. V2.2 目标</h2>
+<p>本版直接面向工程实现。目标是让开发人员或 Coding Agent 不需要重新解释投研逻辑，即可建立 MVP 数据库、ETL、评分服务、证据服务和前端 API。V2.2 不改变 V2.1 的核心五维权重，而是把每个输入字段定义为可计算对象。</p>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>职责</th><th>禁止事项</th></tr></thead><tbody><tr><td>Source</td><td>原始公告/财报/行情/预期/行业数据</td><td>不得在源层混入AI推断</td></tr><tr><td>Normalize</td><td>口径、币种、周期、拆股、TTM/FY标准化</td><td>不得覆盖原始值</td></tr><tr><td>Feature</td><td>计算增长率、比率、分位、修正趋势</td><td>每个特征必须可追溯</td></tr><tr><td>Score</td><td>子指标→维度→Fundamental/Valuation/Timing</td><td>不得凭自然语言随意改分</td></tr><tr><td>Decision</td><td>Confidence + Veto + 三周期状态</td><td>规则优先于LLM自由判断</td></tr><tr><td>Explain</td><td>LLM生成解释</td><td>只能解释已有证据和评分结果</td></tr></tbody></table></div>
+<h2>1. 系统架构</h2>
+<p>DATA SOURCES
+  ↓
+Raw Store → Normalization → Feature Engine → Benchmark Engine
+                                      ↓
+Evidence Store ←─────────────── Scoring Engine
+                                      ↓
+                         Confidence / Veto Engine
+                                      ↓
+                         Horizon Decision Engine
+                                      ↓
+                           REST API / Web UI
+                                      ↓
+                         LLM Explanation Layer</p>
+<p>关键设计：LLM 不负责算核心财务分。LLM 负责非结构化证据抽取、产业语义判断和解释；确定性财务计算由程序完成。</p>
+<h2>2. 数据源策略</h2>
+<div class="table-wrap"><table><thead><tr><th>市场</th><th>P0 原始源</th><th>P1 结构化/商业源</th><th>更新</th></tr></thead><tbody><tr><td>美股</td><td>SEC EDGAR / 公司IR</td><td>行情与一致预期数据商</td><td>公告实时；行情日内/日；财务财报后</td></tr><tr><td>A股</td><td>交易所公告 / 巨潮资讯 / 公司公告</td><td>行情、一致预期与行业数据商</td><td>公告实时；行情日内/日；财务财报后</td></tr></tbody></table></div>
+<p>SEC 的 data.sec.gov 提供无需 API key 的 JSON REST API，可读取 submissions 与 XBRL company facts，并在申报传播后近实时更新；因此适合作为美股原始财务 P0 数据层。A股原始公告层优先使用交易所及巨潮资讯，巨潮为深交所法定信息披露平台体系的重要官方来源。</p>
+<h2>3. Security Master 字典</h2>
+<div class="table-wrap"><table><thead><tr><th>field</th><th>type</th><th>required</th><th>定义/规则</th><th>更新</th></tr></thead><tbody><tr><td>security_id</td><td>string</td><td>Y</td><td>内部永久ID，不用ticker作主键</td><td>首次</td></tr><tr><td>market</td><td>enum</td><td>Y</td><td>US / A_SHARE</td><td>首次</td></tr><tr><td>ticker</td><td>string</td><td>Y</td><td>当前交易代码；保留ticker_history</td><td>事件</td></tr><tr><td>company_name</td><td>string</td><td>Y</td><td>法定/常用名</td><td>事件</td></tr><tr><td>exchange</td><td>string</td><td>Y</td><td>NASDAQ/NYSE/SSE/SZSE/BSE等</td><td>事件</td></tr><tr><td>currency</td><td>string</td><td>Y</td><td>报告币种</td><td>事件</td></tr><tr><td>industry_l1/l2/l3</td><td>string</td><td>Y</td><td>内部行业树</td><td>季/事件</td></tr><tr><td>adapter</td><td>enum</td><td>Y</td><td>Semiconductor/SaaS/Cloud/AI_Hardware/Optical_PCB/Consumer_Tech/...</td><td>人工+AI复核</td></tr><tr><td>fiscal_year_end</td><td>date</td><td>Y</td><td>财年结束日</td><td>事件</td></tr><tr><td>cik</td><td>string</td><td>US</td><td>SEC CIK</td><td>首次</td></tr><tr><td>list_date</td><td>date</td><td>Y</td><td>上市日</td><td>首次</td></tr><tr><td>status</td><td>enum</td><td>Y</td><td>active/suspended/delisting/delisted</td><td>日</td></tr></tbody></table></div>
+<h2>4. Financials 原始字段</h2>
+<div class="table-wrap"><table><thead><tr><th>field</th><th>口径</th><th>派生用途</th></tr></thead><tbody><tr><td>revenue</td><td>季度+年度；reported</td><td>营收增长、TTM</td></tr><tr><td>gross_profit</td><td>reported</td><td>毛利率</td></tr><tr><td>operating_income</td><td>reported</td><td>营业利润率</td></tr><tr><td>net_income</td><td>GAAP/A股归母</td><td>净利、现金转化</td></tr><tr><td>adjusted_net_income</td><td>Non-GAAP或扣非，保留定义</td><td>EPS质量/扣非增长</td></tr><tr><td>eps_diluted</td><td>拆股调整后</td><td>EPS增长</td></tr><tr><td>operating_cash_flow</td><td>reported</td><td>现金流质量</td></tr><tr><td>capex</td><td>购建固定/无形等按市场标准化</td><td>FCF、Capex效率</td></tr><tr><td>free_cash_flow</td><td>OCF-Capex；同时保存数据商定义</td><td>FCF Margin/Yield</td></tr><tr><td>cash</td><td>现金及等价物+规则化短投</td><td>净现金</td></tr><tr><td>total_debt</td><td>有息债务</td><td>杠杆</td></tr><tr><td>equity</td><td>归母/股东权益</td><td>ROE</td></tr><tr><td>r_and_d</td><td>费用化研发；另存资本化研发</td><td>研发强度</td></tr><tr><td>sbc</td><td>美股股份支付</td><td>稀释质量</td></tr><tr><td>accounts_receivable</td><td>期末</td><td>应收质量</td></tr><tr><td>inventory</td><td>期末</td><td>库存周期</td></tr><tr><td>goodwill</td><td>期末</td><td>减值风险</td></tr></tbody></table></div>
+<h2>5. 财务标准化规则</h2>
+<ul><li>原始 reported_value 永不覆盖；normalized_value 单独存储。</li>
+<li>TTM = 最近4个可比季度；若公司财年变更或存在53周财年，按实际期间天数标记。</li>
+<li>增长率比较必须使用可比期间；并购导致口径断裂时增加 comparability_flag。</li>
+<li>美股同时保留 GAAP 与公司披露 Non-GAAP，不允许用 Non-GAAP 替换 GAAP 原始事实。</li>
+<li>A股盈利质量优先归母扣非净利润；若缺失则降低对应子项置信度。</li>
+<li>拆股/送转后 EPS 和每股数据统一复权；绝对利润不复权。</li>
+<li>币种转换仅用于跨公司展示；公司自身同比/利润率优先原币计算。</li></ul>
+<h2>6. Estimates / Revision 字典</h2>
+<div class="table-wrap"><table><thead><tr><th>field</th><th>定义</th><th>计算</th></tr></thead><tbody><tr><td>eps_fy1 / fy2</td><td>未来1/2财年一致预期EPS</td><td>保存as_of快照</td></tr><tr><td>revenue_fy1 / fy2</td><td>未来1/2财年营收预期</td><td>保存as_of快照</td></tr><tr><td>op_margin_fy1</td><td>未来营业利润率</td><td>一致预期</td></tr><tr><td>eps_rev_30d/60d/90d</td><td>当前FY1 EPS vs N日前FY1</td><td>(now-old)/abs(old)</td></tr><tr><td>rev_rev_30d/60d/90d</td><td>营收预期修正</td><td>同上</td></tr><tr><td>target_analyst_count</td><td>覆盖分析师数</td><td>置信度辅助</td></tr><tr><td>guidance_midpoint</td><td>公司指引中值</td><td>统一单位</td></tr><tr><td>guidance_beat_rate</td><td>历史指引兑现率</td><td>过去8季度</td></tr></tbody></table></div>
+<p>预期数据属于商业数据层时必须保留 vendor、as_of 和 analyst_count；禁止用过期预期与实时股价混算 PEG。</p>
+<h2>7. Market / Valuation 字典</h2>
+<div class="table-wrap"><table><thead><tr><th>field</th><th>公式/定义</th><th>频率</th></tr></thead><tbody><tr><td>price_close</td><td>复权收盘价</td><td>日</td></tr><tr><td>market_cap</td><td>价格×稀释后/市场标准股本</td><td>日</td></tr><tr><td>enterprise_value</td><td>市值+债务-现金等</td><td>日</td></tr><tr><td>forward_pe</td><td>Price / FY1 EPS；EPS≤0则N/A</td><td>日</td></tr><tr><td>peg</td><td>Forward PE / FY1-2 EPS CAGR(%)；增长≤0则N/A</td><td>日</td></tr><tr><td>ev_sales</td><td>EV / NTM或TTM Revenue，字段注明口径</td><td>日</td></tr><tr><td>ev_ebitda</td><td>EV / NTM或TTM EBITDA</td><td>日</td></tr><tr><td>fcf_yield</td><td>TTM FCF / Market Cap</td><td>日</td></tr><tr><td>pe_hist_pct</td><td>当前Forward PE在自身5年分位</td><td>日</td></tr><tr><td>peer_valuation_pct</td><td>同行估值反向分位</td><td>日</td></tr><tr><td>ret_1m/3m/6m/12m</td><td>复权收益</td><td>日</td></tr><tr><td>rel_strength</td><td>相对行业/指数收益</td><td>日</td></tr><tr><td>ma50_gap/ma200_gap</td><td>price/MA -1</td><td>日</td></tr><tr><td>volatility_60d</td><td>60日年化波动</td><td>日</td></tr></tbody></table></div>
+<h2>8. Industry Evidence 字典</h2>
+<div class="table-wrap"><table><thead><tr><th>field</th><th>type</th><th>评分规则</th></tr></thead><tbody><tr><td>market_share</td><td>number+period+source</td><td>优先权威行业数据；无可靠值=N/A</td></tr><tr><td>customer_validation_stage</td><td>enum</td><td>sample/test/small_batch/qualified/mass_production</td></tr><tr><td>order_stage</td><td>enum</td><td>intent/framework/firm_order/delivery/revenue_recognized</td></tr><tr><td>backlog</td><td>number</td><td>必须带币种、期间、定义</td></tr><tr><td>capacity_utilization</td><td>number</td><td>公司披露/可靠产业源</td></tr><tr><td>yield_rate</td><td>number</td><td>只在适用行业使用</td></tr><tr><td>ai_revenue</td><td>number/nullable</td><td>只有明确披露才填数值</td></tr><tr><td>ai_revenue_share</td><td>number/nullable</td><td>不可从模糊措辞推算</td></tr><tr><td>rpo_arr_nrr</td><td>number/nullable</td><td>SaaS/云适配</td></tr><tr><td>product_generation</td><td>string</td><td>芯片/光模块/PCB等代际</td></tr><tr><td>key_customer_concentration</td><td>number</td><td>最大/Top5客户占比</td></tr><tr><td>evidence_strength</td><td>0-100</td><td>按来源、阶段、交叉验证自动计算</td></tr></tbody></table></div>
+<h2>9. Evidence 对象：网站最重要的底层结构</h2>
+<p>{
+  &quot;evidence_id&quot;: &quot;EV_...&quot;,
+  &quot;security_id&quot;: &quot;...&quot;,
+  &quot;claim_type&quot;: &quot;ORDER|AI_REVENUE|CUSTOMER|RISK|MOAT|GUIDANCE&quot;,
+  &quot;claim&quot;: &quot;结构化短句&quot;,
+  &quot;value&quot;: null,
+  &quot;unit&quot;: null,
+  &quot;period&quot;: &quot;2026Q2&quot;,
+  &quot;source_tier&quot;: &quot;P0|P1|P2|P3|P4&quot;,
+  &quot;source_name&quot;: &quot;&quot;,
+  &quot;source_url_or_filing_id&quot;: &quot;&quot;,
+  &quot;publication_date&quot;: &quot;&quot;,
+  &quot;extracted_by&quot;: &quot;parser|llm|human&quot;,
+  &quot;verification&quot;: &quot;verified|single_source|conflict&quot;,
+  &quot;confidence&quot;: 0
+}</p>
+<p>任何 AI 产业竞争力、订单、客户、治理风险分数都必须关联 evidence_id。没有证据对象，就不能把自然语言结论写入评分数据库。</p>
+<h2>10. Feature Engine 字段</h2>
+<div class="table-wrap"><table><thead><tr><th>feature</th><th>公式</th></tr></thead><tbody><tr><td>revenue_growth_yoy</td><td>(Revenue_t / Revenue_t-4)-1</td></tr><tr><td>adj_profit_growth_yoy</td><td>(AdjNI_t / AdjNI_t-4)-1；基数异常需flag</td></tr><tr><td>gross_margin</td><td>GrossProfit/Revenue</td></tr><tr><td>op_margin</td><td>OperatingIncome/Revenue</td></tr><tr><td>fcf_margin</td><td>FCF/Revenue</td></tr><tr><td>cash_conversion</td><td>TTM FCF / TTM NetIncome；NI≤0切换规则</td></tr><tr><td>roe</td><td>TTM NetIncome / Avg Equity</td></tr><tr><td>roic</td><td>NOPAT / Avg Invested Capital</td></tr><tr><td>net_debt_ebitda</td><td>(Debt-Cash)/TTM EBITDA</td></tr><tr><td>r_and_d_intensity</td><td>R&amp;D/Revenue</td></tr><tr><td>sbc_revenue</td><td>SBC/Revenue</td></tr><tr><td>ar_growth_gap</td><td>AR YoY - Revenue YoY</td></tr><tr><td>inventory_growth_gap</td><td>Inventory YoY - Revenue YoY</td></tr><tr><td>capex_revenue</td><td>TTM Capex/TTM Revenue</td></tr><tr><td>incremental_roic</td><td>ΔNOPAT / ΔInvestedCapital；异常基数flag</td></tr><tr><td>eps_cagr_2y</td><td>FY2 EPS vs latest FY actual CAGR</td></tr><tr><td>revision_score_input</td><td>30/60/90d EPS/Revenue/Margin revision</td></tr></tbody></table></div>
+<h2>11. Benchmark Engine</h2>
+<ul><li>默认 peer_group = market + industry_l3 + adapter。</li>
+<li>有效样本≥20：使用该组；10–19：仍使用但 Confidence -5；&lt;10：扩大到 industry_l2。</li>
+<li>Winsorize 默认 2.5%/97.5%，但原始值保留。</li>
+<li>估值类‘越低越好’采用反向分位；增长、ROIC、Margin等采用正向分位。</li>
+<li>负PE、负PEG、分母接近0不进入普通分位，使用专门状态分支。</li>
+<li>行业分位每日/财报季重新计算，并保存 benchmark_snapshot_id，确保历史回测可复现。</li></ul>
+<h2>12. Score Engine 配置文件</h2>
+<p>metric:
+  id: us_profit_roic
+  dimension: profitability
+  weight: 0.20
+  markets: [US]
+  adapters: [&quot;*&quot;]
+  source_feature: roic
+  scoring:
+    percentile_weight: 0.50
+    absolute_weight: 0.30
+    trend_weight: 0.20
+  missing: renormalize
+  stale_days: 120
+  evidence_required: false</p>
+<p>所有权重必须放在配置文件/数据库，不写死在前端或 LLM prompt。这样 V2.3 回测调整权重时无需重写业务代码。</p>
+<h2>13. 缺失值执行逻辑</h2>
+<p><strong>DimensionScore = Σ(score_i × weight_i) / Σ(available_weight_i)</strong></p>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>动作</th></tr></thead><tbody><tr><td>普通字段缺失</td><td>N/A + 权重归一化</td></tr><tr><td>维度覆盖&lt;60%</td><td>dimension_confidence=LOW</td></tr><tr><td>总核心覆盖&lt;70%</td><td>禁止强方向状态</td></tr><tr><td>估值指标不适用</td><td>调用行业替代指标，不记0</td></tr><tr><td>未盈利</td><td>PE/PEG=N/A；切 EV/Sales + gross margin + runway</td></tr><tr><td>无一致预期</td><td>Revision=N/A；降低Confidence</td></tr><tr><td>产业证据无法验证</td><td>不打高分；不是自动0分，而是低证据/低置信度</td></tr></tbody></table></div>
+<h2>14. 数据新鲜度规则</h2>
+<div class="table-wrap"><table><thead><tr><th>数据</th><th>Fresh</th><th>Warning</th><th>Stale</th></tr></thead><tbody><tr><td>价格/行情</td><td>≤1交易日</td><td>2–3日</td><td>&gt;3交易日</td></tr><tr><td>财务</td><td>最新已披露季</td><td>落后1季</td><td>落后≥2季</td></tr><tr><td>一致预期</td><td>≤7日</td><td>8–30日</td><td>&gt;30日</td></tr><tr><td>订单/客户事件</td><td>最新公告已处理</td><td>有新公告待处理</td><td>关键证据&gt;180日未确认</td></tr><tr><td>行业份额</td><td>≤12个月</td><td>12–24个月</td><td>&gt;24个月</td></tr></tbody></table></div>
+<h2>15. Confidence Engine 伪代码</h2>
+<p>confidence =
+  0.35 * completeness +
+  0.20 * freshness +
+  0.25 * source_quality +
+  0.20 * cross_validation
+
+if core_coverage &lt; 0.70:
+    direction_gate = &quot;NO_STRONG_STATUS&quot;
+if confidence &lt; 50:
+    direction_gate = &quot;FACTS_ONLY&quot;
+elif confidence &lt; 70:
+    max_status_strength = &quot;OBSERVE_OR_WAIT&quot; </p>
+<h2>16. Hard Veto Engine 事件表</h2>
+<div class="table-wrap"><table><thead><tr><th>event_code</th><th>severity</th><th>来源要求</th><th>动作</th></tr></thead><tbody><tr><td>FRAUD_CONFIRMED</td><td>RED</td><td>监管/审计/司法P0</td><td>回避</td></tr><tr><td>GOING_CONCERN</td><td>RED/ORANGE</td><td>审计/正式披露</td><td>按资金方案判断</td></tr><tr><td>DELISTING_PROCESS</td><td>RED</td><td>交易所P0</td><td>回避</td></tr><tr><td>LIQUIDITY_GAP</td><td>ORANGE</td><td>财报+融资事实</td><td>最高等待</td></tr><tr><td>CORE_PRODUCT_BAN</td><td>ORANGE/RED</td><td>监管/公司公告</td><td>人工复核+限制</td></tr><tr><td>KEY_CUSTOMER_LOSS</td><td>ORANGE</td><td>公司/客户/多源</td><td>重算增长+降级</td></tr><tr><td>PLEDGE_GOVERNANCE_RISK</td><td>ORANGE</td><td>A股公告</td><td>组合触发</td></tr><tr><td>MASSIVE_DILUTION</td><td>YELLOW/ORANGE</td><td>正式融资文件</td><td>短中期降级</td></tr><tr><td>ACCOUNTING_RESTATEMENT</td><td>ORANGE/RED</td><td>正式重述</td><td>按重大性</td></tr></tbody></table></div>
+<h2>17. 三周期 Decision Engine</h2>
+<p><strong>Short = 35% Fundamental + 20% ValuationExpectation + 45% MarketTiming</strong></p>
+<p><strong>Mid   = 55% Fundamental + 25% ValuationExpectation + 20% MarketTiming</strong></p>
+<p><strong>Long  = 75% Fundamental + 20% ValuationExpectation + 5% MarketTiming</strong></p>
+<div class="table-wrap"><table><thead><tr><th>分数</th><th>模型状态</th></tr></thead><tbody><tr><td>85–100</td><td>买入</td></tr><tr><td>70–84</td><td>观察</td></tr><tr><td>55–69</td><td>等待</td></tr><tr><td>40–54</td><td>卖出</td></tr><tr><td>0–39</td><td>回避</td></tr></tbody></table></div>
+<p>执行顺序固定：Raw Score → Confidence Gate → Hard Veto → Special Rules → Final Status。数据库同时保存 raw_status 和 final_status，便于审计。</p>
+<h2>18. Special Rules</h2>
+<ul><li>Fundamental≥85 且 Valuation&lt;35：长期最高“观察”；公司质量分保持原值。</li>
+<li>Fundamental&lt;55：即使短期动量很强，长期不得输出“买入”。</li>
+<li>Revision&lt;40 且连续两次财报核心指标下修：中长期至少降一级。</li>
+<li>MarketTiming&lt;30：只显著影响短期，不允许把长期基本面直接打坏。</li>
+<li>红色Veto无条件覆盖；橙色Veto最高等待；黄色按周期降级。</li></ul>
+<h2>19. LLM Agent 的职责边界</h2>
+<div class="table-wrap"><table><thead><tr><th>LLM 可以做</th><th>LLM 不可以做</th></tr></thead><tbody><tr><td>从公告抽取订单阶段、客户验证、管理层指引</td><td>自己编财务数值</td></tr><tr><td>把产业证据映射到标准enum</td><td>绕过Score Engine直接改总分</td></tr><tr><td>判断一段披露属于事实/展望/风险</td><td>把传闻当P0/P1事实</td></tr><tr><td>生成3条正面证据、3条风险</td><td>无证据输出‘核心客户已验证’</td></tr><tr><td>解释分数变化</td><td>因为‘感觉很好’额外加分</td></tr><tr><td>提出upgrade/downgrade trigger</td><td>修改Hard Veto规则</td></tr></tbody></table></div>
+<h2>20. Agent Prompt Contract</h2>
+<p>SYSTEM:
+You are the evidence analyst, not the scoring engine.
+Return structured evidence only.
+Never invent values.
+Separate disclosed facts from management guidance and analyst inference.
+Every claim must include source/date/period/confidence.
+
+TASK:
+1. Classify evidence.
+2. Map order/customer/AI commercialization stage to allowed enums.
+3. Identify contradictions.
+4. Return JSON only.
+5. If evidence is insufficient, return null + reason.</p>
+<p>评分服务读取 Agent JSON 后再按配置计算；Agent 输出不能直接成为最终分数。</p>
+<h2>21. API 设计（MVP）</h2>
+<div class="table-wrap"><table><thead><tr><th>method</th><th>endpoint</th><th>用途</th></tr></thead><tbody><tr><td>GET</td><td>/v1/security/{id}</td><td>公司主数据</td></tr><tr><td>GET</td><td>/v1/security/{id}/score</td><td>最新V2.2评分</td></tr><tr><td>GET</td><td>/v1/security/{id}/score/history</td><td>历史评分</td></tr><tr><td>GET</td><td>/v1/security/{id}/evidence</td><td>证据链</td></tr><tr><td>GET</td><td>/v1/security/{id}/financials</td><td>标准化财务</td></tr><tr><td>GET</td><td>/v1/security/{id}/revisions</td><td>30/60/90日预期</td></tr><tr><td>GET</td><td>/v1/rankings?market=&amp;adapter=</td><td>市场/行业榜</td></tr><tr><td>POST</td><td>/v1/score/recompute</td><td>后台重算</td></tr><tr><td>POST</td><td>/v1/evidence/ingest</td><td>写入新证据</td></tr><tr><td>GET</td><td>/v1/model/version</td><td>权重与版本</td></tr></tbody></table></div>
+<h2>22. Score API 返回示例</h2>
+<p>{
+ &quot;security_id&quot;:&quot;US_NVDA&quot;,
+ &quot;model_version&quot;:&quot;2.2.0&quot;,
+ &quot;as_of&quot;:&quot;2026-09-20&quot;,
+ &quot;confidence&quot;:91,
+ &quot;scores&quot;:{
+   &quot;fundamental&quot;:88,
+   &quot;valuation_expectation&quot;:63,
+   &quot;market_timing&quot;:72
+ },
+ &quot;horizons&quot;:{
+   &quot;short&quot;:{&quot;raw_score&quot;:74,&quot;raw_status&quot;:&quot;观察&quot;,&quot;final_status&quot;:&quot;观察&quot;},
+   &quot;mid&quot;:{&quot;raw_score&quot;:79,&quot;raw_status&quot;:&quot;观察&quot;,&quot;final_status&quot;:&quot;观察&quot;},
+   &quot;long&quot;:{&quot;raw_score&quot;:83,&quot;raw_status&quot;:&quot;观察&quot;,&quot;final_status&quot;:&quot;观察&quot;}
+ },
+ &quot;dimensions&quot;:[],
+ &quot;vetoes&quot;:[],
+ &quot;evidence_ids&quot;:[],
+ &quot;upgrade_triggers&quot;:[],
+ &quot;downgrade_triggers&quot;:[]
+}</p>
+<p>示例仅用于接口结构，不代表对示例公司的当前实际评分。</p>
+<h2>23. 更新调度</h2>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>频率</th><th>触发</th></tr></thead><tbody><tr><td>price_job</td><td>交易日收盘/可选日内</td><td>行情</td></tr><tr><td>filing_job</td><td>15–60分钟轮询或事件流</td><td>新财报/公告</td></tr><tr><td>estimate_job</td><td>每日</td><td>一致预期更新</td></tr><tr><td>feature_job</td><td>源数据变化后</td><td>增量计算</td></tr><tr><td>benchmark_job</td><td>每日+财报季全量</td><td>同行分位</td></tr><tr><td>score_job</td><td>feature/benchmark变化后</td><td>增量重算</td></tr><tr><td>evidence_agent</td><td>新公告/IR材料</td><td>抽取非结构化证据</td></tr><tr><td>veto_job</td><td>新重大事件</td><td>即时</td></tr><tr><td>full_snapshot</td><td>每日收盘</td><td>回测快照</td></tr></tbody></table></div>
+<h2>24. 数据版本与可复现性</h2>
+<ul><li>每次评分保存 model_version、data_snapshot_id、benchmark_snapshot_id、calculated_at。</li>
+<li>任何历史页面必须读取当时快照，不能用今天的同行分位重算过去。</li>
+<li>权重变化升级 model_version；数据修正只升级 data_snapshot。</li>
+<li>回测禁止使用未来才知道的数据；以 publication_date / available_at 做 point-in-time 控制。</li>
+<li>这是防止 look-ahead bias 的核心工程要求。</li></ul>
+<h2>25. 前端字段契约</h2>
+<div class="table-wrap"><table><thead><tr><th>组件</th><th>必须字段</th></tr></thead><tbody><tr><td>Hero</td><td>base/fundamental、confidence、3周期final_status、as_of</td></tr><tr><td>五维卡</td><td>score、weight、delta、top_positive、top_negative</td></tr><tr><td>估值卡</td><td>metric、current、peer_pct、history_pct、as_of</td></tr><tr><td>Revision</td><td>30/60/90d EPS/Revenue/Margin</td></tr><tr><td>Evidence</td><td>claim、source、date、verification、confidence</td></tr><tr><td>Risk</td><td>event_code、severity、status、source</td></tr><tr><td>History</td><td>model_version、snapshot、score/status delta</td></tr><tr><td>Triggers</td><td>upgrade_condition / downgrade_condition</td></tr></tbody></table></div>
+<h2>26. MVP 不建议一开始做的东西</h2>
+<ul><li>不要一开始覆盖所有A股+所有美股；先各选 50–100 家高流动性科技公司。</li>
+<li>不要第一版就训练自有预测模型；先把数据口径、证据和回测做对。</li>
+<li>不要把新闻情绪直接塞进长期基本面分。</li>
+<li>不要让 LLM 自由决定权重。</li>
+<li>不要做跨A股/美股的绝对总榜。</li>
+<li>不要在没有 point-in-time 数据快照前宣称回测有效。</li></ul>
+<h2>27. 推荐 MVP 股票池与行业</h2>
+<p>工程上建议先覆盖数据质量最高、商业模式最容易标准化的科技板块，再扩展。</p>
+<div class="table-wrap"><table><thead><tr><th>市场</th><th>第一阶段适配器</th></tr></thead><tbody><tr><td>美股</td><td>Semiconductor / Cloud-Platform / SaaS / AI Hardware / Consumer Tech</td></tr><tr><td>A股</td><td>Semiconductor / AI Hardware-Server / Optical / PCB / Industrial Software / AI Application</td></tr></tbody></table></div>
+<p>每个 adapter 先人工选 10–20 家代表公司，跑通财务→特征→分位→评分→证据→状态→回测全链路，再扩全市场。</p>
+<h2>28. 验收测试</h2>
+<div class="table-wrap"><table><thead><tr><th>测试</th><th>通过标准</th></tr></thead><tbody><tr><td>财务一致性</td><td>随机20家公司核心财务与原始财报一致</td></tr><tr><td>Point-in-time</td><td>历史评分不读取未来公告/预期</td></tr><tr><td>缺失值</td><td>未盈利/无预期公司不会因N/A自动得0</td></tr><tr><td>行业适配</td><td>SaaS与芯片不会被同一PE逻辑误判</td></tr><tr><td>Veto</td><td>红色事件可稳定覆盖高总分</td></tr><tr><td>解释一致性</td><td>解释中的数字100%来自score/evidence对象</td></tr><tr><td>复现</td><td>同一snapshot+version重复计算结果一致</td></tr><tr><td>回测</td><td>训练/验证严格时间切分</td></tr></tbody></table></div>
+<h2>29. V2.2 → V2.3</h2>
+<p>V2.2 完成后，系统已经具备开发第一版网站的规格。V2.3 不应继续堆规则，而应做“历史回测与参数校准”：建立真实 point-in-time 样本，测试各子指标对未来 3/6/12/24 个月基本面与市场表现的解释力，再决定哪些权重保留、降低或删除。</p>
+<p>建议 V2.3 交付物：①回测数据规范；②因子 IC/分组测试；③行业中性测试；④权重敏感性；⑤V2.2 vs 校准模型对比；⑥最终 Production Weight。</p>
+<h2>30. 开发一句话总纲</h2>
+<p><strong>程序负责“算得准”，证据层负责“说得清”，AI负责“读得懂”；三者不要互相越权。</strong></p>
+<h2>附录：官方数据实现依据</h2>
+<p>美股：SEC EDGAR APIs 提供 submissions 和 XBRL company facts 的 JSON 接口；SEC 同时提供批量 companyfacts 数据，适合历史初始化。A股：原始公告与披露以交易所/巨潮体系作为 P0 层，商业数据源负责行情、预期和便于计算的结构化补充。</p>
+<p>开发时应进一步确认各商业数据源的授权、调用限制与再分发条款；V2.2 只定义逻辑接口，不绑定单一商业供应商。</p></article></main>
+<footer class="site-footer">
+  <div>Aladdin · A股 AI 科技股投资分析与决策辅助系统</div>
+  <div class="disclaimer">本系统定位为决策辅助工具,不对接实盘交易;全部输出仅供量化研究参考,不构成投资建议,不承担任何投资损失责任。</div>
+</footer>
+</body>
+</html>
