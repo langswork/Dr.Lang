@@ -1,54 +1,772 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>海光信息 · Aladdin</title><style>
-:root { --bg:#f5f5f7; --ink:#1d1d1f; --muted:#6e6e73; --good:#248a3d; --accent:#0071e3; --warning:#e68a00; --critical:#d70015; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
-a { color:inherit; text-decoration:none; }
-.wrap { max-width:1080px; margin:0 auto; padding:28px 16px 56px; }
-h1 { font-size:28px; margin:0; letter-spacing:-.03em; }
-.sub { color:var(--muted); margin:6px 0 18px; }
-.stats { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:14px; }
-.stat,.card,.panel { background:#fff; border-radius:16px; }
-.stat { padding:14px 16px; }
-.stat .k { color:var(--muted); font-size:12px; }
-.stat .n { font-size:28px; font-weight:650; letter-spacing:-.03em; }
-.good { color:var(--good); } .accent { color:var(--accent); } .warning { color:var(--warning); } .bad,.danger { color:var(--critical); }
-.tabs { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 16px; }
-.tab { border:0; background:#fff; border-radius:999px; padding:7px 12px; font:inherit; cursor:pointer; }
-.tab.active { background:var(--ink); color:#fff; }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.layer { display:contents; }
-.card { border-radius:18px; padding:16px; }
-.top { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
-.rank,.muted { color:var(--muted); font-size:12px; }
-.chip { border-radius:999px; padding:3px 10px; font-size:12px; font-weight:650; background:#f2f2f7; white-space:nowrap; }
-.chip.good { color:var(--good); background:#e9f7ee; }
-.chip.accent { color:var(--accent); background:#e8f1fd; }
-.chip.warning { color:var(--warning); background:#fff4e0; }
-.chip.danger { color:var(--critical); background:#fdecec; }
-.body { display:flex; gap:16px; margin-top:10px; }
-.hero { font-size:36px; font-weight:680; letter-spacing:-.04em; line-height:1; }
-.px { margin-top:6px; font-weight:650; font-size:13px; }
-.bars { flex:1; min-width:0; }
-.dimbar { display:grid; grid-template-columns:52px 1fr 32px; gap:8px; align-items:center; margin:4px 0; font-size:12px; }
-.track { height:6px; background:#eee; border-radius:99px; overflow:hidden; }
-.fill { display:block; height:100%; background:#1d1d1f; border-radius:99px; }
-.extra,.why,.note,.conf { margin-top:6px; font-size:12px; }
-.why { color:var(--warning); }
-.note,.conf,.muted { color:var(--muted); }
-.more { display:inline-block; margin-top:10px; font-size:13px; color:var(--accent); }
-.hidden { display:none !important; }
-.panel { padding:16px; margin:12px 0; }
-.kv { display:grid; grid-template-columns:140px 1fr; gap:6px 12px; font-size:14px; }
-footer { margin-top:18px; color:var(--muted); font-size:12px; }
-@media (max-width:800px) { .grid { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(2,1fr); } .kv { grid-template-columns:1fr; } }
-</style></head>
-<body><div class="wrap">
-<p class="sub"><a href="../index.html">← 评分卡</a></p>
-<h1>海光信息</h1>
-<p class="sub">688041 · 算力芯片 · ¥195.00 · 评分日 2026-12-01</p>
-<div class="panel"><div class="kv"><div class="muted">代码</div><div>688041</div><div class="muted">行业</div><div>算力芯片</div><div class="muted">分类</div><div>芯片</div><div class="muted">信号</div><div>卖出</div><div class="muted">综合</div><div>43.2</div><div class="muted">基本面</div><div>43.5</div><div class="muted">估值</div><div>35.8</div><div class="muted">时机</div><div>43.1</div><div class="muted">置信度</div><div>86.0</div><div class="muted">股息率</div><div>0.08%</div><div class="muted">市盈率TTM</div><div>132.11</div><div class="muted">市净率</div><div>—</div><div class="muted">一年涨幅</div><div>-22.7%</div><div class="muted">隐含回报</div><div>12.1%</div></div></div>
-<div class="panel"><b>隐含回报</b><div class="note">隐含回报 12.1% = 股息 0.08% + 取较低增速 +22.3%(利润 22.3278,营收 57.5843),可持续折减至 +12.0%;距 10% 目标 +2.1pp,调节 +1.2</div></div><div class="panel"><b>限制</b><div class="note">DEEP_DRAWDOWN 近250交易日最大回撤 57%(阈值 55%)</div></div>
-<footer>决策辅助，不构成投资建议。快照 2026-12-01。不含持仓。</footer>
-</div></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>海光信息 688041 · Aladdin</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script src="../static/plotly.min.js" charset="utf-8"></script>
+
+</head>
+<body class="">
+<div style="background:#fff8e6;border-bottom:1px solid #f0d48a;color:#6b4e00;font:13px/1.4 -apple-system,sans-serif;padding:8px 16px;text-align:center">
+这是 2026-12-02 的评分快照，供在线浏览。按钮不会刷新数据。实时评分在本机 http://127.0.0.1:8080/。
+</div>
+
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <h1><a href="../index.html">😈 Aladdin_lang</a></h1>
+    <nav class="nav">
+      
+      
+      <a href="../index.html" class="">评分卡</a>
+      
+      <a href="../cat-美股科技.html" class="">美股</a>
+      
+      <a href="../morning-note.html" class="">晨报</a>
+      
+      <a href="../screener.html" class="">筛选</a>
+      
+      <a href="../portfolio.html" class="">持仓</a>
+      
+      <a href="../sector.html" class="">行业</a>
+      
+      <a href="../earnings.html" class="">财报</a>
+      
+      <a href="../thesis.html" class="">论点</a>
+      
+      <a href="../catalysts.html" class="">催化剂</a>
+      
+      <a href="../risk.html" class="">风险</a>
+      
+      <a href="../backtest.html" class="">回测</a>
+      
+      <a href="../rules.html" class="">评分规则</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+      </button>
+      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+<div class="card hero-card">
+  <div>
+    <div class="stock-name">海光信息 <span style="color:var(--muted);font-weight:400">688041 · 算力芯片</span></div>
+    <div class="hero" style="margin-top:4px">43.2</div>
+    <div class="hero-sub">长期原始分 · 数据日期 2026-12-01 · 收盘 195.00
+      · 近一年 -23%
+    </div>
+  </div>
+  <div style="flex:1;min-width:260px">
+    
+    <div class="dimbar">
+      <span class="lbl">基本面</span>
+      <span class="track"><span class="fill" style="width:43.5%"></span></span>
+      <span class="val">44</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">估值</span>
+      <span class="track"><span class="fill" style="width:35.8%"></span></span>
+      <span class="val">36</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">时机</span>
+      <span class="track"><span class="fill" style="width:43.1%"></span></span>
+      <span class="val">43</span>
+    </div>
+    
+  </div>
+  <div>
+    <span class="chip serious"><span class="dot"></span>卖出</span>
+    <div class="hero-sub" style="margin-top:6px">置信度 86%</div>
+  </div>
+</div>
+
+
+
+<div class="card">
+  <h2 class="card-title">长期评级 <span style="color:var(--muted);font-weight:400;font-size:12px">1 年以上视角:75% 基本面 + 20% 估值 + 5% 时机</span></h2>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">长期原始分</div>
+      <div style="font-size:28px;font-weight:700">43.2</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">最终状态</div>
+      <span class="chip serious" style="font-size:15px">卖出</span>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 橙色否决:状态上限等待,进入人工复核</div>
+      
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 基本面&lt;55:长期不得输出买入</div>
+      
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 稳定否决(DEEP_DRAWDOWN):近250交易日最大回撤 57%(阈值 55%)</div>
+      
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 目标对齐:隐含回报 12.1% = 股息 0.08% + 取较低增速 +22.3%(利润 22.3278,营收 57.5843),可持续折减至 +12.0%;距 10% 目标 +2.1pp,调节 +1.2</div>
+      
+      
+    </div>
+  </div>
+</div>
+
+
+<div class="card card-danger">
+  <h2 class="card-title" style="color:var(--critical)">硬否决事件(V2.0 第8节)</h2>
+  
+  <div style="font-size:13px">· <b>ORANGE</b> 近250交易日最大回撤 57%(阈值 55%)<span style="color:var(--muted)">(market)</span></div>
+  
+  
+</div>
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">预期修正 Revision <span style="color:var(--muted);font-weight:400;font-size:12px">券商研报 EPS 预测变化 · 覆盖 16 家</span></h2>
+  
+  <div style="font-size:13px">
+    30/60/90 天 EPS 修正:
+    <span style="color:var(--critical)">-17.2%</span> /
+    <span style="color:var(--critical)">-20.3%</span> /
+    <span style="color:var(--critical)">-17.2%</span>
+    · 评级变化 +1
+    · 修正分 <b>23.6</b>
+  </div>
+  
+</div>
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">正反证据与监测指标</h2>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--good);margin-bottom:6px">▲ 正面证据(3)</div>
+      <div style="font-size:12px;margin-bottom:3px">· debt_ratio: +25.0%(92分)</div><div style="font-size:12px;margin-bottom:3px">· profit_yoy: +22.3%(70分)</div><div style="font-size:12px;margin-bottom:3px">· revenue_yoy: +57.6%(60分)</div>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--critical);margin-bottom:6px">▼ 风险证据</div>
+      <div style="font-size:12px;margin-bottom:3px">· ocf_to_profit: -0.7%(25分)</div><div style="font-size:12px;margin-bottom:3px">· dividend_yield: +0.1%(32分)</div><div style="font-size:12px;margin-bottom:3px">· [ORANGE] 近250交易日最大回撤 57%(阈值 55%)</div>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:6px">◉ 监测指标(状态可能改变的条件)</div>
+      <div style="font-size:12px;margin-bottom:3px">· 券商 EPS 预测连续两期下修(Revision 引擎)</div><div style="font-size:12px;margin-bottom:3px">· 营收同比增速回落至 29% 以下</div><div style="font-size:12px;margin-bottom:3px">· PE 突破自身 5 年历史 P80(估值透支)</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">估值与预期 <span style="color:var(--muted);font-weight:400;font-size:12px">一致预期数据未接入,估值模块按可得子项重归一</span></h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <tbody>
+      <tr><td>PE(TTM)</td><td>132.1</td></tr>
+      
+      
+      <tr><td>同行估值分位(越低越便宜)</td><td>17</td></tr>
+      <tr><td>自身5年历史分位</td><td>79</td></tr>
+      
+      <tr><td>股息率(TTM)</td><td>0.08%</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+
+
+
+
+	<div class="card">
+	  <h2 class="card-title">📊 可比公司分析 <span style="color:var(--muted);font-weight:400;font-size:12px">同赛道估值对比 · Comps Analysis</span></h2>
+	  <div class="scroll-x">
+	  <table class="grid">
+	    <thead><tr><th>股票</th><th>综合分</th><th>营收增速%</th><th>利润增速%</th><th>毛利率%</th><th>ROE%</th><th>负债率%</th><th>研发%</th></tr></thead>
+	    <tbody>
+	    
+	    <tr style="">
+	      <td><a href="../stock/AVGO.html">博通</a></td>
+	      <td>75</td>
+	      <td style="color:var(--good)">+85.5%</td>
+	      <td style="color:var(--good)">+215.3%</td>
+	      <td>75.5%</td>
+	      <td>44.2%</td>
+	      <td>37.3%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/NVDA.html">英伟达</a></td>
+	      <td>74</td>
+	      <td style="color:var(--good)">+103.2%</td>
+	      <td style="color:var(--good)">+107.7%</td>
+	      <td>74.9%</td>
+	      <td>117.4%</td>
+	      <td>12.5%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/603986.html">兆易创新</a></td>
+	      <td>66</td>
+	      <td style="color:var(--good)">+197.1%</td>
+	      <td style="color:var(--good)">+907.0%</td>
+	      <td>—%</td>
+	      <td>19.2%</td>
+	      <td>12.0%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/688008.html">澜起科技</a></td>
+	      <td>64</td>
+	      <td style="color:var(--good)">+33.4%</td>
+	      <td style="color:var(--good)">+100.4%</td>
+	      <td>—%</td>
+	      <td>19.5%</td>
+	      <td>6.9%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/300661.html">圣邦股份</a></td>
+	      <td>62</td>
+	      <td style="color:var(--good)">+53.7%</td>
+	      <td style="color:var(--good)">+124.1%</td>
+	      <td>—%</td>
+	      <td>9.1%</td>
+	      <td>15.7%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/688981.html">中芯国际</a></td>
+	      <td>58</td>
+	      <td style="color:var(--good)">+22.4%</td>
+	      <td style="color:var(--good)">+87.1%</td>
+	      <td>—%</td>
+	      <td>5.6%</td>
+	      <td>34.5%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/AMD.html">超威半导体</a></td>
+	      <td>57</td>
+	      <td style="color:var(--good)">+44.7%</td>
+	      <td style="color:var(--good)">+93.8%</td>
+	      <td>56.0%</td>
+	      <td>12.0%</td>
+	      <td>11.9%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600584.html">长电科技</a></td>
+	      <td>56</td>
+	      <td style="color:var(--good)">+8.0%</td>
+	      <td style="color:var(--good)">+67.1%</td>
+	      <td>—%</td>
+	      <td>7.3%</td>
+	      <td>48.4%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/688256.html">寒武纪</a></td>
+	      <td>55</td>
+	      <td style="color:var(--good)">+106.8%</td>
+	      <td style="color:var(--good)">+131.6%</td>
+	      <td>—%</td>
+	      <td>32.8%</td>
+	      <td>32.4%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/300474.html">景嘉微</a></td>
+	      <td>47</td>
+	      <td style="color:var(--good)">+11.7%</td>
+	      <td style="color:var(--muted)">—%</td>
+	      <td>—%</td>
+	      <td>-3.7%</td>
+	      <td>14.3%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="font-weight:650">
+	      <td><a href="../stock/688041.html">海光信息</a></td>
+	      <td>43</td>
+	      <td style="color:var(--good)">+57.6%</td>
+	      <td style="color:var(--good)">+22.3%</td>
+	      <td>—%</td>
+	      <td>14.4%</td>
+	      <td>25.0%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/603501.html">豪威集团</a></td>
+	      <td>37</td>
+	      <td style="color:var(--good)">+1.7%</td>
+	      <td style="color:var(--critical)">-29.0%</td>
+	      <td>—%</td>
+	      <td>9.2%</td>
+	      <td>37.5%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    </tbody>
+	  </table>
+	  </div>
+	  <div class="notes">基于最新报告期财务数据，同赛道内排名。当前股票加粗显示。</div>
+	</div>
+
+
+
+<div class="card">
+  <h2 class="card-title">📊 盘后市场数据 <span style="color:var(--muted);font-weight:400;font-size:12px">龙虎榜 · 资金流 · 研报 · 筹码(东财公开数据)</span></h2>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+    
+    <div style="flex:1;min-width:220px">
+      <div class="notes" style="margin-bottom:6px">筹码分布(2026-12-01)</div>
+      <div class="scroll-x">
+      <table class="grid">
+        <tbody>
+          <tr><td>获利比例</td><td><b>27.7%</b></td></tr>
+          <tr><td>平均成本</td><td>247.74</td></tr>
+          <tr><td>筹码峰</td><td>191.94</td></tr>
+          <tr><td>10% ~ 90% 成本区间</td><td>171.08 ~ 334.69</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    
+    
+    <div style="flex:1;min-width:250px">
+      <div class="notes" style="margin-bottom:6px">日级资金流(万元)</div>
+      <div class="scroll-x">
+      <table class="grid">
+        <thead><tr><th>日期</th><th>主力净流入</th><th>超大单</th><th>大单</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td>2026-12-01</td>
+            <td style="color:var(--critical)">-11199</td>
+            <td>-1880</td>
+            <td>-8517</td>
+          </tr>
+          
+          <tr>
+            <td>2026-11-30</td>
+            <td style="color:var(--critical)">-31447</td>
+            <td>-27267</td>
+            <td>-3982</td>
+          </tr>
+          
+          <tr>
+            <td>2026-11-20</td>
+            <td style="color:var(--good)">+17206</td>
+            <td>+25335</td>
+            <td>-7664</td>
+          </tr>
+          
+          <tr>
+            <td>2026-11-19</td>
+            <td style="color:var(--critical)">-68792</td>
+            <td>-66520</td>
+            <td>-1831</td>
+          </tr>
+          
+          <tr>
+            <td>2026-11-18</td>
+            <td style="color:var(--good)">+31132</td>
+            <td>+28137</td>
+            <td>+2013</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      </div>
+    </div>
+    
+    
+    
+    <div style="flex:1;min-width:250px">
+      <div class="notes" style="margin-bottom:6px">近期券商研报</div>
+      <div class="scroll-x">
+      <table class="grid">
+        <tbody>
+          
+          <tr>
+            <td>2026-11-13</td>
+            <td><span style="color:var(--good)">买入</span></td>
+            <td>华安证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="海光信息：人工智能推动下游需求增长，双芯协同布局成效显著">海光信息：人工智能推动下游需求增长，双芯协同布局成效显著</td>
+          </tr>
+          
+          <tr>
+            <td>2026-10-21</td>
+            <td><span style="color:var(--good)">增持</span></td>
+            <td>华龙证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="2026年三季报业绩点评报告：营收同比增长58%，国产算力龙头加速兑现">2026年三季报业绩点评报告：营收同比增长58%，国产算力龙头加速兑现</td>
+          </tr>
+          
+          <tr>
+            <td>2026-09-17</td>
+            <td><span style="color:var(--good)">增持</span></td>
+            <td>国信证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="半年度业绩高速增长，全栈布局夯实竞争壁垒">半年度业绩高速增长，全栈布局夯实竞争壁垒</td>
+          </tr>
+          
+          <tr>
+            <td>2026-08-17</td>
+            <td><span style="color:var(--good)">买入</span></td>
+            <td>山西证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="H1收入及利润保持高增，积极备货助力H2交付加速">H1收入及利润保持高增，积极备货助力H2交付加速</td>
+          </tr>
+          
+          <tr>
+            <td>2026-05-25</td>
+            <td><span style="color:var(--good)">买入</span></td>
+            <td>中银证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="双芯驱动，生态筑基，引领国产算力新纪元">双芯驱动，生态筑基，引领国产算力新纪元</td>
+          </tr>
+          
+          <tr>
+            <td>2026-05-07</td>
+            <td><span style="color:var(--good)">增持</span></td>
+            <td>诚通证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="海光信息2025年&amp;2026年第一季度业绩点评：业绩高增，“双芯战略”加速落地，国产算力加速发展">海光信息2025年&amp;2026年第一季度业绩点评：业绩高增，“双芯战略”加速落地，国产算力加速发展</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      </div>
+    </div>
+    
+  </div>
+  <div class="notes">龙虎榜盘后约 18:00 发布,完整采集后为 T-1。以上为市场公开信息展示,不参与评分。</div>
+</div>
+
+
+<div class="card">
+  <h2 class="card-title">K线(近120交易日,前复权,红涨绿跌)</h2>
+  <div id="kline" style="width:100%;height:420px"></div>
+</div>
+
+
+<div class="card accent">
+  <h2 class="card-title">💼 虚拟交易 <span style="color:var(--muted);font-weight:400;font-size:12px">模拟验证推荐合理性</span></h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">股数(整百股)</label>
+      <input type="number" id="trade-shares" value="100" min="100" step="100"
+             class="input" style="width:110px">
+    </div>
+    <div>
+      
+      <label class="field-label">参考价(最新收盘)</label>
+      <input type="text" id="trade-price"
+             value="195.00" readonly
+             class="input" style="width:110px;background:var(--grid)">
+    </div>
+    <button onclick="doTrade('buy')" class="btn btn-good">买入</button>
+    <button onclick="doTrade('sell')" class="btn btn-danger">卖出</button>
+    <span id="trade-msg" style="font-size:13px"></span>
+  </div>
+  <div class="notes" style="margin-top:8px">
+    参考价 = 最新行情 2026-12-01 收盘价(与下单成交价同源)。
+    
+    手续费万2.5(最低5元) · 卖出印花税0.05% · <a href="../portfolio.html">查看持仓 →</a>
+  </div>
+</div>
+
+<script>
+async function doTrade(dir) {
+  const shares = parseInt(document.getElementById('trade-shares').value);
+  const msg = document.getElementById('trade-msg');
+  msg.style.color = 'var(--ink-2)';
+  msg.textContent = '处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/' + dir, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code: '688041', shares, note: '个股页' + (dir==='buy'?'买入':'卖出')})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+  } catch (err) {
+    msg.style.color = 'var(--critical)';
+    msg.textContent = '请求失败: ' + err.message;
+  }
+}
+</script>
+
+<div class="card">
+  <h2 class="card-title">基本面明细(百分位基准:同分类股票)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>指标</th><th>原始值</th><th>子分</th><th>备注</th></tr></thead>
+    <tbody>
+    
+    
+    
+    <tr>
+      <td>营收同比增速%</td>
+      <td>57.5843</td>
+      <td>62.5</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>净利润同比增速%</td>
+      <td>22.3278</td>
+      <td>13.6</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>现金流/净利润</td>
+      <td>-0.703</td>
+      <td>4.5</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>资产负债率%</td>
+      <td>24.9733</td>
+      <td>45.8</td>
+      <td></td>
+    </tr>
+    
+    
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">技术面 / 风险面明细</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      
+      
+      <tr><td>均线排列(0-20)</td><td>8.0</td></tr>
+      
+      <tr><td>MACD(0-20)</td><td>13.0</td></tr>
+      
+      <tr><td>量价配合(0-20)</td><td>7.13</td></tr>
+      
+      <tr><td>相对强度RS(0-20)</td><td>6.18</td></tr>
+      
+      <tr><td>北向资金(0-20)</td><td>不可用</td></tr>
+      
+      <tr><td>60日年化波动率%</td><td>66.64(得分 54)</td></tr>
+      <tr><td>250日最大回撤%</td><td>57.36(得分 21)</td></tr>
+      <tr><td>流动性</td><td>得分 38(建仓约 0.001 天)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">· 北向资金数据不可用(需东财源),该项不计入</div>
+  <div class="notes">· 股权质押/商誉/解禁/业绩地雷项待接入 Tushare 后启用,当前未计入</div>
+</div>
+
+
+  
+  <div class="notes">· 置信度构成:完整度 100.0% · 新鲜度 100.0% · 来源质量 80 · 交叉验证 55</div>
+  
+</div>
+
+
+
+<script>
+const K = {"close": [259.58, 268.06, 284.67, 289.71, 279.87, 299.18, 294.18, 308.08, 327.85, 327.15, 317.0, 337.1, 360.28, 344.9, 354.84, 370.3, 349.9, 322.29, 325.4, 339.0, 342.6, 343.0, 363.46, 353.0, 345.0, 340.85, 324.11, 320.4, 304.88, 320.12, 344.53, 331.6, 312.0, 314.28, 313.59, 298.28, 284.0, 273.42, 277.0, 261.0, 275.35, 288.85, 291.05, 295.75, 290.44, 287.01, 287.66, 286.0, 280.99, 288.8, 280.08, 259.74, 246.33, 246.21, 230.81, 232.06, 230.96, 245.97, 245.49, 253.9, 250.43, 247.21, 246.2, 243.67, 242.71, 236.9, 235.8, 232.37, 230.89, 223.69, 224.6, 235.09, 232.0, 241.38, 246.45, 256.0, 251.66, 248.3, 240.5, 235.88, 226.8, 220.53, 219.59, 213.5, 209.74, 201.46, 193.82, 192.54, 191.5, 192.0, 193.3, 191.02, 201.1, 198.0, 187.03, 192.7, 185.88, 170.2, 177.0, 170.0, 187.5, 192.8, 189.5, 191.88, 190.0, 196.35, 202.37, 203.3, 190.0, 182.54, 189.1, 180.0, 164.25, 164.0, 163.01, 157.95, 157.88, 186.37, 199.7, 195.0], "dates": ["2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"], "high": [267.38, 269.37, 305.66, 292.98, 299.7, 299.86, 298.86, 309.61, 336.03, 334.65, 333.33, 342.0, 369.0, 358.0, 363.8, 377.79, 377.88, 348.6, 337.39, 353.53, 354.33, 359.04, 363.85, 395.17, 370.3, 351.01, 347.5, 337.5, 323.62, 320.99, 344.53, 349.0, 335.35, 319.36, 315.93, 314.8, 304.8, 288.0, 294.0, 277.9, 277.8, 293.48, 294.8, 298.76, 295.74, 292.77, 290.5, 296.99, 289.97, 288.8, 288.0, 273.46, 262.02, 249.32, 246.0, 234.59, 233.48, 249.67, 254.8, 254.05, 256.6, 249.85, 250.66, 251.38, 246.94, 247.99, 246.88, 234.99, 231.5, 227.8, 231.5, 237.51, 238.2, 245.8, 247.38, 269.74, 259.8, 255.56, 246.93, 241.49, 238.0, 228.89, 221.48, 220.2, 212.68, 208.79, 195.0, 198.0, 193.94, 194.45, 199.5, 195.37, 203.48, 200.0, 199.5, 194.27, 193.0, 181.93, 177.08, 175.0, 188.81, 195.9, 192.14, 196.16, 197.85, 197.97, 211.8, 213.65, 199.68, 192.66, 194.3, 185.0, 167.98, 165.39, 171.99, 163.4, 159.98, 186.98, 203.83, 201.54], "low": [255.72, 259.39, 281.53, 278.87, 279.87, 281.88, 291.07, 284.97, 308.74, 316.52, 312.72, 310.01, 338.0, 337.93, 339.8, 354.24, 346.3, 320.76, 317.03, 327.8, 328.58, 342.01, 335.5, 352.51, 339.1, 319.09, 320.51, 315.0, 298.0, 299.92, 306.23, 324.69, 310.18, 303.0, 301.1, 293.15, 273.55, 265.05, 277.0, 259.4, 259.5, 277.0, 282.32, 288.55, 285.73, 285.51, 283.59, 285.36, 276.6, 279.33, 273.0, 256.11, 244.16, 242.22, 227.07, 225.75, 228.2, 240.0, 244.0, 238.33, 248.51, 243.6, 244.18, 241.49, 234.06, 236.28, 234.32, 230.66, 225.37, 220.77, 222.6, 224.0, 231.5, 236.89, 241.04, 254.6, 251.38, 247.7, 238.3, 232.0, 226.1, 219.0, 209.66, 212.8, 202.52, 200.86, 189.08, 189.94, 187.3, 186.0, 191.89, 189.28, 186.0, 193.25, 186.8, 188.11, 183.51, 170.02, 171.0, 164.0, 166.99, 183.0, 182.68, 189.45, 189.88, 187.74, 197.0, 201.17, 186.68, 180.02, 182.01, 156.05, 161.0, 157.01, 162.5, 156.5, 153.33, 156.81, 182.4, 193.03], "open": [260.37, 266.88, 284.87, 282.25, 299.68, 287.87, 298.86, 287.87, 309.86, 329.85, 324.0, 314.0, 339.0, 355.0, 347.99, 360.2, 368.0, 336.6, 327.0, 340.0, 334.0, 349.0, 346.21, 366.0, 347.0, 347.9, 346.0, 319.78, 317.0, 311.0, 326.2, 338.0, 334.82, 311.0, 315.93, 307.99, 303.94, 284.58, 292.0, 277.0, 263.99, 280.0, 283.32, 291.03, 295.7, 285.79, 289.05, 293.3, 289.97, 281.0, 287.94, 273.05, 261.99, 245.0, 246.0, 226.98, 232.0, 240.0, 244.1, 239.5, 252.25, 247.39, 250.01, 249.0, 246.0, 246.0, 242.0, 232.0, 228.02, 225.6, 224.6, 224.98, 233.0, 236.89, 247.0, 265.0, 258.5, 249.5, 246.93, 239.02, 236.2, 226.8, 217.78, 216.9, 210.0, 207.0, 193.8, 196.01, 190.78, 189.91, 195.84, 195.0, 190.35, 200.0, 198.15, 194.0, 193.0, 181.5, 176.0, 175.0, 168.3, 184.0, 183.75, 192.0, 196.5, 188.18, 197.57, 210.0, 198.01, 187.95, 187.2, 185.0, 163.06, 160.0, 169.92, 158.9, 159.74, 159.0, 186.37, 194.43]};
+function draw() {
+  const T = plotTheme();
+  // 悬浮框附加当日涨跌幅(相对前一交易日收盘)
+  const pct = K.close.map((c, i) => {
+    if (i === 0 || !K.close[i-1]) return '涨跌幅 —';
+    const p = (c / K.close[i-1] - 1) * 100;
+    return '涨跌幅 ' + (p >= 0 ? '+' : '') + p.toFixed(2) + '%';
+  });
+  Plotly.newPlot('kline', [{
+    type: 'candlestick', x: K.dates,
+    open: K.open, high: K.high, low: K.low, close: K.close,
+    increasing: { line: { color: T.up, width: 1 }, fillcolor: T.up },
+    decreasing: { line: { color: T.down, width: 1 }, fillcolor: T.down },
+    text: pct, hoverinfo: 'x+y+text',
+    name: '日K',
+  }], {
+    ...T.base,
+    xaxis: { ...T.base.xaxis, rangeslider: { visible: false }, type: 'category', nticks: 10 },
+    yaxis: T.base.yaxis,
+    showlegend: false, dragmode: 'pan',
+  }, { displayModeBar: false, responsive: true });
+}
+draw();
+registerChart(draw);
+</script>
+
+  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>

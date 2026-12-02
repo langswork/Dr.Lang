@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>评分规则 · Aladdin</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+</head>
+<body class="">
+<div style="background:#fff8e6;border-bottom:1px solid #f0d48a;color:#6b4e00;font:13px/1.4 -apple-system,sans-serif;padding:8px 16px;text-align:center">
+这是 2026-12-02 的评分快照，供在线浏览。按钮不会刷新数据。实时评分在本机 http://127.0.0.1:8080/。
+</div>
+
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <h1><a href="index.html">😈 Aladdin_lang</a></h1>
+    <nav class="nav">
+      
+      
+      <a href="index.html" class="">评分卡</a>
+      
+      <a href="cat-美股科技.html" class="">美股</a>
+      
+      <a href="morning-note.html" class="">晨报</a>
+      
+      <a href="screener.html" class="">筛选</a>
+      
+      <a href="portfolio.html" class="">持仓</a>
+      
+      <a href="sector.html" class="">行业</a>
+      
+      <a href="earnings.html" class="">财报</a>
+      
+      <a href="thesis.html" class="">论点</a>
+      
+      <a href="catalysts.html" class="">催化剂</a>
+      
+      <a href="risk.html" class="">风险</a>
+      
+      <a href="backtest.html" class="">回测</a>
+      
+      <a href="rules.html" class="active">评分规则</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+      </button>
+      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+<div class="card">
+  <h2 class="card-title">📐 评分规则说明(V2.4 评测引擎 · scoring_version 9)</h2>
+  <div class="notes" style="margin-bottom:10px">
+    系统只评价<strong>长期(1 年以上)质量</strong>,不预测短期涨跌。首页按"长期综合分"排名,
+    买卖信号看状态带;政策面/舆情面不进分数(文档第 26 节)。数据基于最近交易日收盘,
+    每日 18:05 自动更新,错过自动补跑。
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">1. 三大模块</h2>
+  <table class="grid">
+    <thead><tr><th>模块</th><th>构成(缺失子项按剩余权重重归一)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>基本面 F</b></td>
+        <td>0.15×池内百分位 + 0.65×锚点表绝对值 + 0.20×环比趋势。<br>
+            <span class="notes">锚点指标:营收/利润同比增速(钟形曲线,稳健增长 8-12% 得分最高)、毛利率、ROE(年化口径)、经营现金流/净利润、负债率、股息率;券商 EPS 预期修正作为注入分进入增长桶。</span></td>
+      </tr>
+      <tr>
+        <td><b>估值预期 V</b></td>
+        <td>0.40×同行 PE 反向分位 + 0.20×自身历史分位 + 0.15×FCF 收益率 + 0.25×股息率锚点。<br>
+            <span class="notes">V2.5:股息率是绝对估值锚。V2.6:水电/核电/电网的历史分位改用市净率,PE 长期处在高位是电价机制,不是卖出理由。缺失子项重归一。</span></td>
+      </tr>
+      <tr>
+        <td><b>市场时机 T</b></td>
+        <td>0.55×技术形态(均线/MACD/量价/相对强弱) + 0.25×波动率反向分位 + 0.20×近一年收益锚点。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 class="card-title">2. 长期综合分</h2>
+  <div style="font-size:14px;margin-bottom:6px"><b>长期 = 0.75×基本面 + 0.20×估值 + 0.05×时机</b>(2026-09-20 起仅输出长期视角)</div>
+  <div class="notes">技术面权重仅 5% —— 排名对短期涨跌不敏感是设计使然:大跌反映在时机模块里,
+  但长期排名主要由基本面与估值决定。缺失模块按剩余权重重归一,模块全缺失则状态为回避。</div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">3. 状态带(绝对分,非百分位)</h2>
+  <table class="grid">
+    <thead><tr><th>分数</th><th>状态</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td><b>80 ~ 100</b></td><td style="color:var(--good);font-weight:650">买入</td><td>建仓候选(还须过买入门槛,见 §7)</td></tr>
+      <tr><td><b>65 ~ 79</b></td><td>观察</td><td>质量达标,等待确认</td></tr>
+      <tr><td><b>55 ~ 64</b></td><td style="color:var(--warning)">等待</td><td>暂不动作,跟踪驱动结构变化</td></tr>
+      <tr><td><b>40 ~ 54</b></td><td style="color:var(--critical)">卖出</td><td>已持仓者按纪律离场/减仓</td></tr>
+      <tr><td><b>0 ~ 39</b></td><td style="color:var(--critical);font-weight:650">回避</td><td>存在一级否决或评分过低,不纳入投资池</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 class="card-title">4. 决策链(执行顺序固定)</h2>
+  <div style="font-size:13px;line-height:2">
+    <b>原始分</b> → ①置信度门控 → ②硬否决 → ③特殊规则 → ④买入门槛 → ⑤稳定否决 → <b>最终状态</b>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">5. 置信度门控</h2>
+  <table class="grid">
+    <thead><tr><th>条件</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td>核心数据覆盖 &lt; 70%</td><td>禁止强方向状态(强状态封顶观察,弱状态托底等待)</td></tr>
+      <tr><td>置信度 &lt; 50</td><td>强制等待(仅陈述事实)</td></tr>
+      <tr><td>置信度 &lt; 70</td><td>状态上限观察</td></tr>
+    </tbody>
+  </table>
+  <div class="notes">置信度 = 0.35×完整度 + 0.20×新鲜度 + 0.25×来源质量 + 0.20×交叉验证。</div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">6. 否决体系</h2>
+  <table class="grid">
+    <thead><tr><th>级别</th><th>触发条件</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--critical);font-weight:650">红色</td><td>年报风险信号极强(LLM 结构化解析,整体 negative 且 ≥85)</td><td>无条件回避</td></tr>
+      <tr><td style="color:var(--warning)">橙色</td><td>资产负债率 ≥75%(债务压力代理);年报大客户集中度风险 ≥80</td><td>状态上限等待,进入人工复核</td></tr>
+      <tr><td style="color:var(--warning)">黄色</td><td>近一年涨幅 ≥80%(拥挤度代理)</td><td>状态降一级(2026-11-19 起对长期同样生效)</td></tr>
+      <tr><td style="color:var(--warning)">稳定否决</td><td>60 日波动率处于同组前 10% / 近 250 日最大回撤 ≥55%<br><span class="notes">(V2.4 调整:回撤阈值 40%→55%,对齐"长周期稳定 ~10% 年化、不追高波动"目标)</span></td><td>长期状态封顶观察;质量在售豁免:基本面 ≥78 且估值 ≥62 且数据覆盖率 ≥85 时不封顶(状态为观察并附注)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 class="card-title">7. 买入附加门槛与特殊规则</h2>
+  <table class="grid">
+    <thead><tr><th>规则</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>买入门槛</td><td>基本面 ≥70 且数据覆盖率 ≥80%(状态为买入时逐条校验)</td></tr>
+      <tr><td>质量/估值背离</td><td>基本面 ≥85 但估值 &lt;35 → 长期最高观察(质量分保留)</td></tr>
+      <tr><td>基本面底线</td><td>基本面 &lt;55 → 长期不得输出买入</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 class="card-title">8. 不参与评分的内容</h2>
+  <div class="notes" style="line-height:2">
+    · <b>政策面 / 舆情面</b>:不进分数(文档第 26 节),个股新闻仅作为证据层入库备用;<br>
+    · <b>首页五层标签</b>(能源/芯片/基础建设/模型/应用,黄仁勋五层理论):纯展示分类,不参与任何计算;<br>
+    · <b>龙虎榜 / 券商研报 / 北向资金</b>:页面展示信息,不直接加减分(研报仅经 EPS 预期修正进入基本面桶);<br>
+    · <b>百分位口径</b>:池内同分类股票横向比较(美股按美股池独立坐标),锚点表按科技成长股校准 ——
+    能源/消费品等跨行业基准组的综合分天然偏低,属预期行为,不做行业间直接比较。
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">9. 数据节奏</h2>
+  <table class="grid">
+    <thead><tr><th>环节</th><th>时间</th></tr></thead>
+    <tbody>
+      <tr><td>每日评分流水线</td><td>每个交易日 18:05 自动运行(当天收盘当天评);机器睡眠错过则醒来后 60 秒内自动补跑</td></tr>
+      <tr><td>每周回测</td><td>周六 10:00,按"稳定目标分"(收益 15% 封顶计酬,波动&gt;15%/回撤&gt;20% 扣分)校准参考权重</td></tr>
+      <tr><td>年报/半年报检查</td><td>每月第一个周日(下载 PDF + LLM 结构化风险解析)</td></tr>
+      <tr><td>数据源</td><td>行情:新浪/东财/yfinance(美股);财务:新浪/东财;估值:百度 PE 历史/yfinance;研报:东财</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="notes" style="margin-top:12px">本系统输出为量化研究参考,不构成投资建议</div>
+
+
+  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>

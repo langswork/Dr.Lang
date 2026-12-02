@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>组合风险 · Aladdin</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script src="static/plotly.min.js" charset="utf-8"></script>
+
+</head>
+<body class="">
+<div style="background:#fff8e6;border-bottom:1px solid #f0d48a;color:#6b4e00;font:13px/1.4 -apple-system,sans-serif;padding:8px 16px;text-align:center">
+这是 2026-12-02 的评分快照，供在线浏览。按钮不会刷新数据。实时评分在本机 http://127.0.0.1:8080/。
+</div>
+
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <h1><a href="index.html">😈 Aladdin_lang</a></h1>
+    <nav class="nav">
+      
+      
+      <a href="index.html" class="">评分卡</a>
+      
+      <a href="cat-美股科技.html" class="">美股</a>
+      
+      <a href="morning-note.html" class="">晨报</a>
+      
+      <a href="screener.html" class="">筛选</a>
+      
+      <a href="portfolio.html" class="">持仓</a>
+      
+      <a href="sector.html" class="">行业</a>
+      
+      <a href="earnings.html" class="">财报</a>
+      
+      <a href="thesis.html" class="">论点</a>
+      
+      <a href="catalysts.html" class="">催化剂</a>
+      
+      <a href="risk.html" class="active">风险</a>
+      
+      <a href="backtest.html" class="">回测</a>
+      
+      <a href="rules.html" class="">评分规则</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+      </button>
+      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+
+
+<div class="card" style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
+  <div>
+    <div class="hero">1.68%</div>
+    <div class="hero-sub">单日 VaR(95%,历史模拟,250 交易日窗口)</div>
+  </div>
+  <div style="flex:1;min-width:220px;font-size:13px;color:var(--ink-2)">
+    
+    <div>口径:虚拟组合持仓 12 只</div>
+    <div>快照日期:2026-12-02 · 随每日流水线更新,本页打开时实时重算</div>
+  </div>
+  
+  <div><span class="chip serious"><span class="dot"></span>5 项风控警报</span></div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">组合成员与权重(单票上限 15% · 单一赛道上限 40%)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>代码</th><th>名称</th><th>赛道</th><th>权重</th><th>市值(元)</th></tr></thead>
+    <tbody>
+    
+    <tr>
+      <td><a href="stock/600938.html">600938</a></td>
+      <td>中国海油</td><td>石油油气</td>
+      <td>15.1%</td>
+      <td>1,493,140</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/603259.html">603259</a></td>
+      <td>药明康德</td><td>医药科技</td>
+      <td>14.8%</td>
+      <td>1,464,603</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/NVDA.html">NVDA</a></td>
+      <td>英伟达</td><td>算力芯片</td>
+      <td>14.5%</td>
+      <td>1,437,784</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/META.html">META</a></td>
+      <td>Meta</td><td>AI应用软件</td>
+      <td>13.9%</td>
+      <td>1,377,797</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/600900.html">600900</a></td>
+      <td>长江电力</td><td>电力</td>
+      <td>9.8%</td>
+      <td>965,934</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002415.html">002415</a></td>
+      <td>海康威视</td><td>AI应用软件</td>
+      <td>7.3%</td>
+      <td>723,980</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/600406.html">600406</a></td>
+      <td>国电南瑞</td><td>电网设备</td>
+      <td>5.0%</td>
+      <td>497,330</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/688111.html">688111</a></td>
+      <td>金山办公</td><td>AI应用软件</td>
+      <td>4.6%</td>
+      <td>453,000</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/601985.html">601985</a></td>
+      <td>中国核电</td><td>电力</td>
+      <td>4.4%</td>
+      <td>431,739</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002236.html">002236</a></td>
+      <td>大华股份</td><td>AI应用软件</td>
+      <td>4.3%</td>
+      <td>425,477</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002594.html">002594</a></td>
+      <td>比亚迪</td><td>智能驾驶</td>
+      <td>3.2%</td>
+      <td>314,962</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002230.html">002230</a></td>
+      <td>科大讯飞</td><td>AI应用软件</td>
+      <td>3.0%</td>
+      <td>294,626</td>
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  
+  <div id="weight-chart" style="width:100%;height:468px;margin-top:12px"></div>
+  
+  
+  <div class="notes" style="color:var(--critical)">⚠ 单票超限:600938 占比 15.1% 超过上限 15.0%</div>
+  
+</div>
+
+<div class="card">
+  <h2 class="card-title">压力测试(固定情景假设,损失占组合市值)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>情景</th><th>估计损失</th><th>假设说明</th></tr></thead>
+    <tbody>
+    
+    <tr>
+      <td>流动性冲击(急速清仓)</td>
+      <td style="color:var(--critical)">-0.0%</td>
+      <td style="color:var(--ink-2)">按单日成交≤日均额2%测算,最长清仓 0.1 天,每多1天冲击成本0.5%</td>
+    </tr>
+    
+    <tr>
+      <td>单日板块跌停(最坏赛道)</td>
+      <td style="color:var(--critical)">-3.77%</td>
+      <td style="color:var(--ink-2)">假设「AI应用软件」内持仓全部跌停(主板-10%/科创创业-20%)</td>
+    </tr>
+    
+    <tr>
+      <td>美国出口管制升级</td>
+      <td style="color:var(--critical)">-4.75%</td>
+      <td style="color:var(--ink-2)">算力芯片/服务器/光模块 -15%,其余 -3%(固定假设)</td>
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  
+  <div id="stress-chart" style="width:100%;height:162px;margin-top:12px"></div>
+  
+</div>
+
+<div class="card">
+  <h2 class="card-title">同质化检查(250日收益相关系数 > 0.85)</h2>
+  
+  <div style="font-size:13px;color:var(--ink-2)">未发现相关系数超过 0.85 的组合。</div>
+  
+</div>
+
+<div class="card">
+  <h2 class="card-title">止损纪律(个股 -12% 减仓 · 组合 -8% 降仓)</h2>
+  
+  
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -16.0%,触发减仓提示</div>
+  
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -14.9%,触发减仓提示</div>
+  
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -19.8%,触发减仓提示</div>
+  
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -14.9%,触发减仓提示</div>
+  
+  
+</div>
+
+
+<script>
+(function(){
+  const members = [{"code": "600938", "name": "\u4e2d\u56fd\u6d77\u6cb9", "sector": "\u77f3\u6cb9\u6cb9\u6c14", "value": 1493140.0, "weight": 0.1511}, {"code": "603259", "name": "\u836f\u660e\u5eb7\u5fb7", "sector": "\u533b\u836f\u79d1\u6280", "value": 1464603.0, "weight": 0.1482}, {"code": "NVDA", "name": "\u82f1\u4f1f\u8fbe", "sector": "\u7b97\u529b\u82af\u7247", "value": 1437784.0, "weight": 0.1455}, {"code": "META", "name": "Meta", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 1377797.0, "weight": 0.1394}, {"code": "600900", "name": "\u957f\u6c5f\u7535\u529b", "sector": "\u7535\u529b", "value": 965934.0, "weight": 0.0978}, {"code": "002415", "name": "\u6d77\u5eb7\u5a01\u89c6", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 723980.0, "weight": 0.0733}, {"code": "600406", "name": "\u56fd\u7535\u5357\u745e", "sector": "\u7535\u7f51\u8bbe\u5907", "value": 497330.0, "weight": 0.0503}, {"code": "688111", "name": "\u91d1\u5c71\u529e\u516c", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 453000.0, "weight": 0.0458}, {"code": "601985", "name": "\u4e2d\u56fd\u6838\u7535", "sector": "\u7535\u529b", "value": 431739.0, "weight": 0.0437}, {"code": "002236", "name": "\u5927\u534e\u80a1\u4efd", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 425477.0, "weight": 0.0431}, {"code": "002594", "name": "\u6bd4\u4e9a\u8fea", "sector": "\u667a\u80fd\u9a7e\u9a76", "value": 314962.0, "weight": 0.0319}, {"code": "002230", "name": "\u79d1\u5927\u8baf\u98de", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 294626.0, "weight": 0.0298}];
+  const stress = [{"loss_pct": 0.0, "name": "\u6d41\u52a8\u6027\u51b2\u51fb(\u6025\u901f\u6e05\u4ed3)", "note": "\u6309\u5355\u65e5\u6210\u4ea4\u2264\u65e5\u5747\u989d2%\u6d4b\u7b97,\u6700\u957f\u6e05\u4ed3 0.1 \u5929,\u6bcf\u591a1\u5929\u51b2\u51fb\u6210\u672c0.5%"}, {"loss_pct": 3.77, "name": "\u5355\u65e5\u677f\u5757\u8dcc\u505c(\u6700\u574f\u8d5b\u9053)", "note": "\u5047\u8bbe\u300cAI\u5e94\u7528\u8f6f\u4ef6\u300d\u5185\u6301\u4ed3\u5168\u90e8\u8dcc\u505c(\u4e3b\u677f-10%/\u79d1\u521b\u521b\u4e1a-20%)"}, {"loss_pct": 4.75, "name": "\u7f8e\u56fd\u51fa\u53e3\u7ba1\u5236\u5347\u7ea7", "note": "\u7b97\u529b\u82af\u7247/\u670d\u52a1\u5668/\u5149\u6a21\u5757 -15%,\u5176\u4f59 -3%(\u56fa\u5b9a\u5047\u8bbe)"}];
+  function draw(){
+    const T = plotTheme();
+    // 权重条形图:量级任务,单色(系列蓝);数值直接标注,文字用 ink token 不用系列色
+    if (members.length > 1) {
+      const sorted = [...members].sort((a,b) => Number(b.weight) - Number(a.weight));
+      Plotly.newPlot('weight-chart', [{
+        type: 'bar', orientation: 'h',
+        x: sorted.map(m => +(Number(m.weight) * 100).toFixed(1)),
+        y: sorted.map(m => m.name + ' ' + (m.sector || '')),
+        marker: { color: T.series },
+        text: sorted.map(m => (Number(m.weight) * 100).toFixed(1) + '%'),
+        textposition: 'outside', cliponaxis: false,
+        textfont: { color: T.ink2 },
+        hovertext: sorted.map(m => m.code + ' ' + m.name + ' · ' + (m.sector || '') + ' · 市值 ' + (Number(m.value)/1e4).toFixed(1) + '万'),
+        hoverinfo: 'text',
+      }], {
+        ...T.base,
+        bargap: 0.3,
+        xaxis: { ...T.base.xaxis, ticksuffix: '%', rangemode: 'tozero' },
+        yaxis: { ...T.base.yaxis, automargin: true },
+        showlegend: false,
+      }, {displayModeBar: false, responsive: true});
+    }
+    // 压力测试条形图:损失量级,单色(风险红),按损失从小到大排列
+    if (stress.length) {
+      const sorted = [...stress].sort((a,b) => Number(a.loss_pct) - Number(b.loss_pct));
+      Plotly.newPlot('stress-chart', [{
+        type: 'bar', orientation: 'h',
+        x: sorted.map(s => -Number(s.loss_pct)),
+        y: sorted.map(s => s.name),
+        marker: { color: T.critical },
+        text: sorted.map(s => '-' + s.loss_pct + '%'),
+        textposition: 'outside', cliponaxis: false,
+        textfont: { color: T.ink2 },
+        hovertext: sorted.map(s => s.note),
+        hoverinfo: 'text',
+      }], {
+        ...T.base,
+        bargap: 0.3,
+        xaxis: { ...T.base.xaxis, ticksuffix: '%', rangemode: 'tozero' },
+        yaxis: { ...T.base.yaxis, automargin: true },
+        showlegend: false,
+      }, {displayModeBar: false, responsive: true});
+    }
+  }
+  draw();
+  registerChart(draw);
+})();
+</script>
+
+
+
+
+  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>
