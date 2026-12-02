@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}催化剂日历 — Aladdin{% endblock %}
+{% block content %}
+
+<div style="display:flex;align-items:baseline;gap:12px;margin:16px 0 8px;flex-wrap:wrap">
+  <span class="hero-sub">{{ preview.summary }}</span>
+  <a href="/catalysts?days=30" style="font-size:12px">30天</a>
+  <a href="/catalysts?days=90" style="font-size:12px">90天</a>
+  <button id="scan-btn" class="chip" style="cursor:pointer;font-size:12px;margin-left:auto">扫描催化剂</button>
+</div>
+
+{% if preview.high_impact_this_week %}
+<div class="card" style="border-left:3px solid var(--serious);margin-bottom:16px">
+  <h3 class="card-title" style="color:var(--serious)">⚠ 本周高影响事件</h3>
+  {% for e in preview.high_impact_this_week %}
+  <div style="font-size:13px;padding:4px 0">
+    <strong>{{ e.event_date }}</strong>
+    {% if e.code %}<a href="/stock/{{ e.code }}">{{ names.get(e.code, e.code) }}</a>{% endif %}
+    — {{ e.title }}
+    <span class="chip" style="font-size:11px;color:var(--serious)">{{ e.event_type }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div style="display:flex;gap:12px">
+  <div style="flex:1">
+    <h3 class="section-title">本周 ({{ preview.this_week | length }} 个)</h3>
+    {% for e in preview.this_week %}
+    <div class="card" style="padding:8px 12px;margin-bottom:6px;font-size:13px">
+      <span style="font-weight:600">{{ e.event_date }}</span>
+      {% if e.code %}<a href="/stock/{{ e.code }}">{{ names.get(e.code, e.code) }}</a>{% else %}<span style="color:var(--muted)">宏观</span>{% endif %}
+      — {{ e.title[:60] }}
+      <span class="chip" style="font-size:10px">{{ {'high':'高影响','medium':'中','low':'低'}.get(e.expected_impact, e.expected_impact) }}</span>
+    </div>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">本周无催化剂事件</p>
+    {% endfor %}
+  </div>
+  <div style="flex:1">
+    <h3 class="section-title">下周 ({{ preview.next_week | length }} 个)</h3>
+    {% for e in preview.next_week[:5] %}
+    <div class="card" style="padding:8px 12px;margin-bottom:6px;font-size:13px">
+      <span style="font-weight:600">{{ e.event_date }}</span>
+      {% if e.code %}<a href="/stock/{{ e.code }}">{{ names.get(e.code, e.code) }}</a>{% else %}<span style="color:var(--muted)">宏观</span>{% endif %}
+      — {{ e.title[:60] }}
+    </div>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">下周暂无催化剂</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% if not events and next_event %}
+<div class="card" style="margin-top:16px;font-size:13px">
+  未来 {{ days }} 天内无催化剂事件。下一个:
+  <strong>{{ next_event.event_date }}</strong>
+  {% if next_event.code %}<a href="/stock/{{ next_event.code }}">{{ names.get(next_event.code, next_event.code) }}</a>{% endif %}
+  — {{ next_event.title }}
+  <a href="/catalysts?days=400" style="font-size:12px;margin-left:8px">查看全部未来事件 →</a>
+</div>
+{% endif %}
+
+{% if events %}
+<div style="margin-top:16px">
+  <h3 class="section-title">全部未来 {{ days }} 天 ({{ events | length }} 条)</h3>
+  <table class="grid" style="font-size:12px">
+    <tr><th>日期</th><th>标的</th><th>类型</th><th>事件</th><th>影响</th></tr>
+    {% for e in events %}
+    <tr>
+      <td style="white-space:nowrap">{{ e.event_date }}</td>
+      <td>{% if e.code %}<a href="/stock/{{ e.code }}">{{ names.get(e.code, e.code) }}</a>{% else %}—{% endif %}</td>
+      <td><span class="chip" style="font-size:10px">{{ e.event_type }}</span></td>
+      <td style="max-width:300px">{{ e.title[:80] }}</td>
+      <td>{{ {'high':'🔴','medium':'🟡','low':'🟢'}.get(e.expected_impact, '—') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<script>
+document.getElementById('scan-btn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('scan-btn');
+  btn.disabled = true; btn.textContent = '扫描中…';
+  try {
+    const r = await fetch('/api/catalysts/scan', {method:'POST'});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || ('HTTP ' + r.status));
+    btn.textContent = '已扫描:新增 ' + j.total + ' 条';
+    setTimeout(() => location.reload(), 1500);
+  } catch (e) {
+    // 扫描要逐个打数据源、可能耗时几分钟;失败就恢复按钮,不要停在「扫描中…」
+    btn.disabled = false; btn.textContent = '扫描失败,点此重试';
+    btn.title = String(e && e.message ? e.message : e);
+  }
+});
+</script>
+
+{% endblock %}
