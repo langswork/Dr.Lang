@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}组合风险 · Aladdin{% endblock %}
+{% block head %}
+<script src="/static/plotly.min.js" charset="utf-8"></script>
+{% endblock %}
+{% block content %}
+
+{% if not snap %}
+<div class="card">
+  <h2 class="card-title">风险快照暂时不可用</h2>
+  <div style="font-size:13px;color:var(--ink-2)">
+    组合风险计算失败,本页其余内容不受影响。常见原因:后台正在采集行情或跑评分,
+    数据库写锁被占用。稍后刷新即可。
+  </div>
+  {% if error %}<div class="notes" style="color:var(--critical);font-size:12px">{{ error }}</div>{% endif %}
+</div>
+{% else %}
+
+<div class="card" style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
+  <div>
+    <div class="hero">{{ snap.var_95 if snap.var_95 is not none else "—" }}{% if snap.var_95 is not none %}%{% endif %}</div>
+    <div class="hero-sub">单日 VaR(95%,历史模拟,{{ snap.var_window }} 交易日窗口)</div>
+  </div>
+  <div style="flex:1;min-width:220px;font-size:13px;color:var(--ink-2)">
+    {# 口径措辞(审计 L1):positions 表记的是虚拟组合的持仓,不是券商实际持仓 #}
+    <div>口径:{{ snap.note }}{% if snap.simulated %}(<b>模拟组合</b>,录入虚拟组合持仓后切换实际口径){% endif %}</div>
+    <div>快照日期:{{ snap.snap_date }} · 随每日流水线更新,本页打开时实时重算</div>
+  </div>
+  {% set n_alerts = snap.concentration|length + snap.stop_loss|length %}
+  <div><span class="chip {{ 'serious' if n_alerts else 'good' }}"><span class="dot"></span>{{ n_alerts }} 项风控警报</span></div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">组合成员与权重(单票上限 15% · 单一赛道上限 40%)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>代码</th><th>名称</th><th>赛道</th><th>权重</th><th>市值(元)</th></tr></thead>
+    <tbody>
+    {% for m in snap.members %}
+    <tr>
+      <td><a href="/stock/{{ m.code }}">{{ m.code }}</a></td>
+      <td>{{ m.name }}</td><td>{{ m.sector }}</td>
+      <td>{{ "%.1f"|format(m.weight * 100) }}%</td>
+      <td>{{ "{:,.0f}".format(m.value) }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if snap.members|length > 1 %}
+  <div id="weight-chart" style="width:100%;height:{{ [snap.members|length * 34 + 60, 160]|max }}px;margin-top:12px"></div>
+  {% endif %}
+  {% for a in snap.concentration %}
+  <div class="notes" style="color:var(--critical)">⚠ {{ a.type }}:{{ a.target }} 占比 {{ a.value }}% 超过上限 {{ a.limit }}%</div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2 class="card-title">压力测试(固定情景假设,损失占组合市值)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>情景</th><th>估计损失</th><th>假设说明</th></tr></thead>
+    <tbody>
+    {% for sc in snap.stress %}
+    <tr>
+      <td>{{ sc.name }}</td>
+      <td style="color:var(--critical)">-{{ sc.loss_pct }}%</td>
+      <td style="color:var(--ink-2)">{{ sc.note }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if snap.stress %}
+  <div id="stress-chart" style="width:100%;height:{{ [snap.stress|length * 34 + 60, 160]|max }}px;margin-top:12px"></div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 class="card-title">同质化检查(250日收益相关系数 > 0.85)</h2>
+  {% if snap.correlation %}
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>股票 A</th><th>股票 B</th><th>相关系数</th></tr></thead>
+    <tbody>
+    {% for p in snap.correlation %}
+    <tr><td>{{ names.get(p.a, p.a) }} {{ p.a }}</td><td>{{ names.get(p.b, p.b) }} {{ p.b }}</td><td>{{ p.corr }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">高相关组合同涨同跌,分散效果差;新增标的时避免与已持仓高相关。检查范围含组合成员与最新"买入"信号。</div>
+  {% else %}
+  <div style="font-size:13px;color:var(--ink-2)">未发现相关系数超过 0.85 的组合。</div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 class="card-title">止损纪律(个股 -12% 减仓 · 组合 -8% 降仓)</h2>
+  {% if snap.stop_loss %}
+  {% for a in snap.stop_loss %}
+  <div class="notes" style="color:var(--critical)">⚠ [{{ a.type }}] {{ a.note }}</div>
+  {% endfor %}
+  {% elif snap.simulated %}
+  <div style="font-size:13px;color:var(--ink-2)">模拟组合无成本价,止损检查在录入虚拟组合持仓后启用。</div>
+  {% else %}
+  <div style="font-size:13px;color:var(--ink-2)">未触发止损提示。</div>
+  {% endif %}
+</div>
+
+{% if snap.members|length > 1 or snap.stress %}
+<script>
+(function(){
+  const members = {{ snap.members | tojson }};
+  const stress = {{ snap.stress | tojson }};
+  function draw(){
+    const T = plotTheme();
+    // 权重条形图:量级任务,单色(系列蓝);数值直接标注,文字用 ink token 不用系列色
+    if (members.length > 1) {
+      const sorted = [...members].sort((a,b) => Number(b.weight) - Number(a.weight));
+      Plotly.newPlot('weight-chart', [{
+        type: 'bar', orientation: 'h',
+        x: sorted.map(m => +(Number(m.weight) * 100).toFixed(1)),
+        y: sorted.map(m => m.name + ' ' + (m.sector || '')),
+        marker: { color: T.series },
+        text: sorted.map(m => (Number(m.weight) * 100).toFixed(1) + '%'),
+        textposition: 'outside', cliponaxis: false,
+        textfont: { color: T.ink2 },
+        hovertext: sorted.map(m => m.code + ' ' + m.name + ' · ' + (m.sector || '') + ' · 市值 ' + (Number(m.value)/1e4).toFixed(1) + '万'),
+        hoverinfo: 'text',
+      }], {
+        ...T.base,
+        bargap: 0.3,
+        xaxis: { ...T.base.xaxis, ticksuffix: '%', rangemode: 'tozero' },
+        yaxis: { ...T.base.yaxis, automargin: true },
+        showlegend: false,
+      }, {displayModeBar: false, responsive: true});
+    }
+    // 压力测试条形图:损失量级,单色(风险红),按损失从小到大排列
+    if (stress.length) {
+      const sorted = [...stress].sort((a,b) => Number(a.loss_pct) - Number(b.loss_pct));
+      Plotly.newPlot('stress-chart', [{
+        type: 'bar', orientation: 'h',
+        x: sorted.map(s => -Number(s.loss_pct)),
+        y: sorted.map(s => s.name),
+        marker: { color: T.critical },
+        text: sorted.map(s => '-' + s.loss_pct + '%'),
+        textposition: 'outside', cliponaxis: false,
+        textfont: { color: T.ink2 },
+        hovertext: sorted.map(s => s.note),
+        hoverinfo: 'text',
+      }], {
+        ...T.base,
+        bargap: 0.3,
+        xaxis: { ...T.base.xaxis, ticksuffix: '%', rangemode: 'tozero' },
+        yaxis: { ...T.base.yaxis, automargin: true },
+        showlegend: false,
+      }, {displayModeBar: false, responsive: true});
+    }
+  }
+  draw();
+  registerChart(draw);
+})();
+</script>
+{% endif %}
+{% endif %}
+
+{% endblock %}
