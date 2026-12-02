@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}每日晨报 · Aladdin{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h2 class="page-title">📰 每日晨报</h2>
+  <span class="page-sub">{{ note.generated_at }} 生成</span>
+  <span class="page-sub-right">基于 Anthropic Financial Services morning-note 框架</span>
+</div>
+
+{# 市场快照 #}
+<div class="card">
+  <h3 class="card-title">🏛 市场快照</h3>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:baseline">
+    <div>
+      <span style="color:var(--muted);font-size:13px">{{ note.market.index_name }}</span>
+      {% if note.market.index_close %}
+      <div style="font-size:28px;font-weight:700">{{ "%.2f"|format(note.market.index_close) }}
+        <span style="font-size:16px;color:var({{ '--up' if note.market.index_direction == 'up' else '--down' }})">
+          {{ "%+.2f"|format(note.market.index_change_pct) }}%
+        </span>
+      </div>
+      {% else %}
+      <div style="color:var(--muted)">{{ note.market.index_note or "数据暂缺" }}</div>
+      {% endif %}
+    </div>
+    <div style="font-size:13px;color:var(--muted)">{{ note.market.date }}</div>
+  </div>
+</div>
+
+{# 信号异动 #}
+{% if note.signal_changes %}
+<div class="card">
+  <h3 class="card-title">🔔 信号异动 <span style="color:var(--muted);font-weight:400;font-size:13px">共 {{ note.signal_changes|length }} 只</span></h3>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>股票</th><th>行业</th><th>原信号</th><th>新信号</th><th>方向</th><th>日期</th></tr></thead>
+    <tbody>
+    {% for ch in note.signal_changes %}
+    <tr>
+      <td><a href="/stock/{{ ch.code }}">{{ ch.name }}</a></td>
+      <td>{{ ch.sector }}</td>
+      <td>{{ ch.from_signal }}</td>
+      <td style="font-weight:650">{{ ch.to_signal }}</td>
+      <td style="color:var({{ '--good' if ch.direction == 'upgrade' else '--critical' }})">
+        {{ "⬆ 升级" if ch.direction == 'upgrade' else "⬇ 降级" }}
+      </td>
+      <td>{{ ch.trade_date }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endif %}
+
+{# 综合评分 Top #}
+<div class="card">
+  <h3 class="card-title">🏆 综合评分 Top 8</h3>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>#</th><th>股票</th><th>行业</th><th>综合分</th><th>变动</th><th>信号</th></tr></thead>
+    <tbody>
+    {% for s in note.top_signals %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="/stock/{{ s.code }}">{{ s.name }}</a></td>
+      <td>{{ s.sector or "—" }}</td>
+      <td style="font-weight:650">{{ "%.1f"|format(s.composite) }}</td>
+      <td style="color:var({{ '--up' if s.delta and s.delta > 0 else '--down' if s.delta and s.delta < 0 else '--muted' }})">
+        {{ ("%+.1f"|format(s.delta)) if s.delta is not none else "首期" }}
+      </td>
+      <td><span class="chip {{ 'good' if s.signal == '买入' else 'warning' if s.signal in ('观察','等待') else 'serious' }}">{{ s.signal }}</span></td>
+    </tr>
+    {% else %}
+    {# 空态(审计 L8):全池无评分时表格只有表头,不说明原因 #}
+    <tr><td colspan="6" style="text-align:center;padding:16px;color:var(--muted)">暂无信号(需先跑流水线生成评分)</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+{# 催化剂 #}
+<div class="card">
+  <h3 class="card-title">📅 催化剂日历</h3>
+  {% if note.catalysts.upcoming %}
+  <div class="notes" style="margin-bottom:8px">即将发生 ({{ note.catalysts.upcoming|length }} 项)</div>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>日期</th><th>股票</th><th>类型</th><th>标题</th><th>预期影响</th></tr></thead>
+    <tbody>
+    {% for ev in note.catalysts.upcoming[:8] %}
+    <tr>
+      <td>{{ ev.event_date }}</td>
+      <td>{% if ev.code %}<a href="/stock/{{ ev.code }}">{{ ev.name or ev.code }}</a>{% else %}全市场{% endif %}</td>
+      <td>{{ ev.event_type }}</td>
+      <td>{{ ev.title }}</td>
+      <td>{{ ev.expected_impact }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="notes">暂无近期催化剂</div>
+  {% endif %}
+  <div style="margin-top:6px"><a href="/catalysts" style="font-size:13px">查看完整日历 →</a></div>
+</div>
+
+{# 风险警报 #}
+<div class="card">
+  <h3 class="card-title">⚠ 风险提示</h3>
+  {% if note.risk.stop_loss_alerts %}
+  <div style="margin-bottom:8px">
+    {% for a in note.risk.stop_loss_alerts %}
+    <div style="font-size:13px;color:var(--critical);margin:4px 0">🔴 {{ a.note }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if note.risk.concentration_alerts %}
+  <div style="margin-bottom:8px">
+    {% for a in note.risk.concentration_alerts %}
+    <div style="font-size:13px;color:var(--warning);margin:4px 0">🟡 {{ a.type }}: {{ a.target }} {{ a.value }}% (上限 {{ a.limit }}%)</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if note.risk.var_95 %}
+  <div class="notes">组合单日VaR(95%): {{ "%.2f"|format(note.risk.var_95) }}% · 压力测试最坏情景损失: {{ "%.2f"|format(note.risk.stress_worst) }}%</div>
+  {% endif %}
+  {% if not note.risk.stop_loss_alerts and not note.risk.concentration_alerts %}
+  <div class="notes" style="color:var(--good)">✅ 当前无止损或集中度警报</div>
+  {% endif %}
+  <div style="margin-top:6px"><a href="/risk" style="font-size:13px">查看完整风险报告 →</a></div>
+</div>
+
+{% endblock %}
