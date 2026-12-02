@@ -1,7 +1,103 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>aladdin</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fafaf8;color:#0a0a0a;
-font:16px/1.8 -apple-system,"PingFang SC",sans-serif;text-align:center;padding:24px}
-b{display:block;font-size:22px;margin-bottom:8px}code{background:#f0f0ee;padding:2px 6px}</style></head>
-<body><div><b>aladdin</b>这个文件夹已经建好了。<br>把你的页面内容替换掉 <code>aladdin/index.html</code> 就行。</div></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aladdin · A股 AI 科技股投资分析与决策辅助系统</title>
+<meta name="description" content="Aladdin：A股 AI 科技股投资分析与决策辅助系统——数据采集、五维评分、风险合规、持有期建议与回测校准的完整流水线。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="lamp">🪔</div>
+  <h1>Aladdin</h1>
+  <p class="sub">A股 AI 科技股投资分析与决策辅助系统 —— 采集、评分、风控、建议、回测，一条龙量化研究流水线</p>
+  <div class="badges">
+    <span class="badge">五维打分引擎</span>
+    <span class="badge">建议持有时间</span>
+    <span class="badge">虚拟组合 + 回测校准</span>
+    <span class="badge">Web 界面（亮/暗色）</span>
+    <span class="badge">决策辅助 · 不接实盘</span>
+  </div>
+</section>
+
+<main class="home-main">
+
+  <div class="stats">
+    <div class="stat"><div class="v">50+</div><div class="k">股票池（黄仁勋五层分类）</div></div>
+    <div class="stat"><div class="v">5</div><div class="k">评分维度（基本面/政策/舆情/技术/风险）</div></div>
+    <div class="stat"><div class="v">3</div><div class="k">LLM 后端（Mock/Claude/DeepSeek）</div></div>
+    <div class="stat"><div class="v">18+</div><div class="k">自动化测试</div></div>
+  </div>
+
+  <h2 class="section-title">📄 文档中心</h2>
+  <div class="cards">
+
+    <a class="card" href="docs/A股AI科技投资分析系统需求文档.html">
+      <div class="num">DOC 01 · 需求 V1</div>
+      <h3>A股 AI 科技投资分析系统需求文档</h3>
+      <p>初始需求：数据采集、多因子打分、风险评估、合规检查、决策建议的完整流水线定义。</p>
+      <div class="meta">原始文档 V1 · 2026-07</div>
+      <div class="links"><a href="原始文件/A股AI科技投资分析系统需求文档.md">原文件 .md</a></div>
+    </a>
+
+    <a class="card" href="docs/A股AI科技投资分析系统需求文档_v2.html">
+      <div class="num">DOC 02 · 需求 V2（现行）</div>
+      <h3>A股 AI 科技投资分析系统需求文档 V2</h3>
+      <p>现行实现依据：可插拔 LLM 评分后端、轩辕/FinGPT 本地模型方案、年报深度解析模块。</p>
+      <div class="meta">现行版本 · 2026-07-04</div>
+      <div class="links"><a href="原始文件/A股AI科技投资分析系统需求文档_v2.md">原文件 .md</a></div>
+    </a>
+
+    <a class="card" href="docs/A股科技股_AI评测模型_设计说明文档_V1.0.html">
+      <div class="num">DOC 03 · 设计说明</div>
+      <h3>A股科技股 AI 评测模型 · 设计说明 V1.0</h3>
+      <p>评测模型总体设计：架构、数据流、评分方法与模块划分。</p>
+      <div class="meta">2026-09-20</div>
+      <div class="links"><a href="原始文件/A股科技股_AI评测模型_设计说明文档_V1.0.docx">原文件 .docx</a></div>
+    </a>
+
+    <a class="card" href="docs/科技股AI评测系统_V2.0_产品与评分规范.html">
+      <div class="num">DOC 04 · 评分规范</div>
+      <h3>科技股 AI 评测系统 V2.0 · 产品与评分规范</h3>
+      <p>五维评分的产品规范与打分标准：权重、阈值、信号与持有期建议规则。</p>
+      <div class="meta">2026-09-20</div>
+      <div class="links"><a href="原始文件/科技股AI评测系统_V2.0_产品与评分规范.docx">原文件 .docx</a></div>
+    </a>
+
+    <a class="card" href="docs/科技股AI评测系统_V2.2_程序执行与数据字典.html">
+      <div class="num">DOC 05 · 数据字典</div>
+      <h3>科技股 AI 评测系统 V2.2 · 程序执行与数据字典</h3>
+      <p>程序执行流程、任务调度与数据库完整字段字典（评分、回测、组合、合规等表）。</p>
+      <div class="meta">2026-09-20</div>
+      <div class="links"><a href="原始文件/科技股AI评测系统_V2.2_程序执行与数据字典.docx">原文件 .docx</a></div>
+    </a>
+
+  </div>
+
+  <h2 class="section-title">💻 项目源码</h2>
+  <div class="cards">
+    <a class="card" href="https://github.com/langswork/Dr.Lang/tree/main/aladdin/mini-aladdin" target="_blank" rel="noopener">
+      <div class="num">SOURCE</div>
+      <h3>mini-aladdin 源码</h3>
+      <p>Python 3.12 + uv：数据层（AKShare/Tushare）、五维评分引擎、风险合规、回测校准、Web 应用（FastAPI）。</p>
+      <div class="meta">查看 GitHub 仓库 langswork/Dr.Lang 的 aladdin 目录</div>
+    </a>
+    <div class="card">
+      <div class="num">STRUCTURE</div>
+      <h3>模块地图</h3>
+      <p>mini_aladdin/ 下：data（数据采集）· scoring（评分）· risk（风控）· compliance（合规）· execution（建议/组合）· research（投研）· backtest（回测）· web（界面）· pipeline.py（主流程）· scheduler.py（定时任务）。</p>
+      <div class="meta">详见 mini-aladdin/README.md</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div>Aladdin · A股 AI 科技股投资分析与决策辅助系统 · 数据来源 AKShare / Tushare / 东财 / 新浪 / 巨潮资讯</div>
+  <div class="disclaimer">⚠️ 本系统定位为决策辅助工具，不对接实盘交易；全部输出仅供量化研究参考，不构成投资建议，不承担任何投资损失责任。历史回测不代表未来表现。</div>
+</footer>
+
+</body>
+</html>
