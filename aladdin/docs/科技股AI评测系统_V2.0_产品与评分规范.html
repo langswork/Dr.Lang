@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科技股 AI 评测系统 V2.0 产品与评分规范 · Aladdin</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="../index.html">← 首页</a>
+  <span class="doc-title">科技股 AI 评测系统 V2.0 产品与评分规范</span>
+</header>
+<main><article><p><strong>TECH STOCK AI RATING SYSTEM</strong></p>
+<p><strong>科技股 AI 评测系统 V2.0</strong></p>
+<p>产品架构 · 评分模型 · AI执行规范</p>
+<p><strong>核心原则：A股与美股分开建模；统一输出语言，不共用一把尺子。</strong></p>
+<p><em>Version 2.0  |  2026.09</em></p>
+<h2>0. 文档定位</h2>
+<p>本文件是用于 AI 评测网站开发、模型提示词设计、数据工程和后续回测迭代的产品级规则文档。目标不是做一个“概念热度榜”，而是把科技股研究拆成可计算、可解释、可追溯、可回测的结构化系统。</p>
+<p>系统面向科技股研究。A股和美股分别建立独立页面、独立权重、独立行业适配器；最终都输出 0–100 分、核心证据、风险项，以及短期/中期/长期三个时间尺度的模型状态标签。</p>
+<h2>1. V2.0 总体架构</h2>
+<div class="table-wrap"><table><thead><tr><th>层级</th><th>美股科技</th><th>A股科技</th><th>是否统一</th></tr></thead><tbody><tr><td>市场入口</td><td>US Tech 独立页</td><td>A-Share Tech 独立页</td><td>否</td></tr><tr><td>基础模型</td><td>美股五维模型</td><td>A股五维模型</td><td>否</td></tr><tr><td>行业适配</td><td>芯片/云/软件/平台/硬件等</td><td>半导体/算力/光模块/PCB/软件等</td><td>按市场分别适配</td></tr><tr><td>时间尺度</td><td>1–3月 / 6–12月 / 1年以上</td><td>1–3月 / 6–12月 / 1年以上</td><td>是</td></tr><tr><td>结果结构</td><td>总分+分项+证据+风险+状态</td><td>总分+分项+证据+风险+状态</td><td>是</td></tr><tr><td>状态词</td><td>买入/观察/等待/卖出/回避</td><td>买入/观察/等待/卖出/回避</td><td>是</td></tr></tbody></table></div>
+<h2>2. 三层评分，不再用一个总分解决所有问题</h2>
+<p>V2.0 将“公司好不好”“价格贵不贵”“现在是不是好时点”拆开。这样避免优质公司因为短期过热被误判为差公司，也避免低估值公司因为便宜被误判为高质量。</p>
+<div class="table-wrap"><table><thead><tr><th>层</th><th>建议权重/作用</th><th>回答的问题</th></tr></thead><tbody><tr><td>A. 公司基本面分</td><td>核心，0–100</td><td>这是不是一家值得长期研究的科技公司？</td></tr><tr><td>B. 估值/预期分</td><td>嵌入五维并单独展示</td><td>当前价格已经计入多少增长？</td></tr><tr><td>C. 市场环境分</td><td>只影响周期状态，不改变公司质量</td><td>当前趋势、拥挤度、宏观和事件窗口如何？</td></tr></tbody></table></div>
+<p>长期状态主要由 A+B 决定；中期加入盈利修正、产业周期与市场环境；短期显著提高价格趋势、事件、拥挤度和波动的影响。</p>
+<h2>3. 美股科技五维模型</h2>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>权重</th><th>子指标建议</th><th>评分重点</th></tr></thead><tbody><tr><td>盈利质量</td><td>25%</td><td>营业利润率/趋势；EPS；FCF；FCF Margin；ROIC；盈利兑现</td><td>利润和现金流是否随 AI/科技投入兑现</td></tr><tr><td>增长质量</td><td>25%</td><td>收入增速；EPS增速；FCF增速；2–3年一致预期；增长来源；修正趋势</td><td>增长是否快、持续且可验证</td></tr><tr><td>估值合理性</td><td>20%</td><td>Forward PE；PEG；EV/EBITDA；EV/Sales；FCF Yield；历史/同业分位</td><td>价格与未来增长是否匹配</td></tr><tr><td>AI/技术竞争力</td><td>20%</td><td>产业链位置；技术壁垒；生态/数据/用户壁垒；AI收入；客户采用；份额</td><td>AI/技术优势是否真实并可商业化</td></tr><tr><td>财务与风险</td><td>10%</td><td>净现金；杠杆；Capex/Revenue；FCF/Capex；稀释；客户集中；监管/地缘</td><td>资本强度与风险是否可承受</td></tr></tbody></table></div>
+<h3>3.1 美股通用 0–100 评分锚点</h3>
+<div class="table-wrap"><table><thead><tr><th>分数</th><th>定义</th><th>AI执行含义</th></tr></thead><tbody><tr><td>90–100</td><td>全球/行业顶级</td><td>多项指标位于行业前列，证据强，趋势持续</td></tr><tr><td>80–89</td><td>优秀</td><td>明显优于同业，少量瑕疵不破坏核心逻辑</td></tr><tr><td>70–79</td><td>良好</td><td>基本面成立，但估值/增长/风险至少一项需观察</td></tr><tr><td>60–69</td><td>中性偏弱</td><td>有亮点，但证据或兑现不足</td></tr><tr><td>40–59</td><td>较弱</td><td>关键维度落后或趋势恶化</td></tr><tr><td>0–39</td><td>高风险/逻辑破坏</td><td>核心假设不成立、财务异常或重大风险</td></tr></tbody></table></div>
+<h3>3.2 美股子指标量化规则（推荐）</h3>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>高分条件（80–100）</th><th>中档（60–79）</th><th>低分（&lt;60）</th></tr></thead><tbody><tr><td>收入增长</td><td>未来12M/2Y增长显著高于行业，且预期上修</td><td>接近或略高于行业</td><td>低于行业或持续下修</td></tr><tr><td>EPS增长</td><td>盈利增速≥收入增速或经营杠杆改善</td><td>与收入大体同步</td><td>显著落后收入/下修</td></tr><tr><td>FCF</td><td>FCF增长、Margin与转化率同步改善</td><td>稳定</td><td>持续下降/明显背离利润</td></tr><tr><td>ROIC</td><td>显著高于资本成本且趋势稳定</td><td>尚可/改善中</td><td>低于资本成本或持续恶化</td></tr><tr><td>估值</td><td>增长调整后低于/接近合理区间</td><td>基本匹配</td><td>明显透支且无上修支撑</td></tr><tr><td>AI商业化</td><td>有可量化AI收入/采用/利润贡献</td><td>有明确产品与客户但贡献未充分披露</td><td>主要停留在叙事/概念</td></tr><tr><td>Capex效率</td><td>收入/利润/产能利用能验证投入回报</td><td>回报尚在建设期</td><td>Capex快于增长且回报持续弱</td></tr></tbody></table></div>
+<h2>4. A股科技五维模型</h2>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>权重</th><th>子指标建议</th><th>评分重点</th></tr></thead><tbody><tr><td>业绩与现金流</td><td>25%</td><td>营收；扣非净利；毛利率；ROE；经营现金流；现金流/利润；应收；存货</td><td>利润含金量与财务真实性</td></tr><tr><td>产业地位与竞争力</td><td>25%</td><td>市占率；核心产品；国产替代；研发强度；客户认证；技术壁垒；核心客户</td><td>是不是产业链真正核心</td></tr><tr><td>增长与订单确定性</td><td>20%</td><td>在手订单；合同负债；产能利用；客户验证；出货；收入确认；盈利修正</td><td>订单→出货→收入→利润能否闭环</td></tr><tr><td>估值与预期差</td><td>15%</td><td>Forward PE；PEG；PS/PB；历史/行业分位；一致预期修正；涨幅</td><td>市场已经交易了多少未来</td></tr><tr><td>市场与治理风险</td><td>15%</td><td>减持；解禁；质押；商誉；定增；监管；政策；客户集中；拥挤度</td><td>A股特有事件和交易结构风险</td></tr></tbody></table></div>
+<h3>4.1 A股“订单确定性”分级</h3>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>建议分</th><th>解释</th></tr></thead><tbody><tr><td>长期订单/框架+持续交付+收入确认</td><td>90–100</td><td>最强证据链</td></tr><tr><td>核心客户认证完成并批量供货</td><td>80–89</td><td>商业化高度确定</td></tr><tr><td>进入供应链/稳定小批量</td><td>70–79</td><td>有验证，仍需看放量</td></tr><tr><td>小批量验证/试产</td><td>55–69</td><td>存在兑现不确定性</td></tr><tr><td>送样/测试</td><td>40–54</td><td>技术验证早期</td></tr><tr><td>仅公告合作/概念映射</td><td>20–39</td><td>不可按真实订单计分</td></tr><tr><td>无可验证证据</td><td>0–19</td><td>不赋予订单溢价</td></tr></tbody></table></div>
+<h3>4.2 A股“利润含金量”规则</h3>
+<ul><li>经营现金流与净利润同向增长：加分；经营现金流/净利润长期接近或高于 1：高分。</li>
+<li>净利润高增但经营现金流恶化：扣分；若同时应收、存货大幅增加，进一步扣分。</li>
+<li>非经常性损益显著贡献利润：优先使用扣非净利润；一次性收益不作为持续增长证据。</li>
+<li>研发资本化、资产减值、商誉、关联交易等异常项进入风险解释层，不允许被高增长完全抵消。</li></ul>
+<h2>5. 行业适配器：同一市场内部也不能一把尺子</h2>
+<p>基础五维权重保持稳定，但不同科技子行业必须切换估值指标和经营指标。系统先识别公司类型，再调用行业适配器。</p>
+<div class="table-wrap"><table><thead><tr><th>行业</th><th>优先经营指标</th><th>优先估值指标</th></tr></thead><tbody><tr><td>半导体/芯片</td><td>ASP、出货、利用率、毛利率、先进制程/产品份额、库存周期</td><td>Forward PE、PEG、EV/Sales、周期中枢</td></tr><tr><td>云/平台</td><td>云收入、ARR、客户留存、AI采用、利润率、Capex回报</td><td>Forward PE、EV/EBITDA、FCF Yield</td></tr><tr><td>SaaS/软件</td><td>ARR、NRR、RPO、Rule of 40、SBC、FCF Margin</td><td>EV/Sales、FCF Yield、Forward PE</td></tr><tr><td>AI硬件/服务器</td><td>订单、Backlog、出货、毛利、客户集中、营运资金</td><td>Forward PE、EV/EBITDA、PEG</td></tr><tr><td>光模块/PCB/零部件</td><td>产能、良率、ASP、客户认证、订单、产品代际</td><td>Forward PE、PEG、历史分位</td></tr><tr><td>早期高增长/未盈利</td><td>收入、毛利、现金消耗、单位经济性、现金跑道</td><td>EV/Sales + 增长/毛利组合；禁止硬套PE</td></tr></tbody></table></div>
+<h2>6. 数据标准与来源优先级</h2>
+<div class="table-wrap"><table><thead><tr><th>优先级</th><th>数据源</th><th>用途</th></tr></thead><tbody><tr><td>P0</td><td>交易所公告、SEC/公司财报、年报/季报、投资者关系材料</td><td>财务、订单、风险、管理层指引</td></tr><tr><td>P1</td><td>权威行情/一致预期数据商</td><td>价格、估值、Forward指标、盈利预测修正</td></tr><tr><td>P2</td><td>行业协会、监管机构、权威产业数据库</td><td>行业规模、份额、供需、政策</td></tr><tr><td>P3</td><td>高质量研究机构/券商研究</td><td>解释和交叉验证，不替代原始事实</td></tr><tr><td>P4</td><td>新闻/访谈</td><td>事件补充；必须标日期和来源</td></tr><tr><td>禁用</td><td>无来源社媒传闻/二手截图/无法验证数字</td><td>不得作为打分事实</td></tr></tbody></table></div>
+<p>每个关键分数必须保留 evidence_id、source、publication_date、data_period、value、unit。事实与推断分开存储。</p>
+<h2>7. 缺失数据与可比性</h2>
+<ul><li>不得把“缺失”自动记为 0 分。缺失项先从该维度权重中临时剔除，再按已覆盖权重归一化。</li>
+<li>若某一核心维度可用数据覆盖率 &lt;60%，该维度标记“低置信度”；总模型覆盖率 &lt;70%，禁止输出强状态，只能输出“观察/等待”。</li>
+<li>跨市场不做绝对总榜。可分别做“美股科技榜”和“A股科技榜”；跨市场比较仅展示标准化分项，不宣称 85 分美股与 85 分A股完全等价。</li>
+<li>同行比较必须使用同一行业适配器、同一财报口径和尽量一致的预测周期。</li></ul>
+<h2>8. 风险否决条件（Hard Veto）</h2>
+<p>Hard Veto 优先级高于总分。触发后系统必须限制最终状态，不能让高成长或低估值把重大风险“平均掉”。</p>
+<div class="table-wrap"><table><thead><tr><th>级别</th><th>典型条件</th><th>系统动作</th></tr></thead><tbody><tr><td>红色否决</td><td>重大财务造假/审计无法表示意见；持续经营重大不确定；交易所退市程序；核心业务违法导致经营基础破坏</td><td>状态直接限制为“回避”，保留原始分但标记 INVALIDATED</td></tr><tr><td>橙色否决</td><td>重大监管/诉讼可能显著改变盈利；债务/流动性压力；关键客户流失；核心产品被禁售；大额减值风险</td><td>最高不超过“等待”，进入人工复核</td></tr><tr><td>黄色警报</td><td>高管/大股东集中减持；大额解禁；极端拥挤；单季现金流背离；短期估值分位极高</td><td>不否决长期质量，但短/中期状态降一级</td></tr></tbody></table></div>
+<p>阈值必须行业化。例如客户集中度在某些半导体公司天然较高，不能机械用同一百分比否决；AI 应同时读取趋势、合同稳定性和替代风险。</p>
+<h2>9. 时间周期模型</h2>
+<div class="table-wrap"><table><thead><tr><th>周期</th><th>核心权重逻辑</th><th>主要输入</th></tr></thead><tbody><tr><td>短期 1–3个月</td><td>基本面 35% + 估值/预期 20% + 市场/技术/事件 45%</td><td>财报窗口、盈利修正、价格趋势、波动、拥挤度、催化/风险事件</td></tr><tr><td>中期 6–12个月</td><td>基本面 55% + 估值/预期 25% + 市场/产业周期 20%</td><td>订单、行业景气、盈利修正、估值消化、产品周期</td></tr><tr><td>长期 1年以上</td><td>基本面 75% + 估值 20% + 市场环境 5%</td><td>护城河、ROIC、增长持续性、现金流、产业位置、长期估值</td></tr></tbody></table></div>
+<p>短期模块允许使用市场数据，但长期模块禁止因单纯价格动量大幅改变公司质量分。长期研究的主角是企业，K线只能当配角。</p>
+<h2>10. 状态标签引擎</h2>
+<p>为满足产品展示，系统使用直白标签，但标签必须与“时间周期”和“模型条件”绑定，不等同于个性化投资建议。</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>建议触发框架</th></tr></thead><tbody><tr><td>买入</td><td>周期综合分 ≥85；无红/橙否决；核心基本面维度均≥70；数据覆盖率≥80%</td></tr><tr><td>观察</td><td>70–84；或质量很高但估值/时点尚不理想</td></tr><tr><td>等待</td><td>55–69；或总分较高但估值、事件、拥挤度/数据置信度要求等待确认</td></tr><tr><td>卖出</td><td>40–54；或原有核心逻辑出现持续恶化，盈利/订单/竞争力下修</td></tr><tr><td>回避</td><td>&lt;40；或触发红色 Hard Veto</td></tr></tbody></table></div>
+<p>建议在 UI 中始终显示：『模型状态，不构成个性化投资建议』，并同时展示“为什么”和“什么变化会改变状态”。</p>
+<h2>11. 预期差 / Earnings Revision 引擎</h2>
+<p>V2.0 增加“变化率”而不仅是静态值。科技股经常不是因为 PE 高低变化，而是因为市场对未来盈利的预期在连续上修或下修。</p>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>正向</th><th>负向</th></tr></thead><tbody><tr><td>未来12M EPS一致预期</td><td>30/60/90天连续上修</td><td>连续下修</td></tr><tr><td>未来收入预期</td><td>上修且幅度扩大</td><td>增长预期下降</td></tr><tr><td>毛利率/营业利润率预期</td><td>上修</td><td>下修</td></tr><tr><td>订单/Backlog</td><td>增长并能转收入</td><td>取消/延迟/无法确认</td></tr><tr><td>管理层指引</td><td>上调且实际兑现率高</td><td>下调或频繁失信</td></tr></tbody></table></div>
+<p>推荐：把“预期修正”作为增长质量/订单确定性的子项，同时在个股页单独展示 Revision Trend。</p>
+<h2>12. 评分计算公式</h2>
+<p>基础总分：</p>
+<div class="callout">BaseScore = Σ(DimensionScoreᵢ × DimensionWeightᵢ)</div>
+<p>缺失数据归一化：</p>
+<div class="callout">AdjustedDimensionScore = Σ(AvailableSubScoreⱼ × Weightⱼ) / Σ(AvailableWeightⱼ)</div>
+<p>周期综合分：</p>
+<div class="callout">HorizonScore = Fundamental × Wf + ValuationExpectation × Wv + MarketTiming × Wm</div>
+<p>最后执行：Hard Veto → Confidence Gate → 状态映射。禁止先映射标签再“凭感觉”修改。</p>
+<h2>13. 置信度 Confidence Score</h2>
+<div class="table-wrap"><table><thead><tr><th>因素</th><th>建议权重</th></tr></thead><tbody><tr><td>数据完整度</td><td>35%</td></tr><tr><td>数据新鲜度</td><td>20%</td></tr><tr><td>来源权威度</td><td>25%</td></tr><tr><td>多源一致性</td><td>20%</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>置信度</th><th>展示</th></tr></thead><tbody><tr><td>85–100</td><td>高：可直接进入自动评分</td></tr><tr><td>70–84</td><td>中：正常展示，提示部分数据需跟踪</td></tr><tr><td>50–69</td><td>低：状态最多“观察/等待”</td></tr><tr><td>&lt;50</td><td>不足：不输出方向性状态，只展示事实</td></tr></tbody></table></div>
+<h2>14. AI 执行流程（给开发/Agent）</h2>
+<p><strong>1. </strong>识别市场：US / A-Share。</p>
+<p><strong>2. </strong>识别行业与商业模式，选择行业适配器。</p>
+<p><strong>3. </strong>抓取最新财报、公告、价格、估值与一致预期；记录时间戳。</p>
+<p><strong>4. </strong>结构化清洗：统一币种、TTM/FY口径、非GAAP/GAAP或扣非口径。</p>
+<p><strong>5. </strong>计算五维子指标；每项保存公式、原始值、行业基准和证据。</p>
+<p><strong>6. </strong>计算五维分、BaseScore、Confidence。</p>
+<p><strong>7. </strong>运行 Hard Veto 与异常检测。</p>
+<p><strong>8. </strong>计算短期/中期/长期 HorizonScore。</p>
+<p><strong>9. </strong>映射模型状态：买入/观察/等待/卖出/回避。</p>
+<p><strong>10. </strong>生成解释：3条正面证据、3条主要风险、3个未来监测指标。</p>
+<p><strong>11. </strong>保存评分版本、数据快照和模型版本，便于未来回测。</p>
+<h2>15. AI 输出 JSON Schema（建议字段）</h2>
+<p>{
+  &quot;market&quot;: &quot;US | A_SHARE&quot;,
+  &quot;ticker&quot;: &quot;&quot;,
+  &quot;company&quot;: &quot;&quot;,
+  &quot;industry_adapter&quot;: &quot;&quot;,
+  &quot;as_of&quot;: &quot;YYYY-MM-DD&quot;,
+  &quot;model_version&quot;: &quot;2.0&quot;,
+  &quot;base_score&quot;: 0,
+  &quot;confidence_score&quot;: 0,
+  &quot;dimensions&quot;: [
+    {&quot;name&quot;:&quot;&quot;,&quot;weight&quot;:0,&quot;score&quot;:0,&quot;subscores&quot;:[],&quot;evidence_ids&quot;:[]}
+  ],
+  &quot;horizons&quot;: {
+    &quot;short_1_3m&quot;:{&quot;score&quot;:0,&quot;status&quot;:&quot;&quot;},
+    &quot;mid_6_12m&quot;:{&quot;score&quot;:0,&quot;status&quot;:&quot;&quot;},
+    &quot;long_1y_plus&quot;:{&quot;score&quot;:0,&quot;status&quot;:&quot;&quot;}
+  },
+  &quot;vetoes&quot;: [],
+  &quot;positives&quot;: [],
+  &quot;risks&quot;: [],
+  &quot;watch_items&quot;: [],
+  &quot;data_coverage&quot;: 0
+}</p>
+<h2>16. 网站页面信息架构</h2>
+<div class="table-wrap"><table><thead><tr><th>页面</th><th>核心组件</th></tr></thead><tbody><tr><td>首页</td><td>A股 / 美股双入口；市场状态；最近评分变化；风险雷达</td></tr><tr><td>美股科技页</td><td>行业筛选；五维排行榜；盈利修正；AI暴露；估值分位</td></tr><tr><td>A股科技页</td><td>产业链筛选；订单确定性；国产替代；业绩质量；风险事件</td></tr><tr><td>个股详情页</td><td>总分；五维雷达；三周期状态；证据；估值；预期修正；风险；历史评分</td></tr><tr><td>对比页</td><td>最多5家公司；仅同市场默认直接排名；跨市场时显示标准化分项并提示不可直接等价</td></tr><tr><td>模型说明页</td><td>权重、公式、数据源、版本日志、回测结果</td></tr></tbody></table></div>
+<h2>17. 个股详情页标准模板</h2>
+<ul><li>Header：公司 / Ticker / 市场 / 行业 / 当前价 / 市值 / 数据时间。</li>
+<li>Hero：BaseScore + Confidence + 短/中/长期三个状态。</li>
+<li>五维卡片：分数、权重、环比变化、关键证据。</li>
+<li>估值卡：Forward PE / PEG / FCF Yield / 行业与历史分位（按适配器切换）。</li>
+<li>预期修正：30/60/90天 EPS、Revenue、Margin 修正方向。</li>
+<li>核心证据：所有结论可点开查看来源、日期、原始数据。</li>
+<li>风险雷达：财务、竞争、产业、估值、治理/监管、市场拥挤。</li>
+<li>What changes the view：列出 3 个能让评分上调/下调的可验证条件。</li>
+<li>历史评分：保存每次财报后的版本，展示“分数为什么变”。</li></ul>
+<h2>18. 回测与模型校准</h2>
+<p>V2.0 上线前必须回测。不能因为某套权重“看起来合理”就永久固定。建议至少覆盖 5 年，且分别在牛市、熊市、加息、降息、AI高景气和行业下行阶段测试。</p>
+<div class="table-wrap"><table><thead><tr><th>回测对象</th><th>建议指标</th></tr></thead><tbody><tr><td>排序有效性</td><td>Top decile 与 Bottom decile 的后续 3/6/12/24月相对收益差</td></tr><tr><td>风险控制</td><td>最大回撤、波动、极端亏损率</td></tr><tr><td>基本面预测</td><td>高分组未来 EPS/FCF 上修比例</td></tr><tr><td>稳定性</td><td>评分换手率、财报前后跳变是否合理</td></tr><tr><td>行业偏差</td><td>是否天然偏爱高毛利软件或低估值硬件</td></tr><tr><td>幸存者偏差</td><td>历史样本必须包含退市、暴雷、被并购公司</td></tr></tbody></table></div>
+<p>权重调整应以“跨周期稳定性”为目标，而不是为了拟合过去一年涨幅。否则 AI 评分模型很容易进化成一台昂贵的后视镜。</p>
+<h2>19. V2.0 推荐默认权重总表</h2>
+<div class="table-wrap"><table><thead><tr><th>市场</th><th>维度1</th><th>维度2</th><th>维度3</th><th>维度4</th><th>维度5</th></tr></thead><tbody><tr><td>美股</td><td>盈利质量 25</td><td>增长质量 25</td><td>估值合理性 20</td><td>AI/技术竞争力 20</td><td>财务与风险 10</td></tr><tr><td>A股</td><td>业绩与现金流 25</td><td>产业地位与竞争力 25</td><td>增长与订单确定性 20</td><td>估值与预期差 15</td><td>市场与治理风险 15</td></tr></tbody></table></div>
+<h2>20. V2.0 相比 V1.x 的关键升级</h2>
+<div class="table-wrap"><table><thead><tr><th>V1.x 常见问题</th><th>V2.0 解决方式</th></tr></thead><tbody><tr><td>A股美股共用权重</td><td>彻底拆成双模型</td></tr><tr><td>一个总分决定一切</td><td>公司质量/估值/市场时点三层</td></tr><tr><td>只看静态财务</td><td>加入 30/60/90 天预期修正</td></tr><tr><td>AI概念容易高分</td><td>要求商业化、订单、客户和利润证据</td></tr><tr><td>缺失数据被误伤</td><td>权重归一化 + Confidence Gate</td></tr><tr><td>重大风险被平均</td><td>Hard Veto 优先于总分</td></tr><tr><td>行业差异不足</td><td>行业适配器</td></tr><tr><td>评分不可追溯</td><td>Evidence ID + 数据快照 + 版本号</td></tr><tr><td>没有验证模型是否有效</td><td>建立 3/6/12/24 月回测体系</td></tr></tbody></table></div>
+<h2>21. 当前市场背景为何需要这些升级</h2>
+<p>截至 2026 年，美股 AI 投资周期已经进入“高资本开支 + 更强调回报验证”的阶段。S&amp;P Global 的 2026 年研究持续强调 hyperscaler AI Capex、自由现金流压力、AI 商业化以及 ROIC/投资回报的重要性。因此，美股模型必须同时评价增长和资本效率，不能把 Capex 本身简单视为利空。</p>
+<p>参考资料（用于模型设计背景，不作为个股自动打分的唯一数据源）：</p>
+<ul><li>S&amp;P Global Market Intelligence, The Visible Alpha AI Monitor H1 2026 update, 2026-08-17.</li>
+<li>S&amp;P Global Ratings, U.S. Tech Earnings: The Trillion Dollar AI Bet Enters Its Accountability Era, 2026-08-10.</li>
+<li>S&amp;P Global Market Intelligence, The Price of Intelligence, 2026-09.</li>
+<li>S&amp;P Global Market Intelligence, Alphabet postQ: AI growth accelerates as spending weighs on cash flow, 2026-07-27.</li></ul>
+<h2>22. 下一版本建议（V2.1）</h2>
+<p>V2.0 先把“规则骨架”固定。V2.1 建议进入真正工程化阶段：为每个子指标定义精确公式、行业分位函数、winsorize规则、Forward数据口径、事件识别词典、数据表结构，以及用历史股票样本做权重校准。届时可以直接形成数据库字段表 + API Schema + Agent Prompt + 前端页面 PRD。</p></article></main>
+<footer class="site-footer">
+  <div>Aladdin · A股 AI 科技股投资分析与决策辅助系统</div>
+  <div class="disclaimer">本系统定位为决策辅助工具,不对接实盘交易;全部输出仅供量化研究参考,不构成投资建议,不承担任何投资损失责任。</div>
+</footer>
+</body>
+</html>
