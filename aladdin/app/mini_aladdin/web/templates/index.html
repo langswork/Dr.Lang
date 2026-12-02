@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}评分卡 · Aladdin{% endblock %}
+{% block content %}
+
+{% if stats %}
+<div class="cards-grid grid-5">
+  <a href="/" class="card stat-card">
+    <div class="stat-label">股票池</div>
+    <div class="stat-num">{{ stats.total }}</div>
+  </a>
+  <a href="/signal/买入{{ '?cat=' ~ active_cat if active_cat else '' }}" class="card stat-card card-good">
+    <div class="stat-label" style="color:var(--good)">买入</div>
+    <div class="stat-num" style="color:var(--good)">{{ stats.buy }}</div>
+  </a>
+  <a href="/signal/观察{{ '?cat=' ~ active_cat if active_cat else '' }}" class="card stat-card accent">
+    <div class="stat-label" style="color:var(--series-1)">观察</div>
+    <div class="stat-num" style="color:var(--series-1)">{{ stats.watch }}</div>
+  </a>
+  <a href="/signal/回避{{ '?cat=' ~ active_cat if active_cat else '' }}" class="card stat-card card-danger">
+    <div class="stat-label" style="color:var(--critical)">回避</div>
+    <div class="stat-num" style="color:var(--critical)">{{ stats.avoid }}</div>
+  </a>
+  <div class="card stat-card">
+    <div class="stat-label">均分</div>
+    <div class="stat-num">{{ stats.avg_score }}</div>
+  </div>
+</div>
+{% endif %}
+
+<div class="chiprow">
+  <a href="/" class="chip{{ ' active' if not active_cat else '' }}">A股全部 {{ counts['能源'] + counts['芯片'] + counts['基础建设'] + counts['模型'] + counts['应用'] }}</a>
+  {% for c in categories %}
+  <a href="/?cat={{ c }}" class="chip{{ ' active' if active_cat == c else '' }}">{{ c }} {{ counts[c] }}</a>
+  {% endfor %}
+</div>
+
+{% if not scores %}
+<div class="card">该分类暂无评分数据。新增股票需先跑一次流水线(点右上角「立即更新」或等 18:05 自动更新)。</div>
+{% endif %}
+
+<div class="cards-grid">
+{% for s in scores %}
+{% set s_rank = loop.index %}
+{% include "_score_card.html" %}
+{% endfor %}
+</div>
+
+<p class="notes">V2.5 评测引擎:长期分 = 75% 基本面 + 20% 估值 + 5% 时机,再按「股息 + 截断后的利润增速」对标每年 10% 做 ±6 分调节。估值含股息率锚点,不再只看 PE 历史分位。标签经过置信度门控与否决,调节不是买入许可证。</p>
+{% endblock %}
