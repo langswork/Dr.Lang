@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>五粮液 000858 · Aladdin</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script src="../static/plotly.min.js" charset="utf-8"></script>
+
+</head>
+<body class="">
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <h1><a href="../index.html">😈 Aladdin_lang</a></h1>
+    <nav class="nav">
+      
+      
+      <a href="../index.html" class="">评分卡</a>
+      
+      <a href="../cat-美股科技.html" class="">美股</a>
+      
+      <a href="../morning-note.html" class="">晨报</a>
+      
+      <a href="../screener.html" class="">筛选</a>
+      
+      <a href="../portfolio.html" class="">持仓</a>
+      
+      <a href="../sector.html" class="">行业</a>
+      
+      <a href="../earnings.html" class="">财报</a>
+      
+      <a href="../thesis.html" class="">论点</a>
+      
+      <a href="../catalysts.html" class="">催化剂</a>
+      
+      <a href="../risk.html" class="">风险</a>
+      
+      <a href="../backtest.html" class="">回测</a>
+      
+      <a href="../rules.html" class="">评分规则</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+      </button>
+      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+<div class="card hero-card">
+  <div>
+    <div class="stock-name">五粮液 <span style="color:var(--muted);font-weight:400">000858 · 食品饮料</span></div>
+    <div class="hero" style="margin-top:4px">34.1</div>
+    <div class="hero-sub">长期原始分 · 数据日期 2026-12-01 · 收盘 71.98
+      · 近一年 -31%
+    </div>
+  </div>
+  <div style="flex:1;min-width:260px">
+    
+    <div class="dimbar">
+      <span class="lbl">基本面</span>
+      <span class="track"><span class="fill" style="width:39.8%"></span></span>
+      <span class="val">40</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">估值</span>
+      <span class="track"><span class="fill" style="width:40.8%"></span></span>
+      <span class="val">41</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">时机</span>
+      <span class="track"><span class="fill" style="width:41.2%"></span></span>
+      <span class="val">41</span>
+    </div>
+    
+  </div>
+  <div>
+    <span class="chip serious"><span class="dot"></span>回避</span>
+    <div class="hero-sub" style="margin-top:6px">置信度 86%</div>
+  </div>
+</div>
+
+
+
+<div class="card">
+  <h2 class="card-title">长期评级 <span style="color:var(--muted);font-weight:400;font-size:12px">1 年以上视角:75% 基本面 + 20% 估值 + 5% 时机</span></h2>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">长期原始分</div>
+      <div style="font-size:28px;font-weight:700">34.1</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">最终状态</div>
+      <span class="chip serious" style="font-size:15px">回避</span>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 基本面&lt;55:长期不得输出买入</div>
+      
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 目标对齐:隐含回报 -6.4% = 股息 3.58% + 取较低增速 -55.1%(利润 -55.1173,营收 -46.0853),可持续折减至 -10.0%;距 10% 目标 -16.4pp,调节 -6.0</div>
+      
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">预期修正 Revision <span style="color:var(--muted);font-weight:400;font-size:12px">券商研报 EPS 预测变化 · 覆盖 16 家</span></h2>
+  
+  <div style="font-size:13px">
+    30/60/90 天 EPS 修正:
+    <span style="color:var(--critical)">-13.2%</span> /
+    <span style="color:var(--critical)">-25.2%</span> /
+    <span style="color:var(--critical)">-25.2%</span>
+    · 评级变化 0
+    · 修正分 <b>10.0</b>
+  </div>
+  
+</div>
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">正反证据与监测指标</h2>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--good);margin-bottom:6px">▲ 正面证据(3)</div>
+      <div style="font-size:12px;margin-bottom:3px">· dividend_yield: +3.6%(82分)</div><div style="font-size:12px;margin-bottom:3px">· debt_ratio: +29.7%(80分)</div><div style="font-size:12px;margin-bottom:3px">· roe: +10.9%(60分)</div>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--critical);margin-bottom:6px">▼ 风险证据</div>
+      <div style="font-size:12px;margin-bottom:3px">· profit_yoy: -55.1%(25分)</div><div style="font-size:12px;margin-bottom:3px">· revenue_yoy: -46.1%(25分)</div><div style="font-size:12px;margin-bottom:3px">· ocf_to_profit: +0.0%(38分)</div>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:6px">◉ 监测指标(状态可能改变的条件)</div>
+      <div style="font-size:12px;margin-bottom:3px">· 券商 EPS 预测连续两期下修(Revision 引擎)</div><div style="font-size:12px;margin-bottom:3px">· 营收同比增速回落至 0% 以下</div><div style="font-size:12px;margin-bottom:3px">· PE 突破自身 5 年历史 P80(估值透支)</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">估值与预期 <span style="color:var(--muted);font-weight:400;font-size:12px">一致预期数据未接入,估值模块按可得子项重归一</span></h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <tbody>
+      <tr><td>PE(TTM)</td><td>22.9</td></tr>
+      
+      
+      <tr><td>同行估值分位(越低越便宜)</td><td>11</td></tr>
+      <tr><td>自身5年历史分位</td><td>48</td></tr>
+      
+      <tr><td>股息率(TTM)</td><td>3.58%</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+
+
+
+
+	<div class="card">
+	  <h2 class="card-title">📊 可比公司分析 <span style="color:var(--muted);font-weight:400;font-size:12px">同赛道估值对比 · Comps Analysis</span></h2>
+	  <div class="scroll-x">
+	  <table class="grid">
+	    <thead><tr><th>股票</th><th>综合分</th><th>营收增速%</th><th>利润增速%</th><th>毛利率%</th><th>ROE%</th><th>负债率%</th><th>研发%</th></tr></thead>
+	    <tbody>
+	    
+	    <tr style="">
+	      <td><a href="../stock/605499.html">东鹏饮料</a></td>
+	      <td>76</td>
+	      <td style="color:var(--good)">+10.4%</td>
+	      <td style="color:var(--good)">+10.3%</td>
+	      <td>—%</td>
+	      <td>29.8%</td>
+	      <td>47.2%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600600.html">青岛啤酒</a></td>
+	      <td>58</td>
+	      <td style="color:var(--critical)">-4.5%</td>
+	      <td style="color:var(--critical)">-4.4%</td>
+	      <td>—%</td>
+	      <td>20.8%</td>
+	      <td>36.9%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600519.html">贵州茅台</a></td>
+	      <td>55</td>
+	      <td style="color:var(--good)">+2.0%</td>
+	      <td style="color:var(--critical)">-0.3%</td>
+	      <td>—%</td>
+	      <td>31.7%</td>
+	      <td>11.9%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600887.html">伊利股份</a></td>
+	      <td>54</td>
+	      <td style="color:var(--good)">+3.6%</td>
+	      <td style="color:var(--critical)">-17.1%</td>
+	      <td>—%</td>
+	      <td>20.6%</td>
+	      <td>61.5%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/000895.html">双汇发展</a></td>
+	      <td>53</td>
+	      <td style="color:var(--critical)">-3.8%</td>
+	      <td style="color:var(--critical)">-8.3%</td>
+	      <td>—%</td>
+	      <td>21.8%</td>
+	      <td>47.5%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/603288.html">海天味业</a></td>
+	      <td>50</td>
+	      <td style="color:var(--good)">+4.3%</td>
+	      <td style="color:var(--good)">+0.9%</td>
+	      <td>—%</td>
+	      <td>18.2%</td>
+	      <td>17.4%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600809.html">山西汾酒</a></td>
+	      <td>50</td>
+	      <td style="color:var(--critical)">-13.8%</td>
+	      <td style="color:var(--critical)">-26.8%</td>
+	      <td>—%</td>
+	      <td>27.8%</td>
+	      <td>31.0%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/000568.html">泸州老窖</a></td>
+	      <td>43</td>
+	      <td style="color:var(--critical)">-36.6%</td>
+	      <td style="color:var(--critical)">-47.0%</td>
+	      <td>—%</td>
+	      <td>16.1%</td>
+	      <td>20.4%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="font-weight:650">
+	      <td><a href="../stock/000858.html">五粮液</a></td>
+	      <td>34</td>
+	      <td style="color:var(--critical)">-46.1%</td>
+	      <td style="color:var(--critical)">-55.1%</td>
+	      <td>—%</td>
+	      <td>10.9%</td>
+	      <td>29.7%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    </tbody>
+	  </table>
+	  </div>
+	  <div class="notes">基于最新报告期财务数据，同赛道内排名。当前股票加粗显示。</div>
+	</div>
+
+
+
+<div class="card">
+  <h2 class="card-title">📊 盘后市场数据 <span style="color:var(--muted);font-weight:400;font-size:12px">龙虎榜 · 资金流 · 研报 · 筹码(东财公开数据)</span></h2>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+    
+    <div style="flex:1;min-width:220px">
+      <div class="notes" style="margin-bottom:6px">筹码分布(2026-12-01)</div>
+      <div class="scroll-x">
+      <table class="grid">
+        <tbody>
+          <tr><td>获利比例</td><td><b>24.4%</b></td></tr>
+          <tr><td>平均成本</td><td>87.47</td></tr>
+          <tr><td>筹码峰</td><td>71.35</td></tr>
+          <tr><td>10% ~ 90% 成本区间</td><td>70.86 ~ 119.91</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    
+    
+    <div style="flex:1;min-width:250px">
+      <div class="notes" style="margin-bottom:6px">日级资金流(万元)</div>
+      <div class="scroll-x">
+      <table class="grid">
+        <thead><tr><th>日期</th><th>主力净流入</th><th>超大单</th><th>大单</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td>2026-12-01</td>
+            <td style="color:var(--critical)">-11806</td>
+            <td>-13640</td>
+            <td>+2913</td>
+          </tr>
+          
+          <tr>
+            <td>2026-11-30</td>
+            <td style="color:var(--critical)">-20498</td>
+            <td>-12449</td>
+            <td>-7983</td>
+          </tr>
+          
+          <tr>
+            <td>2026-11-20</td>
+            <td style="color:var(--critical)">-8338</td>
+            <td>-10830</td>
+            <td>-217</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      </div>
+    </div>
+    
+    
+    
+    <div style="flex:1;min-width:250px">
+      <div class="notes" style="margin-bottom:6px">近期券商研报</div>
+      <div class="scroll-x">
+      <table class="grid">
+        <tbody>
+          
+          <tr>
+            <td>2026-12-02</td>
+            <td><span style="color:var(--good)">增持</span></td>
+            <td>国信证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="收入利润短期承压，持续推进股份回购">收入利润短期承压，持续推进股份回购</td>
+          </tr>
+          
+          <tr>
+            <td>2026-10-29</td>
+            <td><span style="color:var(--good)">增持</span></td>
+            <td>万联证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="点评报告：主动控货挺价以减负蓄能，调整期仍重视股东回报">点评报告：主动控货挺价以减负蓄能，调整期仍重视股东回报</td>
+          </tr>
+          
+          <tr>
+            <td>2026-10-28</td>
+            <td><span style="color:var(--good)">买入</span></td>
+            <td>东吴证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="2026年三季报点评：高质量发展为先，控货挺价修复渠道生态">2026年三季报点评：高质量发展为先，控货挺价修复渠道生态</td>
+          </tr>
+          
+          <tr>
+            <td>2026-08-30</td>
+            <td><span style="color:var(--good)">买入</span></td>
+            <td>东吴证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="2026年中报点评：报表见底再启高质量发展，价格显回稳积极信号">2026年中报点评：报表见底再启高质量发展，价格显回稳积极信号</td>
+          </tr>
+          
+          <tr>
+            <td>2026-08-29</td>
+            <td><span style="color:var(--good)">买入</span></td>
+            <td>华鑫证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="公司事件点评报告：持续出清，提质增效">公司事件点评报告：持续出清，提质增效</td>
+          </tr>
+          
+          <tr>
+            <td>2026-05-06</td>
+            <td><span style="color:var(--good)">买入</span></td>
+            <td>中邮证券</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="谨慎原则下收入再梳理，动销保障经营基本盘、高股息保障股东回报">谨慎原则下收入再梳理，动销保障经营基本盘、高股息保障股东回报</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      </div>
+    </div>
+    
+  </div>
+  <div class="notes">龙虎榜盘后约 18:00 发布,完整采集后为 T-1。以上为市场公开信息展示,不参与评分。</div>
+</div>
+
+
+<div class="card">
+  <h2 class="card-title">K线(近120交易日,前复权,红涨绿跌)</h2>
+  <div id="kline" style="width:100%;height:420px"></div>
+</div>
+
+
+<div class="card accent">
+  <h2 class="card-title">💼 虚拟交易 <span style="color:var(--muted);font-weight:400;font-size:12px">模拟验证推荐合理性</span></h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">股数(整百股)</label>
+      <input type="number" id="trade-shares" value="100" min="100" step="100"
+             class="input" style="width:110px">
+    </div>
+    <div>
+      
+      <label class="field-label">参考价(最新收盘)</label>
+      <input type="text" id="trade-price"
+             value="71.98" readonly
+             class="input" style="width:110px;background:var(--grid)">
+    </div>
+    <button onclick="doTrade('buy')" class="btn btn-good">买入</button>
+    <button onclick="doTrade('sell')" class="btn btn-danger">卖出</button>
+    <span id="trade-msg" style="font-size:13px"></span>
+  </div>
+  <div class="notes" style="margin-top:8px">
+    参考价 = 最新行情 2026-12-01 收盘价(与下单成交价同源)。
+    
+    手续费万2.5(最低5元) · 卖出印花税0.05% · <a href="../portfolio.html">查看持仓 →</a>
+  </div>
+</div>
+
+<script>
+async function doTrade(dir) {
+  const shares = parseInt(document.getElementById('trade-shares').value);
+  const msg = document.getElementById('trade-msg');
+  msg.style.color = 'var(--ink-2)';
+  msg.textContent = '处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/' + dir, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code: '000858', shares, note: '个股页' + (dir==='buy'?'买入':'卖出')})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+  } catch (err) {
+    msg.style.color = 'var(--critical)';
+    msg.textContent = '请求失败: ' + err.message;
+  }
+}
+</script>
+
+<div class="card">
+  <h2 class="card-title">基本面明细(百分位基准:同分类股票)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>指标</th><th>原始值</th><th>子分</th><th>备注</th></tr></thead>
+    <tbody>
+    
+    
+    
+    <tr>
+      <td>营收同比增速%</td>
+      <td>-46.0853</td>
+      <td>5.6</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>净利润同比增速%</td>
+      <td>-55.1173</td>
+      <td>5.6</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>现金流/净利润</td>
+      <td>0.0047</td>
+      <td>5.6</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>资产负债率%</td>
+      <td>29.6601</td>
+      <td>61.1</td>
+      <td></td>
+    </tr>
+    
+    
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">技术面 / 风险面明细</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      
+      
+      <tr><td>均线排列(0-20)</td><td>2.0</td></tr>
+      
+      <tr><td>MACD(0-20)</td><td>3.0</td></tr>
+      
+      <tr><td>量价配合(0-20)</td><td>6.25</td></tr>
+      
+      <tr><td>相对强度RS(0-20)</td><td>14.24</td></tr>
+      
+      <tr><td>北向资金(0-20)</td><td>不可用</td></tr>
+      
+      <tr><td>60日年化波动率%</td><td>19.27(得分 72)</td></tr>
+      <tr><td>250日最大回撤%</td><td>39.67(得分 39)</td></tr>
+      <tr><td>流动性</td><td>得分 72(建仓约 0.005 天)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">· 北向资金数据不可用(需东财源),该项不计入</div>
+  <div class="notes">· 股权质押/商誉/解禁/业绩地雷项待接入 Tushare 后启用,当前未计入</div>
+</div>
+
+
+  
+  <div class="notes">· 置信度构成:完整度 100.0% · 新鲜度 100.0% · 来源质量 80 · 交叉验证 55</div>
+  
+</div>
+
+
+
+<script>
+const K = {"close": [77.26, 76.44, 76.47, 77.1, 77.22, 76.94, 75.69, 74.88, 73.29, 73.97, 72.24, 70.83, 72.47, 70.7, 71.5, 71.5, 72.01, 71.02, 70.74, 71.27, 69.3, 69.07, 68.51, 71.2, 70.36, 70.92, 73.82, 73.9, 72.76, 76.24, 74.38, 74.75, 74.84, 73.57, 73.9, 74.8, 75.17, 78.56, 78.0, 78.06, 76.88, 75.5, 74.48, 75.11, 76.19, 75.0, 75.28, 75.12, 73.75, 72.55, 72.56, 71.89, 72.09, 71.19, 71.48, 71.52, 71.9, 71.12, 71.51, 71.27, 71.83, 70.82, 70.68, 71.98, 71.46, 71.65, 71.16, 70.48, 69.75, 69.85, 69.7, 69.26, 69.13, 70.0, 70.27, 70.54, 70.34, 69.67, 68.91, 68.77, 70.06, 70.14, 70.56, 71.06, 70.46, 70.82, 71.3, 72.07, 72.82, 72.85, 72.0, 71.73, 73.86, 75.63, 75.38, 72.4, 72.28, 74.7, 74.25, 75.55, 75.1, 75.82, 75.34, 74.74, 74.25, 72.39, 72.63, 73.38, 73.7, 73.98, 73.36, 73.4, 72.55, 72.49, 71.35, 71.61, 71.2, 72.55, 72.2, 71.98], "dates": ["2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"], "high": [78.93, 77.3, 77.06, 77.28, 78.19, 77.57, 76.82, 76.04, 74.75, 74.83, 75.68, 72.9, 73.13, 73.16, 72.76, 72.39, 72.35, 72.89, 72.19, 72.05, 71.12, 69.83, 69.09, 71.8, 70.97, 71.01, 73.89, 74.59, 75.06, 76.3, 76.76, 74.8, 74.95, 75.3, 74.46, 75.16, 75.86, 78.84, 78.68, 78.66, 78.1, 76.96, 75.78, 75.2, 76.7, 76.16, 75.9, 76.13, 75.03, 72.8, 72.78, 72.78, 72.47, 72.0, 71.74, 71.8, 72.05, 71.82, 71.69, 71.59, 72.44, 71.76, 71.11, 72.45, 72.09, 72.06, 71.64, 71.19, 70.42, 70.0, 69.98, 69.69, 69.27, 70.09, 70.36, 70.85, 71.07, 70.26, 69.66, 69.13, 70.47, 70.45, 70.83, 71.17, 71.2, 71.12, 71.9, 72.25, 73.49, 73.11, 72.97, 72.5, 74.0, 75.75, 76.3, 73.66, 72.28, 75.15, 76.3, 75.77, 76.42, 76.5, 75.71, 75.5, 74.56, 74.29, 73.09, 73.5, 73.73, 74.0, 74.36, 73.91, 73.39, 72.96, 72.44, 72.09, 72.27, 72.63, 72.68, 72.27], "low": [76.88, 76.22, 75.95, 75.03, 76.54, 76.43, 75.51, 74.64, 73.29, 72.27, 71.86, 70.81, 70.44, 70.66, 69.33, 70.0, 70.13, 70.87, 70.15, 70.19, 69.26, 68.82, 68.14, 68.3, 69.72, 69.94, 69.58, 72.6, 72.35, 72.8, 74.14, 73.13, 73.32, 73.47, 73.51, 73.42, 74.69, 75.01, 76.59, 77.5, 76.67, 75.2, 74.28, 74.01, 75.27, 74.99, 74.5, 74.89, 73.7, 71.87, 72.14, 71.81, 71.91, 71.11, 70.88, 71.19, 70.93, 70.96, 70.93, 70.9, 71.04, 70.81, 70.55, 70.6, 70.93, 71.24, 70.95, 70.4, 69.6, 69.6, 69.6, 68.89, 68.87, 68.98, 69.8, 70.0, 70.25, 69.58, 68.72, 68.74, 68.68, 69.63, 69.97, 70.42, 70.18, 70.18, 70.4, 70.9, 71.79, 72.08, 71.74, 71.36, 71.58, 73.38, 75.06, 70.6, 70.8, 71.53, 74.17, 74.05, 74.83, 74.97, 74.72, 74.71, 73.6, 72.1, 71.86, 71.82, 72.68, 72.98, 72.88, 72.8, 71.4, 71.7, 71.28, 70.82, 71.0, 70.78, 71.96, 71.16], "open": [78.28, 77.2, 76.36, 76.12, 76.71, 77.26, 76.71, 75.66, 74.67, 72.95, 73.58, 72.02, 70.59, 72.37, 70.57, 71.02, 71.38, 72.41, 71.16, 70.45, 71.11, 69.28, 68.6, 68.71, 70.59, 70.06, 70.0, 73.33, 74.6, 72.8, 76.0, 73.62, 74.0, 74.6, 73.66, 73.9, 74.92, 75.1, 76.99, 78.0, 78.06, 76.89, 75.51, 75.0, 75.32, 76.16, 74.76, 75.0, 75.01, 72.39, 72.41, 72.56, 71.91, 71.96, 71.2, 71.5, 70.98, 71.81, 71.12, 71.42, 71.18, 71.61, 70.82, 70.68, 71.81, 71.43, 71.64, 71.08, 70.3, 69.76, 69.95, 69.6, 69.01, 69.11, 69.96, 70.18, 70.31, 70.1, 69.5, 68.87, 68.84, 70.05, 70.15, 70.57, 71.04, 70.3, 70.66, 70.98, 71.96, 72.65, 72.85, 71.99, 71.78, 73.45, 75.21, 73.06, 71.25, 71.7, 74.5, 74.3, 75.54, 74.97, 75.71, 75.01, 74.5, 74.29, 72.08, 72.33, 73.01, 73.5, 73.98, 73.25, 73.02, 72.05, 72.0, 71.32, 71.61, 71.19, 72.43, 72.13]};
+function draw() {
+  const T = plotTheme();
+  // 悬浮框附加当日涨跌幅(相对前一交易日收盘)
+  const pct = K.close.map((c, i) => {
+    if (i === 0 || !K.close[i-1]) return '涨跌幅 —';
+    const p = (c / K.close[i-1] - 1) * 100;
+    return '涨跌幅 ' + (p >= 0 ? '+' : '') + p.toFixed(2) + '%';
+  });
+  Plotly.newPlot('kline', [{
+    type: 'candlestick', x: K.dates,
+    open: K.open, high: K.high, low: K.low, close: K.close,
+    increasing: { line: { color: T.up, width: 1 }, fillcolor: T.up },
+    decreasing: { line: { color: T.down, width: 1 }, fillcolor: T.down },
+    text: pct, hoverinfo: 'x+y+text',
+    name: '日K',
+  }], {
+    ...T.base,
+    xaxis: { ...T.base.xaxis, rangeslider: { visible: false }, type: 'category', nticks: 10 },
+    yaxis: T.base.yaxis,
+    showlegend: false, dragmode: 'pan',
+  }, { displayModeBar: false, responsive: true });
+}
+draw();
+registerChart(draw);
+</script>
+
+  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('/api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>

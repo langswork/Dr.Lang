@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>卖出评分卡 · Aladdin</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+</head>
+<body class="">
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <h1><a href="index.html">😈 Aladdin_lang</a></h1>
+    <nav class="nav">
+      
+      
+      <a href="index.html" class="active">评分卡</a>
+      
+      <a href="cat-美股科技.html" class="active">美股</a>
+      
+      <a href="morning-note.html" class="">晨报</a>
+      
+      <a href="screener.html" class="">筛选</a>
+      
+      <a href="portfolio.html" class="">持仓</a>
+      
+      <a href="sector.html" class="">行业</a>
+      
+      <a href="earnings.html" class="">财报</a>
+      
+      <a href="thesis.html" class="">论点</a>
+      
+      <a href="catalysts.html" class="">催化剂</a>
+      
+      <a href="risk.html" class="">风险</a>
+      
+      <a href="backtest.html" class="">回测</a>
+      
+      <a href="rules.html" class="">评分规则</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+      </button>
+      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+<div class="page-head">
+  <h2 class="page-title">卖出</h2>
+  <span class="page-sub">1 只 · 均分 46.0</span>
+  <a href="cat-美股科技.html" class="page-sub-right" style="font-size:13px">← 返回首页</a>
+</div>
+
+<div class="chiprow">
+  
+  <a href="signal-买入-美股科技.html" class="chip">
+    买入 0
+  </a>
+  
+  <a href="signal-观察-美股科技.html" class="chip">
+    观察 5
+  </a>
+  
+  <a href="signal-等待-美股科技.html" class="chip">
+    等待 30
+  </a>
+  
+  <a href="signal-卖出-美股科技.html" class="chip active">
+    卖出 51
+  </a>
+  
+  <a href="signal-回避-美股科技.html" class="chip">
+    回避 11
+  </a>
+  
+</div>
+
+
+
+<div class="cards-grid">
+
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+    <div style="min-width:0">
+      <span style="color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums">#1</span>
+      <a href="stock/NOW.html" style="color:inherit;font-size:16px;font-weight:650">ServiceNow</a>
+      <span class="hero-sub">NOW · 工业软件</span>
+    </div>
+    <span class="chip serious"><span class="dot"></span>卖出</span>
+  </div>
+
+  <div style="display:flex;gap:20px;align-items:center;margin-top:10px">
+    <div style="flex:0 0 auto">
+      <div class="hero">46.0</div>
+      <div class="hero-sub">综合分 · 2026-11-30</div>
+      
+      
+      
+      <div style="font-size:13px;font-weight:650;margin-top:4px">$90.68
+        <span style="font-size:11px;font-weight:600;color:var(--critical)">
+          -2.28%
+        </span>
+      </div>
+          </div>
+    <div style="flex:1;min-width:0">
+      
+      <div class="dimbar">
+        <span class="lbl">基本面</span>
+        <span class="track"><span class="fill" style="width:61.0%;animation-delay:0ms"></span></span>
+        <span class="val">61</span>
+      </div>
+      
+      <div class="dimbar">
+        <span class="lbl">估值</span>
+        <span class="track"><span class="fill" style="width:26.0%;animation-delay:70ms"></span></span>
+        <span class="val">26</span>
+      </div>
+      
+      <div class="dimbar">
+        <span class="lbl">时机</span>
+        <span class="track"><span class="fill" style="width:21.6%;animation-delay:140ms"></span></span>
+        <span class="val">22</span>
+      </div>
+      
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 86% · 长期视角</div>
+      
+      
+      
+      <div style="display:flex;gap:14px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums">
+        
+        
+        <span>市净率 <b>7.18</b></span>
+        
+        
+        <span>股息 <b>0.00%</b></span>
+        
+        
+        <span style="color:var(--warning)">隐含回报 <b>-10.0%</b>
+          <span style="color:var(--muted)">· 距 10% -20.0pp</span>
+        </span>
+        
+      </div>
+      
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap">
+    <div style="font-size:13px">
+      
+    </div>
+    <a href="stock/NOW.html" style="font-size:13px;flex:0 0 auto">明细 →</a>
+  </div>
+</div>
+
+</div>
+
+<p class="notes">信号二级页:与首页同款评分卡,按长期最终状态(经置信度门控与否决修正)分组;分数为长期视角原始分。</p>
+
+  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('/api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>

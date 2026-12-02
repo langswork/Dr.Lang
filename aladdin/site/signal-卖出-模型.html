@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>观察评分卡 · Aladdin</title>
-<link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="../static/style.css">
+<title>卖出评分卡 · Aladdin</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="static/style.css">
 <script>
 /* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
    与 body 末尾的 toggleDark 共用 aladdin-dark。 */
@@ -25,41 +25,37 @@
 
 </head>
 <body class="">
-<div style="background:#fff8e6;border-bottom:1px solid #f0d48a;color:#6b4e00;font:13px/1.4 -apple-system,sans-serif;padding:8px 16px;text-align:center">
-这是 2026-12-02 的评分快照，供在线浏览。按钮不会刷新数据。实时评分在本机 http://127.0.0.1:8080/。
-</div>
-
 <script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
 <div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
 <header class="site">
   <div class="nav-inner">
-    <h1><a href="../index.html">😈 Aladdin_lang</a></h1>
+    <h1><a href="index.html">😈 Aladdin_lang</a></h1>
     <nav class="nav">
       
       
-      <a href="../index.html" class="active">评分卡</a>
+      <a href="index.html" class="active">评分卡</a>
       
-      <a href="../cat-美股科技.html" class="">美股</a>
+      <a href="cat-美股科技.html" class="">美股</a>
       
-      <a href="../morning-note.html" class="">晨报</a>
+      <a href="morning-note.html" class="">晨报</a>
       
-      <a href="../screener.html" class="">筛选</a>
+      <a href="screener.html" class="">筛选</a>
       
-      <a href="../portfolio.html" class="">持仓</a>
+      <a href="portfolio.html" class="">持仓</a>
       
-      <a href="../sector.html" class="">行业</a>
+      <a href="sector.html" class="">行业</a>
       
-      <a href="../earnings.html" class="">财报</a>
+      <a href="earnings.html" class="">财报</a>
       
-      <a href="../thesis.html" class="">论点</a>
+      <a href="thesis.html" class="">论点</a>
       
-      <a href="../catalysts.html" class="">催化剂</a>
+      <a href="catalysts.html" class="">催化剂</a>
       
-      <a href="../risk.html" class="">风险</a>
+      <a href="risk.html" class="">风险</a>
       
-      <a href="../backtest.html" class="">回测</a>
+      <a href="backtest.html" class="">回测</a>
       
-      <a href="../rules.html" class="">评分规则</a>
+      <a href="rules.html" class="">评分规则</a>
       
     </nav>
     <div class="head-actions">
@@ -100,30 +96,30 @@
   
 
 <div class="page-head">
-  <h2 class="page-title">观察</h2>
-  <span class="page-sub">4 只 · 均分 73.8</span>
-  <a href="../index.html" class="page-sub-right" style="font-size:13px">← 返回首页</a>
+  <h2 class="page-title">卖出</h2>
+  <span class="page-sub">2 只 · 均分 48.6</span>
+  <a href="cat-模型.html" class="page-sub-right" style="font-size:13px">← 返回首页</a>
 </div>
 
 <div class="chiprow">
   
-  <a href="../signal/买入.html" class="chip">
+  <a href="signal-买入-模型.html" class="chip">
     买入 0
   </a>
   
-  <a href="../signal/观察.html" class="chip active">
+  <a href="signal-观察-模型.html" class="chip">
     观察 5
   </a>
   
-  <a href="../signal/等待.html" class="chip">
+  <a href="signal-等待-模型.html" class="chip">
     等待 30
   </a>
   
-  <a href="../signal/卖出.html" class="chip">
+  <a href="signal-卖出-模型.html" class="chip active">
     卖出 51
   </a>
   
-  <a href="../signal/回避.html" class="chip">
+  <a href="signal-回避-模型.html" class="chip">
     回避 11
   </a>
   
@@ -138,22 +134,22 @@
   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
     <div style="min-width:0">
       <span style="color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums">#1</span>
-      <a href="../stock/600938.html" style="color:inherit;font-size:16px;font-weight:650">中国海油</a>
-      <span class="hero-sub">600938 · 石油油气</span>
+      <a href="stock/601360.html" style="color:inherit;font-size:16px;font-weight:650">三六零</a>
+      <span class="hero-sub">601360 · AI应用软件</span>
     </div>
-    <span class="chip warning"><span class="dot"></span>观察</span>
+    <span class="chip serious"><span class="dot"></span>卖出</span>
   </div>
 
   <div style="display:flex;gap:20px;align-items:center;margin-top:10px">
     <div style="flex:0 0 auto">
-      <div class="hero">79.5</div>
+      <div class="hero">53.2</div>
       <div class="hero-sub">综合分 · 2026-12-01</div>
       
       
       
-      <div style="font-size:13px;font-weight:650;margin-top:4px">¥30.90
-        <span style="font-size:11px;font-weight:600;color:var(--muted)">
-          +0.00%
+      <div style="font-size:13px;font-weight:650;margin-top:4px">¥7.84
+        <span style="font-size:11px;font-weight:600;color:var(--good)">
+          +1.03%
         </span>
       </div>
           </div>
@@ -161,23 +157,23 @@
       
       <div class="dimbar">
         <span class="lbl">基本面</span>
-        <span class="track"><span class="fill" style="width:76.8%;animation-delay:0ms"></span></span>
-        <span class="val">77</span>
+        <span class="track"><span class="fill" style="width:57.5%;animation-delay:0ms"></span></span>
+        <span class="val">58</span>
       </div>
       
       <div class="dimbar">
         <span class="lbl">估值</span>
-        <span class="track"><span class="fill" style="width:77.1%;animation-delay:70ms"></span></span>
-        <span class="val">77</span>
+        <span class="track"><span class="fill" style="width:45.1%;animation-delay:70ms"></span></span>
+        <span class="val">45</span>
       </div>
       
       <div class="dimbar">
         <span class="lbl">时机</span>
-        <span class="track"><span class="fill" style="width:43.4%;animation-delay:140ms"></span></span>
-        <span class="val">43</span>
+        <span class="track"><span class="fill" style="width:50.8%;animation-delay:140ms"></span></span>
+        <span class="val">51</span>
       </div>
       
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 86% · 长期视角</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 82% · 长期视角</div>
       
       
       
@@ -185,11 +181,11 @@
         
         
         
-        <span>股息 <b>6.34%</b></span>
+        <span>股息 <b>3.19%</b></span>
         
         
-        <span style="color:var(--good)">隐含回报 <b>17.2%</b>
-          <span style="color:var(--muted)">· 距 10% +7.2pp</span>
+        <span style="color:var(--warning)">隐含回报 <b>7.4%</b>
+          <span style="color:var(--muted)">· 距 10% -2.6pp</span>
         </span>
         
       </div>
@@ -201,7 +197,7 @@
     <div style="font-size:13px">
       
     </div>
-    <a href="../stock/600938.html" style="font-size:13px;flex:0 0 auto">明细 →</a>
+    <a href="stock/601360.html" style="font-size:13px;flex:0 0 auto">明细 →</a>
   </div>
 </div>
 
@@ -210,94 +206,22 @@
   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
     <div style="min-width:0">
       <span style="color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums">#2</span>
-      <a href="../stock/601088.html" style="color:inherit;font-size:16px;font-weight:650">中国神华</a>
-      <span class="hero-sub">601088 · 煤炭</span>
+      <a href="stock/002230.html" style="color:inherit;font-size:16px;font-weight:650">科大讯飞</a>
+      <span class="hero-sub">002230 · AI应用软件</span>
     </div>
-    <span class="chip warning"><span class="dot"></span>观察</span>
+    <span class="chip serious"><span class="dot"></span>卖出</span>
   </div>
 
   <div style="display:flex;gap:20px;align-items:center;margin-top:10px">
     <div style="flex:0 0 auto">
-      <div class="hero">75.5</div>
+      <div class="hero">44.0</div>
       <div class="hero-sub">综合分 · 2026-12-01</div>
       
       
       
-      <div style="font-size:13px;font-weight:650;margin-top:4px">¥49.97
-        <span style="font-size:11px;font-weight:600;color:var(--muted)">
-          +0.00%
-        </span>
-      </div>
-          </div>
-    <div style="flex:1;min-width:0">
-      
-      <div class="dimbar">
-        <span class="lbl">基本面</span>
-        <span class="track"><span class="fill" style="width:75.7%;animation-delay:0ms"></span></span>
-        <span class="val">76</span>
-      </div>
-      
-      <div class="dimbar">
-        <span class="lbl">估值</span>
-        <span class="track"><span class="fill" style="width:55.6%;animation-delay:70ms"></span></span>
-        <span class="val">56</span>
-      </div>
-      
-      <div class="dimbar">
-        <span class="lbl">时机</span>
-        <span class="track"><span class="fill" style="width:55.8%;animation-delay:140ms"></span></span>
-        <span class="val">56</span>
-      </div>
-      
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 86% · 长期视角</div>
-      
-      
-      
-      <div style="display:flex;gap:14px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums">
-        
-        
-        
-        <span>股息 <b>5.98%</b></span>
-        
-        
-        <span style="color:var(--good)">隐含回报 <b>18.0%</b>
-          <span style="color:var(--muted)">· 距 10% +8.0pp</span>
-        </span>
-        
-      </div>
-      
-    </div>
-  </div>
-
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap">
-    <div style="font-size:13px">
-      
-    </div>
-    <a href="../stock/601088.html" style="font-size:13px;flex:0 0 auto">明细 →</a>
-  </div>
-</div>
-
-
-<div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-    <div style="min-width:0">
-      <span style="color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums">#3</span>
-      <a href="../stock/603259.html" style="color:inherit;font-size:16px;font-weight:650">药明康德</a>
-      <span class="hero-sub">603259 · 医药科技</span>
-    </div>
-    <span class="chip warning"><span class="dot"></span>观察</span>
-  </div>
-
-  <div style="display:flex;gap:20px;align-items:center;margin-top:10px">
-    <div style="flex:0 0 auto">
-      <div class="hero">71.1</div>
-      <div class="hero-sub">综合分 · 2026-12-01</div>
-      
-      
-      
-      <div style="font-size:13px;font-weight:650;margin-top:4px">¥150.99
+      <div style="font-size:13px;font-weight:650;margin-top:4px">¥35.93
         <span style="font-size:11px;font-weight:600;color:var(--critical)">
-          -1.64%
+          -1.99%
         </span>
       </div>
           </div>
@@ -305,23 +229,23 @@
       
       <div class="dimbar">
         <span class="lbl">基本面</span>
-        <span class="track"><span class="fill" style="width:66.6%;animation-delay:0ms"></span></span>
-        <span class="val">67</span>
+        <span class="track"><span class="fill" style="width:47.5%;animation-delay:0ms"></span></span>
+        <span class="val">48</span>
       </div>
       
       <div class="dimbar">
         <span class="lbl">估值</span>
-        <span class="track"><span class="fill" style="width:78.1%;animation-delay:70ms"></span></span>
-        <span class="val">78</span>
+        <span class="track"><span class="fill" style="width:37.2%;animation-delay:70ms"></span></span>
+        <span class="val">37</span>
       </div>
       
       <div class="dimbar">
         <span class="lbl">时机</span>
-        <span class="track"><span class="fill" style="width:66.4%;animation-delay:140ms"></span></span>
-        <span class="val">66</span>
+        <span class="track"><span class="fill" style="width:50.6%;animation-delay:140ms"></span></span>
+        <span class="val">51</span>
       </div>
       
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 86% · 长期视角</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 88% · 长期视角</div>
       
       
       
@@ -329,11 +253,11 @@
         
         
         
-        <span>股息 <b>1.62%</b></span>
+        <span>股息 <b>0.28%</b></span>
         
         
-        <span style="color:var(--good)">隐含回报 <b>13.6%</b>
-          <span style="color:var(--muted)">· 距 10% +3.6pp</span>
+        <span style="color:var(--warning)">隐含回报 <b>7.3%</b>
+          <span style="color:var(--muted)">· 距 10% -2.7pp</span>
         </span>
         
       </div>
@@ -345,79 +269,7 @@
     <div style="font-size:13px">
       
     </div>
-    <a href="../stock/603259.html" style="font-size:13px;flex:0 0 auto">明细 →</a>
-  </div>
-</div>
-
-
-<div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-    <div style="min-width:0">
-      <span style="color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums">#4</span>
-      <a href="../stock/002415.html" style="color:inherit;font-size:16px;font-weight:650">海康威视</a>
-      <span class="hero-sub">002415 · AI应用软件</span>
-    </div>
-    <span class="chip warning"><span class="dot"></span>观察</span>
-  </div>
-
-  <div style="display:flex;gap:20px;align-items:center;margin-top:10px">
-    <div style="flex:0 0 auto">
-      <div class="hero">69.0</div>
-      <div class="hero-sub">综合分 · 2026-12-01</div>
-      
-      
-      
-      <div style="font-size:13px;font-weight:650;margin-top:4px">¥34.15
-        <span style="font-size:11px;font-weight:600;color:var(--critical)">
-          -0.29%
-        </span>
-      </div>
-          </div>
-    <div style="flex:1;min-width:0">
-      
-      <div class="dimbar">
-        <span class="lbl">基本面</span>
-        <span class="track"><span class="fill" style="width:62.7%;animation-delay:0ms"></span></span>
-        <span class="val">63</span>
-      </div>
-      
-      <div class="dimbar">
-        <span class="lbl">估值</span>
-        <span class="track"><span class="fill" style="width:80.1%;animation-delay:70ms"></span></span>
-        <span class="val">80</span>
-      </div>
-      
-      <div class="dimbar">
-        <span class="lbl">时机</span>
-        <span class="track"><span class="fill" style="width:54.8%;animation-delay:140ms"></span></span>
-        <span class="val">55</span>
-      </div>
-      
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">置信度 86% · 长期视角</div>
-      
-      
-      
-      <div style="display:flex;gap:14px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums">
-        
-        
-        
-        <span>股息 <b>4.98%</b></span>
-        
-        
-        <span style="color:var(--good)">隐含回报 <b>15.3%</b>
-          <span style="color:var(--muted)">· 距 10% +5.3pp</span>
-        </span>
-        
-      </div>
-      
-    </div>
-  </div>
-
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap">
-    <div style="font-size:13px">
-      
-    </div>
-    <a href="../stock/002415.html" style="font-size:13px;flex:0 0 auto">明细 →</a>
+    <a href="stock/002230.html" style="font-size:13px;flex:0 0 auto">明细 →</a>
   </div>
 </div>
 
@@ -460,7 +312,7 @@ if (localStorage.getItem('aladdin-dark') === '1') {
 
   async function poll(){
     try {
-      const st = await (await fetch('api/refresh/status')).json();
+      const st = await (await fetch('/api/refresh/status')).json();
       if (st.running){
         if (bar) bar.style.display = 'block';
         if (st.stale === true){
@@ -494,7 +346,7 @@ if (localStorage.getItem('aladdin-dark') === '1') {
     btn.innerHTML = '⏳ 启动中…';
     if (bar) bar.style.display = 'block';
     try {
-      await fetch('api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+      await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
     } catch (e) {
       btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
     }

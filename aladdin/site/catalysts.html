@@ -25,10 +25,6 @@
 
 </head>
 <body class="">
-<div style="background:#fff8e6;border-bottom:1px solid #f0d48a;color:#6b4e00;font:13px/1.4 -apple-system,sans-serif;padding:8px 16px;text-align:center">
-这是 2026-12-02 的评分快照，供在线浏览。按钮不会刷新数据。实时评分在本机 http://127.0.0.1:8080/。
-</div>
-
 <script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
 <div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
 <header class="site">
@@ -101,8 +97,8 @@
 
 <div style="display:flex;align-items:baseline;gap:12px;margin:16px 0 8px;flex-wrap:wrap">
   <span class="hero-sub">本周 0 个事件(高影响 0 个),下周 0 个</span>
-  <a href="catalysts.html" style="font-size:12px">30天</a>
-  <a href="catalysts.html" style="font-size:12px">90天</a>
+  <a href="catalysts-30.html" style="font-size:12px">30天</a>
+  <a href="catalysts-90.html" style="font-size:12px">90天</a>
   <button id="scan-btn" class="chip" style="cursor:pointer;font-size:12px;margin-left:auto">扫描催化剂</button>
 </div>
 
@@ -129,7 +125,7 @@
   <strong>2027-04-30</strong>
   <a href="stock/688256.html">寒武纪</a>
   — 688256 2027一季报法定披露截止日(报告期 2027-03-31)
-  <a href="catalysts.html" style="font-size:12px;margin-left:8px">查看全部未来事件 →</a>
+  <a href="catalysts-400.html" style="font-size:12px;margin-left:8px">查看全部未来事件 →</a>
 </div>
 
 
@@ -189,7 +185,7 @@ if (localStorage.getItem('aladdin-dark') === '1') {
 
   async function poll(){
     try {
-      const st = await (await fetch('api/refresh/status')).json();
+      const st = await (await fetch('/api/refresh/status')).json();
       if (st.running){
         if (bar) bar.style.display = 'block';
         if (st.stale === true){
@@ -223,7 +219,7 @@ if (localStorage.getItem('aladdin-dark') === '1') {
     btn.innerHTML = '⏳ 启动中…';
     if (bar) bar.style.display = 'block';
     try {
-      await fetch('api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+      await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
     } catch (e) {
       btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
     }

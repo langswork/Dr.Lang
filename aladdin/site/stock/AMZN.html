@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>亚马逊 AMZN · Aladdin</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script src="../static/plotly.min.js" charset="utf-8"></script>
+
+</head>
+<body class="">
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <h1><a href="../index.html">😈 Aladdin_lang</a></h1>
+    <nav class="nav">
+      
+      
+      <a href="../index.html" class="">评分卡</a>
+      
+      <a href="../cat-美股科技.html" class="">美股</a>
+      
+      <a href="../morning-note.html" class="">晨报</a>
+      
+      <a href="../screener.html" class="">筛选</a>
+      
+      <a href="../portfolio.html" class="">持仓</a>
+      
+      <a href="../sector.html" class="">行业</a>
+      
+      <a href="../earnings.html" class="">财报</a>
+      
+      <a href="../thesis.html" class="">论点</a>
+      
+      <a href="../catalysts.html" class="">催化剂</a>
+      
+      <a href="../risk.html" class="">风险</a>
+      
+      <a href="../backtest.html" class="">回测</a>
+      
+      <a href="../rules.html" class="">评分规则</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+      </button>
+      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+<div class="card hero-card">
+  <div>
+    <div class="stock-name">亚马逊 <span style="color:var(--muted);font-weight:400">AMZN · 工业软件</span></div>
+    <div class="hero" style="margin-top:4px">56.2</div>
+    <div class="hero-sub">长期原始分 · 数据日期 2026-11-30 · 收盘 258.74
+      · 近一年 +30%
+    </div>
+  </div>
+  <div style="flex:1;min-width:260px">
+    
+    <div class="dimbar">
+      <span class="lbl">基本面</span>
+      <span class="track"><span class="fill" style="width:65.1%"></span></span>
+      <span class="val">65</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">估值</span>
+      <span class="track"><span class="fill" style="width:53.6%"></span></span>
+      <span class="val">54</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">时机</span>
+      <span class="track"><span class="fill" style="width:52.2%"></span></span>
+      <span class="val">52</span>
+    </div>
+    
+  </div>
+  <div>
+    <span class="chip info"><span class="dot"></span>等待</span>
+    <div class="hero-sub" style="margin-top:6px">置信度 86%</div>
+  </div>
+</div>
+
+
+
+<div class="card">
+  <h2 class="card-title">长期评级 <span style="color:var(--muted);font-weight:400;font-size:12px">1 年以上视角:75% 基本面 + 20% 估值 + 5% 时机</span></h2>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">长期原始分</div>
+      <div style="font-size:28px;font-weight:700">56.2</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">最终状态</div>
+      <span class="chip info" style="font-size:15px">等待</span>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 目标对齐:隐含回报 -3.1% = 股息 0.00% + 取较低增速 -3.1%(利润 -3.1,营收 12.1);距 10% 目标 -13.1pp,调节 -6.0</div>
+      
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">预期修正 Revision <span style="color:var(--muted);font-weight:400;font-size:12px">券商研报 EPS 预测变化 · 覆盖 0 家</span></h2>
+  
+  <div class="notes">90天内带EPS预测的研报不足2份(该子项不计入基本面,置信度相应降低)</div>
+  
+</div>
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">正反证据与监测指标</h2>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--good);margin-bottom:6px">▲ 正面证据(3)</div>
+      <div style="font-size:12px;margin-bottom:3px">· gross_margin: +51.4%(92分)</div><div style="font-size:12px;margin-bottom:3px">· roe: +27.4%(92分)</div><div style="font-size:12px;margin-bottom:3px">· ocf_to_profit: +124.9%(90分)</div>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--critical);margin-bottom:6px">▼ 风险证据</div>
+      <div style="font-size:12px;margin-bottom:3px">· dividend_yield: +0.0%(32分)</div><div style="font-size:12px;margin-bottom:3px">· profit_yoy: -3.1%(45分)</div>
+      
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:6px">◉ 监测指标(状态可能改变的条件)</div>
+      <div style="font-size:12px;margin-bottom:3px">· 券商 EPS 预测连续两期下修(Revision 引擎)</div><div style="font-size:12px;margin-bottom:3px">· 营收同比增速回落至 6% 以下</div><div style="font-size:12px;margin-bottom:3px">· PE 突破自身 5 年历史 P80(估值透支)</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">估值与预期 <span style="color:var(--muted);font-weight:400;font-size:12px">一致预期数据未接入,估值模块按可得子项重归一</span></h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <tbody>
+      <tr><td>PE(TTM)</td><td>21.2</td></tr>
+      <tr><td>Forward PE</td><td>24.0</td></tr>
+      <tr><td>PB</td><td>4.62</td></tr>
+      <tr><td>同行估值分位(越低越便宜)</td><td>78</td></tr>
+      <tr><td>自身5年历史分位</td><td>N/A</td></tr>
+      <tr><td>FCF 收益率</td><td>-1.2%</td></tr>
+      <tr><td>股息率(TTM)</td><td>0.00%</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+
+
+
+
+	<div class="card">
+	  <h2 class="card-title">📊 可比公司分析 <span style="color:var(--muted);font-weight:400;font-size:12px">同赛道估值对比 · Comps Analysis</span></h2>
+	  <div class="scroll-x">
+	  <table class="grid">
+	    <thead><tr><th>股票</th><th>综合分</th><th>营收增速%</th><th>利润增速%</th><th>毛利率%</th><th>ROE%</th><th>负债率%</th><th>研发%</th></tr></thead>
+	    <tbody>
+	    
+	    <tr style="">
+	      <td><a href="../stock/MSFT.html">微软</a></td>
+	      <td>76</td>
+	      <td style="color:var(--good)">+18.8%</td>
+	      <td style="color:var(--good)">+32.3%</td>
+	      <td>67.7%</td>
+	      <td>34.2%</td>
+	      <td>22.2%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/ORCL.html">甲骨文</a></td>
+	      <td>69</td>
+	      <td style="color:var(--good)">+29.6%</td>
+	      <td style="color:var(--good)">+54.5%</td>
+	      <td>64.0%</td>
+	      <td>41.2%</td>
+	      <td>71.6%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="font-weight:650">
+	      <td><a href="../stock/AMZN.html">亚马逊</a></td>
+	      <td>56</td>
+	      <td style="color:var(--good)">+12.1%</td>
+	      <td style="color:var(--critical)">-3.1%</td>
+	      <td>51.4%</td>
+	      <td>27.4%</td>
+	      <td>33.2%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/301269.html">华大九天</a></td>
+	      <td>51</td>
+	      <td style="color:var(--good)">+19.3%</td>
+	      <td style="color:var(--good)">+194.8%</td>
+	      <td>—%</td>
+	      <td>0.7%</td>
+	      <td>13.7%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600845.html">宝信软件</a></td>
+	      <td>46</td>
+	      <td style="color:var(--good)">+17.0%</td>
+	      <td style="color:var(--critical)">-10.2%</td>
+	      <td>—%</td>
+	      <td>11.6%</td>
+	      <td>51.3%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/NOW.html">ServiceNow</a></td>
+	      <td>46</td>
+	      <td style="color:var(--good)">+20.5%</td>
+	      <td style="color:var(--critical)">-44.2%</td>
+	      <td>73.1%</td>
+	      <td>11.8%</td>
+	      <td>39.1%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600570.html">恒生电子</a></td>
+	      <td>43</td>
+	      <td style="color:var(--critical)">-5.7%</td>
+	      <td style="color:var(--good)">+26.5%</td>
+	      <td>—%</td>
+	      <td>7.6%</td>
+	      <td>29.0%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/002410.html">广联达</a></td>
+	      <td>42</td>
+	      <td style="color:var(--critical)">-4.5%</td>
+	      <td style="color:var(--critical)">-10.2%</td>
+	      <td>—%</td>
+	      <td>6.2%</td>
+	      <td>35.4%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    <tr style="">
+	      <td><a href="../stock/600588.html">用友网络</a></td>
+	      <td>33</td>
+	      <td style="color:var(--good)">+3.1%</td>
+	      <td style="color:var(--muted)">—%</td>
+	      <td>—%</td>
+	      <td>-26.0%</td>
+	      <td>62.8%</td>
+	      <td>—%</td>
+	    </tr>
+	    
+	    </tbody>
+	  </table>
+	  </div>
+	  <div class="notes">基于最新报告期财务数据，同赛道内排名。当前股票加粗显示。</div>
+	</div>
+
+
+
+
+<div class="card">
+  <h2 class="card-title">K线(近120交易日,前复权,红涨绿跌)</h2>
+  <div id="kline" style="width:100%;height:420px"></div>
+</div>
+
+
+<div class="card accent">
+  <h2 class="card-title">💼 虚拟交易 <span style="color:var(--muted);font-weight:400;font-size:12px">模拟验证推荐合理性</span></h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">股数(整百股)</label>
+      <input type="number" id="trade-shares" value="100" min="100" step="100"
+             class="input" style="width:110px">
+    </div>
+    <div>
+      
+      <label class="field-label">参考价(最新收盘)</label>
+      <input type="text" id="trade-price"
+             value="258.74" readonly
+             class="input" style="width:110px;background:var(--grid)">
+    </div>
+    <button onclick="doTrade('buy')" class="btn btn-good">买入</button>
+    <button onclick="doTrade('sell')" class="btn btn-danger">卖出</button>
+    <span id="trade-msg" style="font-size:13px"></span>
+  </div>
+  <div class="notes" style="margin-top:8px">
+    参考价 = 最新行情 2026-11-30 收盘价(与下单成交价同源)。
+    
+    手续费万2.5(最低5元) · 卖出印花税0.05% · <a href="../portfolio.html">查看持仓 →</a>
+  </div>
+</div>
+
+<script>
+async function doTrade(dir) {
+  const shares = parseInt(document.getElementById('trade-shares').value);
+  const msg = document.getElementById('trade-msg');
+  msg.style.color = 'var(--ink-2)';
+  msg.textContent = '处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/' + dir, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code: 'AMZN', shares, note: '个股页' + (dir==='buy'?'买入':'卖出')})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+  } catch (err) {
+    msg.style.color = 'var(--critical)';
+    msg.textContent = '请求失败: ' + err.message;
+  }
+}
+</script>
+
+<div class="card">
+  <h2 class="card-title">基本面明细(百分位基准:同分类股票)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>指标</th><th>原始值</th><th>子分</th><th>备注</th></tr></thead>
+    <tbody>
+    
+    
+    
+    <tr>
+      <td>营收同比增速%</td>
+      <td>12.1</td>
+      <td>38.9</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>净利润同比增速%</td>
+      <td>-3.1</td>
+      <td>43.8</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>毛利率%</td>
+      <td>51.37</td>
+      <td>12.5</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>现金流/净利润</td>
+      <td>124.87</td>
+      <td>56.2</td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>资产负债率%</td>
+      <td>33.19</td>
+      <td>61.1</td>
+      <td></td>
+    </tr>
+    
+    
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">技术面 / 风险面明细</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      
+      
+      <tr><td>均线排列(0-20)</td><td>8.0</td></tr>
+      
+      <tr><td>MACD(0-20)</td><td>3.0</td></tr>
+      
+      <tr><td>量价配合(0-20)</td><td>5.43</td></tr>
+      
+      <tr><td>相对强度RS(0-20)</td><td>12.62</td></tr>
+      
+      <tr><td>北向资金(0-20)</td><td>不可用</td></tr>
+      
+      <tr><td>60日年化波动率%</td><td>35.63(得分 72)</td></tr>
+      <tr><td>250日最大回撤%</td><td>19.64(得分 94)</td></tr>
+      <tr><td>流动性</td><td>得分 83(建仓约 0.0 天)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">· 北向资金数据不可用(需东财源),该项不计入</div>
+  <div class="notes">· 股权质押/商誉/解禁/业绩地雷项待接入 Tushare 后启用,当前未计入</div>
+</div>
+
+
+  
+  <div class="notes">· 置信度构成:完整度 90% · 新鲜度 100.0% · 来源质量 80 · 交叉验证 70</div>
+  
+</div>
+
+
+
+<script>
+const K = {"close": [238.0, 241.50999450683594, 238.5500030517578, 246.02000427246094, 246.0, 237.5, 244.38999938964844, 232.7899932861328, 234.11000061035156, 234.27000427246094, 227.00999450683594, 232.69000244140625, 240.13999938964844, 238.33999633789062, 241.6999969482422, 242.6699981689453, 244.16000366210938, 245.97999572753906, 243.6199951171875, 247.0399932861328, 245.33999633789062, 247.30999755859375, 247.49000549316406, 254.9600067138672, 249.88999938964844, 247.22999572753906, 249.99000549316406, 247.5500030517578, 244.85000610351562, 233.66000366210938, 232.11000061035156, 231.38999938964844, 230.86000061035156, 226.64999389648438, 235.5, 271.5799865722656, 284.0199890136719, 277.4200134277344, 272.6499938964844, 272.260009765625, 274.4800109863281, 278.0899963378906, 272.2699890136719, 267.2799987792969, 265.1300048828125, 262.6499938964844, 261.30999755859375, 259.45001220703125, 265.8399963378906, 260.1099853515625, 258.6300048828125, 262.07000732421875, 261.05999755859375, 260.2799987792969, 256.260009765625, 266.42999267578125, 259.7699890136719, 254.9199981689453, 254.97999572753906, 258.8999938964844, 258.510009765625, 256.9700012207031, 252.39999389648438, 251.88999938964844, 256.7799987792969, 253.5399932861328, 248.4199981689453, 245.9600067138672, 251.19000244140625, 253.7100067138672, 258.45001220703125, 254.97999572753906, 249.27000427246094, 249.3800048828125, 249.6699981689453, 246.14999389648438, 246.6699981689453, 249.14999389648438, 248.22999572753906, 251.52000427246094, 251.39999389648438, 256.2900085449219, 259.9200134277344, 254.05999755859375, 262.42999267578125, 259.5299987792969, 258.5799865722656, 254.0800018310547, 254.75999450683594, 250.0, 262.45001220703125, 262.6300048828125, 262.3699951171875, 250.3800048828125, 248.0, 249.08999633789062, 253.10000610351562, 254.60000610351562, 243.7899932861328, 240.35000610351562, 245.6300048828125, 250.69000244140625, 266.0299987792969, 260.2099914550781, 259.29998779296875, 266.92999267578125, 270.8699951171875, 266.1700134277344, 267.44000244140625, 266.6600036621094, 257.75, 257.8900146484375, 267.739990234375, 257.3699951171875, 246.82000732421875, 255.38999938964844, 252.2899932861328, 244.42999267578125, 254.1199951171875, 258.739990234375], "dates": ["2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30"], "high": [244.07000732421875, 242.13999938964844, 243.36000061035156, 247.80999755859375, 249.50999450683594, 245.91000366210938, 245.72999572753906, 242.0, 236.8699951171875, 242.4199981689453, 232.32000732421875, 233.89999389648438, 249.7100067138672, 241.5399932861328, 244.89999389648438, 246.72000122070312, 246.0399932861328, 248.92999267578125, 244.8000030517578, 247.5, 251.02999877929688, 249.64999389648438, 248.55999755859375, 256.4800109863281, 258.0799865722656, 250.24000549316406, 252.88999938964844, 249.33999633789062, 248.4499969482422, 238.35000610351562, 234.9499969482422, 235.88999938964844, 233.11000061035156, 232.82000732421875, 239.82000732421875, 273.2300109863281, 287.20001220703125, 281.07000732421875, 282.7900085449219, 275.4800109863281, 278.30999755859375, 280.1400146484375, 278.8399963378906, 273.4599914550781, 269.5799865722656, 265.80999755859375, 265.75, 262.17999267578125, 266.3999938964844, 263.8399963378906, 261.0899963378906, 263.32000732421875, 263.8900146484375, 262.04998779296875, 259.6600036621094, 267.55999755859375, 264.3599853515625, 255.82000732421875, 256.239990234375, 259.5, 261.1199951171875, 257.989990234375, 254.69000244140625, 253.14999389648438, 257.5899963378906, 255.9499969482422, 253.27000427246094, 249.25999450683594, 252.72999572753906, 255.42999267578125, 259.489990234375, 259.0, 253.99000549316406, 250.42999267578125, 250.8800048828125, 247.77000427246094, 248.83999633789062, 252.44000244140625, 251.8300018310547, 253.55999755859375, 254.52999877929688, 256.67999267578125, 260.1400146484375, 259.8599853515625, 262.79998779296875, 263.70001220703125, 262.8399963378906, 259.6499938964844, 255.60000610351562, 255.5399932861328, 263.7200012207031, 265.3399963378906, 264.3599853515625, 258.4100036621094, 250.00999450683594, 250.7899932861328, 254.67999267578125, 255.36000061035156, 249.13999938964844, 241.5500030517578, 253.80999755859375, 252.4499969482422, 271.489990234375, 273.2300109863281, 264.17999267578125, 275.3399963378906, 272.8800048828125, 274.8699951171875, 273.6000061035156, 270.04998779296875, 262.9200134277344, 259.8999938964844, 268.2900085449219, 274.0, 259.9700012207031, 262.4800109863281, 255.55999755859375, 246.55999755859375, 255.27999877929688, 261.19000244140625], "low": [237.4499969482422, 235.17999267578125, 233.58999633789062, 244.72999572753906, 245.4499969482422, 236.0, 236.02000427246094, 232.24000549316406, 232.0, 232.9499969482422, 225.5500030517578, 226.1300048828125, 233.8000030517578, 237.1699981689453, 234.89999389648438, 241.0800018310547, 240.8800048828125, 242.6999969482422, 240.52000427246094, 238.25, 244.41000366210938, 244.17999267578125, 243.8000030517578, 249.75, 248.0, 243.58999633789062, 248.0, 246.4199981689453, 242.4499969482422, 232.0500030517578, 231.33999633789062, 230.99000549316406, 228.10000610351562, 226.16000366210938, 231.05999755859375, 262.010009765625, 278.0, 275.82000732421875, 270.7300109863281, 271.05999755859375, 272.75, 273.6000061035156, 271.3599853515625, 267.1000061035156, 264.7099914550781, 262.4200134277344, 258.3399963378906, 257.7300109863281, 258.5799865722656, 259.5199890136719, 257.0400085449219, 259.04998779296875, 259.8299865722656, 258.239990234375, 255.02000427246094, 257.7799987792969, 257.1199951171875, 251.92999267578125, 253.39999389648438, 256.0, 255.2899932861328, 254.75, 250.64999389648438, 249.5800018310547, 253.13999938964844, 250.74000549316406, 247.22000122070312, 244.3000030517578, 249.24000549316406, 251.8800048828125, 253.60000610351562, 253.77999877929688, 247.75999450683594, 245.60000610351562, 247.17999267578125, 244.72999572753906, 245.13999938964844, 246.0800018310547, 246.1199951171875, 250.02000427246094, 250.17999267578125, 251.0800018310547, 253.1699981689453, 253.77999877929688, 256.0, 259.2699890136719, 258.4200134277344, 252.66000366210938, 248.64999389648438, 248.60000610351562, 255.22000122070312, 260.4200134277344, 259.2900085449219, 248.0, 246.4499969482422, 247.22999572753906, 248.7100067138672, 251.97999572753906, 241.24000549316406, 229.36000061035156, 242.27999877929688, 245.8800048828125, 263.8500061035156, 252.27000427246094, 258.5299987792969, 266.9100036621094, 266.1400146484375, 265.6199951171875, 267.20001220703125, 263.9100036621094, 256.67999267578125, 254.0, 259.510009765625, 256.75, 245.30999755859375, 251.25, 250.52999877929688, 235.9600067138672, 248.4499969482422, 255.6300048828125], "open": [243.61000061035156, 237.92999267578125, 243.2100067138672, 245.02000427246094, 248.0, 244.89999389648438, 240.1199951171875, 240.0800018310547, 232.5500030517578, 233.85000610351562, 232.02000427246094, 227.2100067138672, 234.22000122070312, 237.35000610351562, 239.75, 241.61000061035156, 243.8000030517578, 246.97999572753906, 244.27000427246094, 239.82000732421875, 249.5500030517578, 244.67999267578125, 245.5500030517578, 249.75, 255.1199951171875, 244.4600067138672, 248.75999450683594, 249.11000061035156, 248.27000427246094, 236.25999450683594, 234.3800048828125, 235.6699981689453, 232.85000610351562, 229.32000732421875, 233.35000610351562, 265.0, 278.2900085449219, 276.05999755859375, 281.5899963378906, 272.7699890136719, 272.8699951171875, 274.010009765625, 278.69000244140625, 273.17999267578125, 267.239990234375, 264.8800048828125, 265.44000244140625, 260.6300048828125, 260.8500061035156, 263.1600036621094, 260.739990234375, 259.6000061035156, 262.510009765625, 261.2799987792969, 259.2300109863281, 258.32000732421875, 263.8299865722656, 254.8300018310547, 254.25999450683594, 256.20001220703125, 259.07000732421875, 256.67999267578125, 253.1199951171875, 250.11000061035156, 254.08999633789062, 253.14999389648438, 252.24000549316406, 248.10000610351562, 251.07000732421875, 252.9199981689453, 256.3999938964844, 255.11000061035156, 253.0, 246.02000427246094, 248.55999755859375, 246.6300048828125, 246.7100067138672, 246.7899932861328, 251.61000061035156, 251.50999450683594, 250.19000244140625, 253.39999389648438, 254.22999572753906, 259.739990234375, 256.5, 262.5, 259.44000244140625, 258.010009765625, 250.88999938964844, 255.10000610351562, 255.25, 264.0799865722656, 262.7099914550781, 258.17999267578125, 248.85000610351562, 249.47000122070312, 250.42999267578125, 253.0, 246.9499969482422, 232.5399932861328, 243.00999450683594, 248.58999633789062, 264.82000732421875, 271.42999267578125, 259.80999755859375, 269.32000732421875, 266.2099914550781, 273.5199890136719, 267.9200134277344, 269.55999755859375, 262.3999938964844, 257.54998779296875, 259.80999755859375, 272.55999755859375, 253.47999572753906, 260.260009765625, 252.2899932861328, 243.1300048828125, 250.4499969482422, 256.69000244140625]};
+function draw() {
+  const T = plotTheme();
+  // 悬浮框附加当日涨跌幅(相对前一交易日收盘)
+  const pct = K.close.map((c, i) => {
+    if (i === 0 || !K.close[i-1]) return '涨跌幅 —';
+    const p = (c / K.close[i-1] - 1) * 100;
+    return '涨跌幅 ' + (p >= 0 ? '+' : '') + p.toFixed(2) + '%';
+  });
+  Plotly.newPlot('kline', [{
+    type: 'candlestick', x: K.dates,
+    open: K.open, high: K.high, low: K.low, close: K.close,
+    increasing: { line: { color: T.up, width: 1 }, fillcolor: T.up },
+    decreasing: { line: { color: T.down, width: 1 }, fillcolor: T.down },
+    text: pct, hoverinfo: 'x+y+text',
+    name: '日K',
+  }], {
+    ...T.base,
+    xaxis: { ...T.base.xaxis, rangeslider: { visible: false }, type: 'category', nticks: 10 },
+    yaxis: T.base.yaxis,
+    showlegend: false, dragmode: 'pan',
+  }, { displayModeBar: false, responsive: true });
+}
+draw();
+registerChart(draw);
+</script>
+
+  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('/api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>
