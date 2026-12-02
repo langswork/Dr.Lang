@@ -4,7 +4,7 @@ services:
     runtime: python
     rootDir: aladdin/app
     buildCommand: pip install -r requirements.txt && python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('snapshot.db.gz','rb'), open('snapshot.db','wb'))"
-    startCommand: uvicorn mini_aladdin.web.main:app --host 0.0.0.0 --port $PORT
+    startCommand: python boot.py
     envVars:
       - key: ALADDIN_DB
         value: snapshot.db
