@@ -1,0 +1,443 @@
+{% extends "base.html" %}
+{% block title %}{{ s.name }} {{ s.code }} · Aladdin{% endblock %}
+{% block head %}
+<script src="/static/plotly.min.js" charset="utf-8"></script>
+{% endblock %}
+{% block content %}
+
+<div class="card hero-card">
+  <div>
+    <div class="stock-name">{{ s.name }} <span style="color:var(--muted);font-weight:400">{{ s.code }} · {{ s.sector or "—" }}</span></div>
+    <div class="hero" style="margin-top:4px">{{ "%.1f"|format(s.composite) }}</div>
+    <div class="hero-sub">长期原始分 · 数据日期 {{ s.trade_date }} · 收盘 {{ "%.2f"|format(s.detail.last_close) }}
+      {% if s.detail.get('price_1y_pct') is not none %}· 近一年 {{ "%+.0f"|format(s.detail.price_1y_pct) }}%{% endif %}
+    </div>
+  </div>
+  <div style="flex:1;min-width:260px">
+    {% for k, lbl in dim_labels.items() %}
+    <div class="dimbar">
+      <span class="lbl">{{ lbl }}</span>
+      <span class="track"><span class="fill" style="width:{{ s.detail.v22.modules[k] or 0 }}%"></span></span>
+      <span class="val">{{ "%.0f"|format(s.detail.v22.modules[k]) if s.detail.v22.modules[k] is not none else "—" }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div>
+    <span class="chip {{ s.status }}"><span class="dot"></span>{{ s.signal }}</span>
+    <div class="hero-sub" style="margin-top:6px">置信度 {{ s.detail.v22.confidence }}%</div>
+  </div>
+</div>
+
+{# 长期评级卡(2026-09-20 起仅评价长期) #}
+{% set hl = s.detail.v22.horizons.long %}
+<div class="card">
+  <h2 class="card-title">长期评级 <span style="color:var(--muted);font-weight:400;font-size:12px">1 年以上视角:75% 基本面 + 20% 估值 + 5% 时机</span></h2>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">长期原始分</div>
+      <div style="font-size:28px;font-weight:700">{{ "%.1f"|format(hl.raw_score) if hl.raw_score is not none else "—" }}</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11px;color:var(--muted)">最终状态</div>
+      <span class="chip {{ {'买入':'good','观察':'warning','等待':'info','卖出':'serious','回避':'serious'}[hl.final_status] }}" style="font-size:15px">{{ hl.final_status }}</span>
+      {% if hl.raw_status != hl.final_status %}
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">原始状态:{{ hl.raw_status }}</div>
+      {% endif %}
+    </div>
+    <div style="flex:1;min-width:220px">
+      {% for n in hl.notes %}
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· {{ n }}</div>
+      {% endfor %}
+      {% if not hl.notes %}<div style="font-size:12px;color:var(--muted)">无门控/否决干预,最终状态 = 原始状态</div>{% endif %}
+    </div>
+  </div>
+</div>
+
+{% if s.detail.get('vetoes') %}
+<div class="card card-danger">
+  <h2 class="card-title" style="color:var(--critical)">硬否决事件(V2.0 第8节)</h2>
+  {% for v in s.detail.vetoes %}
+  <div style="font-size:13px">· <b>{{ v.severity }}</b> {{ v.claim or v.event_code }}<span style="color:var(--muted)">({{ v.source }})</span></div>
+  {% endfor %}
+  {% if s.detail.vetoes | selectattr('type', 'equalto', 'DIV_TRAP') | list or s.detail.vetoes | selectattr('event_code', 'equalto', 'DIV_TRAP') | list %}
+  <div style="font-size:13px;color:var(--critical);margin-top:6px">⚠ 股息率异常偏高,警惕价值陷阱</div>
+  {% endif %}
+</div>
+{% endif %}
+
+{# 预期修正引擎(V2.0 第11节) #}
+{% if s.detail.get('revision_detail') %}
+{% set rv = s.detail.revision_detail %}
+<div class="card">
+  <h2 class="card-title">预期修正 Revision <span style="color:var(--muted);font-weight:400;font-size:12px">券商研报 EPS 预测变化 · 覆盖 {{ rv.analysts or 0 }} 家</span></h2>
+  {% if rv.score is not none %}
+  <div style="font-size:13px">
+    30/60/90 天 EPS 修正:
+    <span style="color:var({{ '--good' if rv.eps_30d and rv.eps_30d > 0 else '--critical' if rv.eps_30d and rv.eps_30d < 0 else '--muted' }})">{{ "%+.1f"|format(rv.eps_30d) if rv.eps_30d is not none else "N/A" }}%</span> /
+    <span style="color:var({{ '--good' if rv.eps_60d and rv.eps_60d > 0 else '--critical' if rv.eps_60d and rv.eps_60d < 0 else '--muted' }})">{{ "%+.1f"|format(rv.eps_60d) if rv.eps_60d is not none else "N/A" }}%</span> /
+    <span style="color:var({{ '--good' if rv.eps_90d and rv.eps_90d > 0 else '--critical' if rv.eps_90d and rv.eps_90d < 0 else '--muted' }})">{{ "%+.1f"|format(rv.eps_90d) if rv.eps_90d is not none else "N/A" }}%</span>
+    · 评级变化 {{ "+%d"|format(rv.rating_delta) if rv.rating_delta and rv.rating_delta > 0 else ("%d"|format(rv.rating_delta) if rv.rating_delta is not none else "N/A") }}
+    · 修正分 <b>{{ rv.score }}</b>
+  </div>
+  {% else %}
+  <div class="notes">{{ rv.note or "无一致预期数据" }}(该子项不计入基本面,置信度相应降低)</div>
+  {% endif %}
+</div>
+{% endif %}
+
+{# 正反证据与监测指标(V2.0 第6/15/17节) #}
+{% if s.detail.get('evidence_views') %}
+{% set ev = s.detail.evidence_views %}
+<div class="card">
+  <h2 class="card-title">正反证据与监测指标</h2>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--good);margin-bottom:6px">▲ 正面证据(3)</div>
+      {% for p in ev.positives %}<div style="font-size:12px;margin-bottom:3px">· {{ p }}</div>{% endfor %}
+      {% if not ev.positives %}<div style="font-size:12px;color:var(--muted)">无显著正面项</div>{% endif %}
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--critical);margin-bottom:6px">▼ 风险证据</div>
+      {% for r in ev.risks %}<div style="font-size:12px;margin-bottom:3px">· {{ r }}</div>{% endfor %}
+      {% if not ev.risks %}<div style="font-size:12px;color:var(--muted)">无显著风险项</div>{% endif %}
+    </div>
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:6px">◉ 监测指标(状态可能改变的条件)</div>
+      {% for w in ev.watch_items %}<div style="font-size:12px;margin-bottom:3px">· {{ w }}</div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{# 估值明细(文档第7节估值字典) #}
+{% if s.detail.get('valuation_detail') %}
+{% set vd = s.detail.valuation_detail %}
+<div class="card">
+  <h2 class="card-title">估值与预期 <span style="color:var(--muted);font-weight:400;font-size:12px">一致预期数据未接入,估值模块按可得子项重归一</span></h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <tbody>
+      <tr><td>PE(TTM)</td><td>{{ "%.1f"|format(vd.pe_ttm) if vd.pe_ttm is not none else "N/A(未盈利或缺失)" }}</td></tr>
+      {% if vd.pe_forward is not none %}<tr><td>Forward PE</td><td>{{ "%.1f"|format(vd.pe_forward) }}</td></tr>{% endif %}
+      {% if vd.pb is not none %}<tr><td>PB</td><td>{{ "%.2f"|format(vd.pb) }}</td></tr>{% endif %}
+      <tr><td>同行估值分位(越低越便宜)</td><td>{{ "%.0f"|format(vd.peer_pct) if vd.peer_pct is not none else "N/A" }}</td></tr>
+      <tr><td>自身5年历史分位</td><td>{{ "%.0f"|format(vd.hist_pct) if vd.hist_pct is not none else "N/A" }}</td></tr>
+      {% if vd.fcf_yield is not none %}<tr><td>FCF 收益率</td><td>{{ "%.1f"|format(vd.fcf_yield) }}%</td></tr>{% endif %}
+      {% if vd.get('dividend_yield') is not none %}<tr><td>股息率(TTM)</td><td>{{ "%.2f"|format(vd.dividend_yield) }}%</td></tr>{% else %}<tr><td>股息率</td><td>暂无</td></tr>{% endif %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endif %}
+
+{% if s.detail.suggestion %}
+{% set comp = s.detail.suggestion.compliance %}
+<div class="card {{ 'card-danger' if comp and not comp.passed else 'card-good' }}">
+  <h2 class="card-title">买入提示(建议单,须人工确认)
+    {% if comp and not comp.passed %}<span class="chip serious" style="margin-left:8px"><span class="dot"></span>合规拦截</span>{% endif %}
+  </h2>
+  {% if comp and not comp.passed %}
+  <div style="font-size:13px;color:var(--critical);margin-bottom:8px">
+    {% for r in comp.blocked_reasons %}· {{ r }}<br>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="scroll-x">
+  <table class="grid">
+    <tbody>
+      <tr><td>建议价格区间</td><td>{{ s.detail.suggestion.price_low }} ~ {{ s.detail.suggestion.price_high }}(最新收盘 {{ s.detail.suggestion.last_close }})</td></tr>
+      <tr><td>建议仓位上限</td><td>{{ "%.1f"|format(s.detail.suggestion.position_pct * 100) }}%{{ ",%s"|format(s.detail.suggestion.note) if s.detail.suggestion.note }}</td></tr>
+      <tr><td>分批计划(金字塔)</td><td>{% for b in s.detail.suggestion.batches %}{{ "%.1f"|format(b * 100) }}%{{ " → " if not loop.last }}{% endfor %}</td></tr>
+      <tr><td>止损价</td><td>{{ s.detail.suggestion.stop_loss }}</td></tr>
+      <tr><td>有效期至</td><td>{{ s.detail.suggestion.valid_until }}(过期后以最新评分为准)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  {% if comp %}
+  <details style="margin-top:8px">
+    <summary style="font-size:13px;color:var(--ink-2);cursor:pointer">合规检查清单(第9节,{{ comp.checks|length }} 项)</summary>
+    <table class="grid" style="margin-top:6px">
+      <thead><tr><th>检查项</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody>
+      {% for c in comp.checks %}
+      <tr>
+        <td>{{ c.item }}</td>
+        <td style="color:var({{ '--good' if c.passed else '--critical' }})">{{ "通过" if c.passed else "不通过" }}{{ "(提示)" if c.level == "warn" }}</td>
+        <td style="color:var(--ink-2)">{{ c.note }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+  <div class="notes">{{ s.detail.suggestion.disclaimer }}</div>
+</div>
+{% endif %}
+
+{% if comps %}
+	<div class="card">
+	  <h2 class="card-title">📊 可比公司分析 <span style="color:var(--muted);font-weight:400;font-size:12px">同赛道估值对比 · Comps Analysis</span></h2>
+	  <div class="scroll-x">
+	  <table class="grid">
+	    <thead><tr><th>股票</th><th>综合分</th><th>营收增速%</th><th>利润增速%</th><th>毛利率%</th><th>ROE%</th><th>负债率%</th><th>研发%</th></tr></thead>
+	    <tbody>
+	    {% for c in comps %}
+	    <tr style="{{ 'font-weight:650' if c.code == s.code else '' }}">
+	      <td><a href="/stock/{{ c.code }}">{{ c.name }}</a></td>
+	      <td>{{ "%.0f"|format(c.composite) if c.composite is not none else "—" }}</td>
+	      <td style="color:var({{ '--good' if c.revenue_yoy and c.revenue_yoy > 0 else ('--critical' if c.revenue_yoy is not none else '--muted') }})">{{ ("%+.1f"|format(c.revenue_yoy)) if c.revenue_yoy is not none else "—" }}%</td>
+	      <td style="color:var({{ '--good' if c.profit_yoy and c.profit_yoy > 0 else ('--critical' if c.profit_yoy is not none else '--muted') }})">{{ ("%+.1f"|format(c.profit_yoy)) if c.profit_yoy is not none else "—" }}%</td>
+	      <td>{{ ("%.1f"|format(c.gross_margin)) if c.gross_margin is not none else "—" }}%</td>
+	      <td>{{ ("%.1f"|format(c.roe)) if c.roe is not none else "—" }}%</td>
+	      <td>{{ ("%.1f"|format(c.debt_ratio)) if c.debt_ratio is not none else "—" }}%</td>
+	      <td>{{ ("%.1f"|format(c.rd_intensity)) if c.rd_intensity is not none else "—" }}%</td>
+	    </tr>
+	    {% endfor %}
+	    </tbody>
+	  </table>
+	  </div>
+	  <div class="notes">基于最新报告期财务数据，同赛道内排名。当前股票加粗显示。</div>
+	</div>
+{% endif %}
+
+{% if mkt and (mkt.lhb or mkt.moneyflow or mkt.reports or mkt.chips) %}
+<div class="card">
+  <h2 class="card-title">📊 盘后市场数据 <span style="color:var(--muted);font-weight:400;font-size:12px">龙虎榜 · 资金流 · 研报 · 筹码(东财公开数据)</span></h2>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+    {% if mkt.chips %}
+    <div style="flex:1;min-width:220px">
+      <div class="notes" style="margin-bottom:6px">筹码分布({{ mkt.chips.trade_date }})</div>
+      <table class="grid">
+        <tbody>
+          <tr><td>获利比例</td><td><b>{{ ("%.1f%%"|format(mkt.chips.profit_ratio)) if mkt.chips.profit_ratio is not none else "—" }}</b></td></tr>
+          <tr><td>平均成本</td><td>{{ ("%.2f"|format(mkt.chips.avg_cost)) if mkt.chips.avg_cost is not none else "—" }}</td></tr>
+          <tr><td>筹码峰</td><td>{{ ("%.2f"|format(mkt.chips.peak_price)) if mkt.chips.peak_price is not none else "—" }}</td></tr>
+          <tr><td>10% ~ 90% 成本区间</td><td>{% if mkt.chips.p10 is not none and mkt.chips.p90 is not none %}{{ "%.2f"|format(mkt.chips.p10) }} ~ {{ "%.2f"|format(mkt.chips.p90) }}{% else %}—{% endif %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    {% if mkt.moneyflow %}
+    <div style="flex:1;min-width:250px">
+      <div class="notes" style="margin-bottom:6px">日级资金流(万元)</div>
+      <table class="grid">
+        <thead><tr><th>日期</th><th>主力净流入</th><th>超大单</th><th>大单</th></tr></thead>
+        <tbody>
+          {% for m in mkt.moneyflow[:5] %}
+          <tr>
+            <td>{{ m.trade_date }}</td>
+            <td style="color:var({{ '--good' if m.main_net and m.main_net > 0 else '--critical' }})">{{ ("%+.0f"|format(m.main_net/1e4)) if m.main_net is not none else "—" }}</td>
+            <td>{{ ("%+.0f"|format(m.super_net/1e4)) if m.super_net is not none else "—" }}</td>
+            <td>{{ ("%+.0f"|format(m.large_net/1e4)) if m.large_net is not none else "—" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    {% if mkt.lhb %}
+    <div style="flex:1;min-width:270px">
+      <div class="notes" style="margin-bottom:6px">龙虎榜</div>
+      {% for l in mkt.lhb[:2] %}
+      <div style="margin-bottom:12px">
+        <b>{{ l.trade_date }}</b> · 净买入 <span style="color:var({{ '--good' if l.net_buy and l.net_buy > 0 else '--critical' }})">{{ ("%+.0f万"|format(l.net_buy)) if l.net_buy is not none else "—" }}</span>
+        <div class="notes">{{ l.reason }}</div>
+        <table class="grid">
+          <tbody>
+            {% for x in l.buy_seats[:3] %}
+            <tr><td style="color:var(--good)">买</td><td>{{ x.name }}</td><td>{{ ("%.0f万"|format(x.buy)) if x.buy is not none else "—" }}</td></tr>
+            {% endfor %}
+            {% for x in l.sell_seats[:3] %}
+            <tr><td style="color:var(--critical)">卖</td><td>{{ x.name }}</td><td>{{ ("%.0f万"|format(x.sell)) if x.sell is not none else "—" }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if mkt.reports %}
+    <div style="flex:1;min-width:250px">
+      <div class="notes" style="margin-bottom:6px">近期券商研报</div>
+      <table class="grid">
+        <tbody>
+          {% for rp in mkt.reports[:6] %}
+          <tr>
+            <td>{{ rp.pub_date }}</td>
+            <td><span style="color:var({{ '--good' if rp.rating in ['买入', '增持'] else '--muted' }})">{{ rp.rating }}</span></td>
+            <td>{{ rp.org }}</td>
+            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ rp.title }}">{{ rp.title }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+  <div class="notes">龙虎榜盘后约 18:00 发布,完整采集后为 T-1。以上为市场公开信息展示,不参与评分。</div>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2 class="card-title">K线(近120交易日,前复权,红涨绿跌)</h2>
+  <div id="kline" style="width:100%;height:420px"></div>
+</div>
+
+{# 虚拟买卖操作面板 #}
+<div class="card accent">
+  <h2 class="card-title">💼 虚拟交易 <span style="color:var(--muted);font-weight:400;font-size:12px">模拟验证推荐合理性</span></h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">股数(整百股)</label>
+      <input type="number" id="trade-shares" value="100" min="100" step="100"
+             class="input" style="width:110px">
+    </div>
+    <div>
+      {# 参考价用服务端现查的最新收盘(last_price),不是评分时点的收盘价 ——
+         虚拟组合按最新收盘价成交,拿评分时点的价格当参考会和实际成交价分叉(审计 L5) #}
+      <label class="field-label">参考价(最新收盘)</label>
+      <input type="text" id="trade-price"
+             value="{{ '%.2f'|format(last_price) if last_price is not none else '—' }}" readonly
+             class="input" style="width:110px;background:var(--grid)">
+    </div>
+    <button onclick="doTrade('buy')" class="btn btn-good">买入</button>
+    <button onclick="doTrade('sell')" class="btn btn-danger">卖出</button>
+    <span id="trade-msg" style="font-size:13px"></span>
+  </div>
+  <div class="notes" style="margin-top:8px">
+    参考价 = 最新行情 {% if last_price_date %}{{ last_price_date }}{% else %}(暂无行情数据){% endif %} 收盘价(与下单成交价同源)。
+    {% if s.detail.last_close and s.trade_date != last_price_date %}评分时点({{ s.trade_date }})收盘为 {{ "%.2f"|format(s.detail.last_close) }},已过期,仅作对比。{% endif %}
+    手续费万2.5(最低5元) · 卖出印花税0.05% · <a href="/portfolio">查看持仓 →</a>
+  </div>
+</div>
+
+<script>
+async function doTrade(dir) {
+  const shares = parseInt(document.getElementById('trade-shares').value);
+  const msg = document.getElementById('trade-msg');
+  msg.style.color = 'var(--ink-2)';
+  msg.textContent = '处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/' + dir, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code: '{{ s.code }}', shares, note: '个股页' + (dir==='buy'?'买入':'卖出')})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+  } catch (err) {
+    msg.style.color = 'var(--critical)';
+    msg.textContent = '请求失败: ' + err.message;
+  }
+}
+</script>
+
+<div class="card">
+  <h2 class="card-title">基本面明细(百分位基准:同分类股票)</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>指标</th><th>原始值</th><th>子分</th><th>备注</th></tr></thead>
+    <tbody>
+    {% set fm = {"revenue_yoy":"营收同比增速%","profit_yoy":"净利润同比增速%","gross_margin":"毛利率%","rd_intensity":"研发强度%","ocf_to_profit":"现金流/净利润","debt_ratio":"资产负债率%"} %}
+    {% if s.detail.fundamental_detail.detail %}
+    {% for k, d in s.detail.fundamental_detail.detail.items() %}
+    <tr>
+      <td>{{ fm.get(k, k) }}</td>
+      <td>{{ d.value if d.value is not none else "缺失" }}</td>
+      <td>{{ "%.1f"|format(d.sub_score) }}</td>
+      <td>{{ "缺失,按池中位数80%折算" if d.filled else "" }}</td>
+    </tr>
+    {% endfor %}
+    {% else %}
+    <tr><td colspan="4">无可用财务指标(池内覆盖率不足),维度未计入综合分</td></tr>
+    {% endif %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">技术面 / 风险面明细</h2>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      {% set tm = {"ma_trend":"均线排列(0-20)","macd":"MACD(0-20)","vol_price":"量价配合(0-20)","rs":"相对强度RS(0-20)","northbound":"北向资金(0-20)"} %}
+      {% for k, lbl in tm.items() %}
+      <tr><td>{{ lbl }}</td><td>{{ s.detail.technical_detail.detail[k] if s.detail.technical_detail.detail[k] is not none else "不可用" }}</td></tr>
+      {% endfor %}
+      <tr><td>60日年化波动率%</td><td>{{ s.detail.risk_detail.detail.get('volatility_pct60d') or "—" }}{% if s.detail.risk_detail.detail.get('volatility_score') is not none %}(得分 {{ "%.0f"|format(s.detail.risk_detail.detail.get('volatility_score')) }}){% endif %}</td></tr>
+      <tr><td>250日最大回撤%</td><td>{{ s.detail.risk_detail.detail.get('max_drawdown_250d') or "—" }}{% if s.detail.risk_detail.detail.get('drawdown_score') is not none %}(得分 {{ "%.0f"|format(s.detail.risk_detail.detail.get('drawdown_score')) }}){% endif %}</td></tr>
+      <tr><td>流动性</td><td>{% if s.detail.risk_detail.detail.get('liquidity_score') is not none %}得分 {{ "%.0f"|format(s.detail.risk_detail.detail.get('liquidity_score')) }}{% if s.detail.risk_detail.detail.get('liquidity_days') is not none %}(建仓约 {{ s.detail.risk_detail.detail.get('liquidity_days') }} 天){% endif %}{% else %}—{% endif %}</td></tr>
+    </tbody>
+  </table>
+  </div>
+  {% for n in s.detail.technical_detail.notes %}<div class="notes">· {{ n }}</div>{% endfor %}
+  {% for n in s.detail.risk_detail.notes %}<div class="notes">· {{ n }}</div>{% endfor %}
+</div>
+
+
+  {% if s.detail.confidence_detail %}
+  <div class="notes">· 置信度构成:完整度 {{ s.detail.confidence_detail.completeness }}% · 新鲜度 {{ s.detail.confidence_detail.freshness }}% · 来源质量 {{ s.detail.confidence_detail.source_quality }} · 交叉验证 {{ s.detail.confidence_detail.cross_validation }}</div>
+  {% endif %}
+</div>
+
+{% if s.detail.report_extract %}
+{% set rx = s.detail.report_extract %}
+<div class="card">
+  <h2 class="card-title">年报深度解析
+    <span style="color:var(--muted);font-weight:400;font-size:13px">{{ rx.title or rx.report_date }}(报告期 {{ rx.report_date }})</span>
+  </h2>
+  <div style="font-size:14px;margin-bottom:8px">
+    整体风险信号:<b>{{ "%.0f"|format(rx.overall.score) }}</b> / 100({{ rx.overall.label }})
+    <span style="color:var(--ink-2)">—— {{ rx.overall.reason }}</span>
+  </div>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>关注点</th><th>风险分</th><th>信号</th><th>LLM 理由</th></tr></thead>
+    <tbody>
+    {% for k, a in rx.aspects.items() %}
+    <tr>
+      <td>{{ a.label_cn }}</td>
+      <td>{{ "%.0f"|format(a.score) }}</td>
+      <td style="color:var({{ '--critical' if a.label == 'negative' else '--ink-2' }})">{{ a.label }}</td>
+      <td style="color:var(--ink-2)">{{ a.reason }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">分数越高风险越大;negative 且高分会作为"业绩地雷"证据小幅调低风险面得分。
+    {% if rx.rd_intensity_reported %}年报披露研发投入占营收 {{ rx.rd_intensity_reported }}%。{% endif %}
+    模型 {{ rx.model }} · {{ rx.prompt_version }}</div>
+</div>
+{% endif %}
+
+<script>
+const K = {{ kline | tojson }};
+function draw() {
+  const T = plotTheme();
+  // 悬浮框附加当日涨跌幅(相对前一交易日收盘)
+  const pct = K.close.map((c, i) => {
+    if (i === 0 || !K.close[i-1]) return '涨跌幅 —';
+    const p = (c / K.close[i-1] - 1) * 100;
+    return '涨跌幅 ' + (p >= 0 ? '+' : '') + p.toFixed(2) + '%';
+  });
+  Plotly.newPlot('kline', [{
+    type: 'candlestick', x: K.dates,
+    open: K.open, high: K.high, low: K.low, close: K.close,
+    increasing: { line: { color: T.up, width: 1 }, fillcolor: T.up },
+    decreasing: { line: { color: T.down, width: 1 }, fillcolor: T.down },
+    text: pct, hoverinfo: 'x+y+text',
+    name: '日K',
+  }], {
+    ...T.base,
+    xaxis: { ...T.base.xaxis, rangeslider: { visible: false }, type: 'category', nticks: 10 },
+    yaxis: T.base.yaxis,
+    showlegend: false, dragmode: 'pan',
+  }, { displayModeBar: false, responsive: true });
+}
+draw();
+registerChart(draw);
+</script>
+{% endblock %}
