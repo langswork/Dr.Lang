@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}财报分析 · Aladdin{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h2 class="page-title">📊 财报深度分析</h2>
+  <span class="page-sub">基于 Anthropic Financial Services earnings-reviewer 框架</span>
+  <span class="page-sub-right">报告期 {{ data.report_period }} · {{ data.stock_count }} 只有效数据</span>
+</div>
+
+{# 营收/利润增速排名 #}
+<div class="card">
+  <h3 class="card-title">📈 成长性排名</h3>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>#</th><th>股票</th><th>行业</th><th>营收同比%</th><th>利润同比%</th><th>毛利率%</th><th>研发强度%</th><th>ROE%</th><th>负债率%</th></tr></thead>
+    <tbody>
+    {% for s in data.growth_ranking %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="/stock/{{ s.code }}">{{ s.name }}</a></td>
+      <td style="color:var(--muted)">{{ s.sector }}</td>
+      <td style="color:var({{ '--good' if s.revenue_yoy and s.revenue_yoy > 0 else '--critical' }})">
+        {{ ("%+.1f"|format(s.revenue_yoy)) if s.revenue_yoy is not none else "—" }}%
+      </td>
+      <td style="color:var({{ '--good' if s.profit_yoy and s.profit_yoy > 0 else '--critical' }})">
+        {{ ("%+.1f"|format(s.profit_yoy)) if s.profit_yoy is not none else "—" }}%
+      </td>
+      <td>{{ ("%.1f"|format(s.gross_margin)) if s.gross_margin is not none else "—" }}%</td>
+      <td>{{ ("%.1f"|format(s.rd_intensity)) if s.rd_intensity is not none else "—" }}%</td>
+      <td>{{ ("%.1f"|format(s.roe)) if s.roe is not none else "—" }}%</td>
+      <td>{{ ("%.1f"|format(s.debt_ratio)) if s.debt_ratio is not none else "—" }}%</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+{# 年报深度解析汇总 #}
+{% if data.report_extracts %}
+<div class="card">
+  <h3 class="card-title">🔍 年报风险审查汇总 <span style="color:var(--muted);font-weight:400;font-size:13px">{{ data.report_extracts|length }} 份</span></h3>
+  {% for rx in data.report_extracts %}
+  <div style="border-bottom:1px solid var(--grid);padding:10px 0;{{ 'border-bottom:none' if loop.last }}">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <div>
+        <a href="/stock/{{ rx.code }}" style="font-weight:650">{{ rx.name }}</a>
+        <span style="color:var(--muted);font-size:13px">· 报告期 {{ rx.report_date }} · 模型 {{ rx.model }}</span>
+      </div>
+      <span class="chip {{ 'serious' if rx.overall_score > 50 else 'warning' if rx.overall_score > 30 else 'good' }}">
+        风险 {{ "%.0f"|format(rx.overall_score) }}/100 — {{ rx.overall_label }}
+      </span>
+    </div>
+    <div style="font-size:13px;color:var(--ink-2);margin-top:4px">{{ rx.overall_reason }}</div>
+    {% if rx.aspects %}
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px">
+      {% for k, a in rx.aspects.items() %}
+      <div style="font-size:12px">
+        <span style="color:var(--muted)">{{ a.label_cn }}</span>
+        <span style="color:var({{ '--critical' if a.label == 'negative' else '--ink-2' }});font-weight:600">
+          {{ "%.0f"|format(a.score) }}
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{# 现金流健康度 #}
+<div class="card">
+  <h3 class="card-title">💧 现金流健康度</h3>
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>股票</th><th>经营现金流/净利润</th><th>健康度</th></tr></thead>
+    <tbody>
+    {% for s in data.growth_ranking if s.ocf_to_profit is not none %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ "%.2f"|format(s.ocf_to_profit) }}</td>
+      <td>
+        {% if s.ocf_to_profit >= 1.0 %}
+        <span style="color:var(--good)">✅ 健康</span>
+        {% elif s.ocf_to_profit >= 0.5 %}
+        <span style="color:var(--warning)">⚠ 一般</span>
+        {% else %}
+        <span style="color:var(--critical)">🔴 偏弱</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">经营现金流/净利润 > 1.0 为健康,< 0.5 需关注盈利质量</div>
+</div>
+
+{% endblock %}
