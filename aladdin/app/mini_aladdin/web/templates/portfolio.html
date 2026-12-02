@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% block title %}虚拟持仓 · Aladdin{% endblock %}
+{% block head %}
+<script src="/static/plotly.min.js" charset="utf-8"></script>
+{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h2 class="page-title">💼 虚拟持仓</h2>
+  <span class="page-sub">
+    初始资金
+    <input type="number" id="capital-input" value="{{ '%.0f'|format(data.summary.initial_capital)|replace(',','') }}"
+           class="input" style="width:100px;padding:4px 8px;font-size:13px"
+           onkeydown="if(event.key==='Enter')adjustCapital()">
+    <button onclick="adjustCapital()" class="btn btn-primary" style="font-size:11px;padding:3px 10px">调整</button>
+  </span>
+  <span id="capital-msg" style="font-size:12px"></span>
+  <span class="page-sub-right">
+    <a href="#" onclick="return resetAccount()" style="color:var(--critical)">重置账户</a>
+  </span>
+</div>
+
+{# 账户概览 #}
+<div class="cards-grid grid-4">
+  <div class="card stat-card">
+    <div class="stat-label">总资产</div>
+    <div class="stat-num">¥{{ "%.0f"|format(data.summary.total_assets)|replace(',','') }}</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">可用现金</div>
+    <div class="stat-num">¥{{ "%.0f"|format(data.summary.cash)|replace(',','') }}</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">持仓市值</div>
+    <div class="stat-num">¥{{ "%.0f"|format(data.summary.total_market_value)|replace(',','') }}</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">总盈亏</div>
+    <div class="stat-num" style="color:var({{ '--good' if data.summary.total_pnl >= 0 else '--critical' }})">
+      {{ "%+.0f"|format(data.summary.total_pnl) }}
+      <span style="font-size:13px">({{ "%+.1f"|format(data.summary.total_pnl_pct) }}%)</span>
+    </div>
+  </div>
+</div>
+
+{# 持仓明细 #}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+    <h3 class="card-title">📋 持仓明细 ({{ data.positions|length }} 只)</h3>
+    {% if data.positions %}
+    <span style="font-size:12px;color:var(--muted)">盈亏 = (现价-成本)×股数</span>
+    {% endif %}
+  </div>
+
+  {% if not data.positions %}
+  <div style="text-align:center;padding:32px;color:var(--muted)">
+    <div style="font-size:40px;margin-bottom:8px">📭</div>
+    <div>暂无持仓。去<a href="/">评分卡</a>或<a href="/screener">筛选页</a>选择股票买入。</div>
+    <div style="font-size:12px;margin-top:4px">初始资金 ¥{{ "%.0f"|format(data.summary.initial_capital)|replace(',','') }} · 可用现金 ¥{{ "%.0f"|format(data.summary.cash)|replace(',','') }}</div>
+  </div>
+  {% else %}
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr>
+      <th>股票</th><th>持仓/股</th><th>成本价</th><th>现价</th>
+      <th>成本</th><th>市值</th><th>占比</th><th>当日盈亏</th><th>盈亏</th><th>盈亏%</th>
+      <th>评分</th><th>操作</th>
+    </tr></thead>
+    <tbody>
+    {% for p in data.positions %}
+    <tr>
+      <td><a href="/stock/{{ p.code }}" style="font-weight:650">{{ p.name }}</a></td>
+      <td>{{ p.shares }}</td>
+      <td>¥{{ "%.2f"|format(p.avg_cost) }}</td>
+      <td>¥{{ "%.2f"|format(p.current_price) }}</td>
+      <td>¥{{ "%.0f"|format(p.cost_value) }}</td>
+      <td>¥{{ "%.0f"|format(p.market_value) }}</td>
+	      <td style="font-weight:650">{{ "%.1f"|format(p.market_value / data.summary.total_assets * 100) }}%</td>
+	      <td style="color:var({{ '--good' if p.daily_pnl and p.daily_pnl >= 0 else '--critical' }});font-weight:650">
+	        {% if p.daily_pnl is not none %}{{ "%+.0f"|format(p.daily_pnl) }}<br><span style="font-size:11px">{{ "%+.1f"|format(p.daily_pct) }}%</span>{% else %}—{% endif %}
+	      </td>
+      <td style="color:var({{ '--good' if p.pnl >= 0 else '--critical' }});font-weight:650">
+        {{ "%+.0f"|format(p.pnl) }}
+      </td>
+      <td style="color:var({{ '--good' if p.pnl_pct >= 0 else '--critical' }})">
+        {{ "%+.1f"|format(p.pnl_pct) }}%
+      </td>
+      <td>
+        {% if p.composite %}
+        <span class="chip {{ 'good' if p.signal == '买入' else 'warning' if p.signal in ('观察','等待') else 'serious' }}" style="font-size:11px">
+          {{ "%.0f"|format(p.composite) }} {{ p.signal }}
+        </span>
+        {% else %}—{% endif %}
+      </td>
+      <td>
+        <button onclick="quickSell('{{ p.code }}', {{ p.shares }})" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</div>
+
+{# 快速买入 #}
+<div class="card">
+  <h3 class="card-title">🛒 快速买入</h3>
+  <form id="buy-form" onsubmit="return doBuy(event)" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">股票代码</label>
+      <input type="text" id="buy-code" placeholder="如 688256" required
+             class="input" style="width:110px">
+    </div>
+    <div>
+      <label class="field-label">股数(整百股)</label>
+      <input type="number" id="buy-shares" value="100" min="100" step="100" required
+             class="input" style="width:110px">
+    </div>
+    <div>
+      <label class="field-label">备注(可选)</label>
+      <input type="text" id="buy-note" placeholder="买入理由"
+             class="input" style="width:160px">
+    </div>
+    <button type="submit" class="btn btn-good">买入</button>
+    <span id="buy-msg" style="font-size:13px"></span>
+  </form>
+</div>
+
+{# 交易历史 #}
+<div class="card">
+  {# 后端取全量(上限 500 笔)供权益曲线回推,表格只列最近 30 笔 #}
+  <h3 class="card-title">📜 交易历史 ({{ trades|length }} 笔{% if trades|length > 30 %},下表为最近 30 笔{% endif %})</h3>
+  {% if not trades %}
+  <div class="notes">暂无交易记录</div>
+  {% else %}
+  <div class="scroll-x">
+  <table class="grid">
+    <thead><tr><th>日期</th><th>方向</th><th>股票</th><th>价格</th><th>股数</th><th>金额</th><th>手续费</th><th>备注</th></tr></thead>
+    <tbody>
+    {% for t in trades[:30] %}
+    <tr>
+      <td>{{ t.trade_date }}</td>
+      <td style="color:var({{ '--good' if t.direction == 'buy' else '--critical' }});font-weight:650">
+        {{ "买入" if t.direction == 'buy' else "卖出" }}
+      </td>
+      <td><a href="/stock/{{ t.code }}">{{ t.name }}</a></td>
+      <td>¥{{ "%.2f"|format(t.price) }}</td>
+      <td>{{ t.shares }}</td>
+      <td>¥{{ "%.0f"|format(t.amount) }}</td>
+      <td>¥{{ "%.2f"|format(t.commission) }}</td>
+      <td style="font-size:12px;color:var(--ink-2)">{{ t.note[:30] if t.note else "—" }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</div>
+
+{# 资产走势 #}
+{% if trades|length > 1 %}
+<div class="card">
+  <h3 class="card-title">📈 账户权益走势
+    <span style="color:var(--muted);font-weight:400;font-size:12px">末点 = 现金 + 持仓市值</span>
+  </h3>
+  <div id="equity-chart" style="width:100%;height:320px"></div>
+  <div class="notes">
+    曲线按交易流水回推现金;末点「当前」为总权益
+    ¥{{ "%.0f"|format(data.total_assets)|replace(',','') }}
+    (现金 ¥{{ "%.0f"|format(data.summary.cash)|replace(',','') }}
+    + 持仓市值 ¥{{ "%.0f"|format(data.market_value)|replace(',','') }})。
+  </div>
+</div>
+{% endif %}
+
+<script>
+async function adjustCapital() {
+  const val = parseFloat(document.getElementById('capital-input').value);
+  const msg = document.getElementById('capital-msg');
+  if (!val || val <= 0) { msg.style.color='var(--critical)'; msg.textContent='金额须 > 0'; return; }
+  msg.style.color='var(--ink-2)'; msg.textContent='处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/adjust-capital', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({capital: val})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+    if (data.success) setTimeout(() => location.reload(), 600);
+  } catch(err) { msg.style.color='var(--critical)'; msg.textContent='失败: '+err.message; }
+}
+
+async function doBuy(e) {
+  e.preventDefault();
+  const code = document.getElementById('buy-code').value.trim();
+  const shares = parseInt(document.getElementById('buy-shares').value);
+  const note = document.getElementById('buy-note').value;
+  const msg = document.getElementById('buy-msg');
+  msg.style.color = 'var(--ink-2)';
+  msg.textContent = '处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/buy', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code, shares, note})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+    if (data.success) setTimeout(() => location.reload(), 800);
+  } catch (err) {
+    msg.style.color = 'var(--critical)';
+    msg.textContent = '请求失败: ' + err.message;
+  }
+}
+
+async function resetAccount() {
+  if (!confirm('确认重置账户？将清空所有持仓和交易记录。')) return false;
+  try {
+    const resp = await fetch('/api/portfolio/reset', {method: 'POST'});
+    const data = await resp.json();
+    if (data.success) location.reload();
+    else alert('重置失败');
+  } catch (err) {
+    alert('请求失败: ' + err.message);
+  }
+  return false;
+}
+
+async function quickSell(code, maxShares) {
+  const shares = prompt(`卖出 ${code}\n持仓 ${maxShares} 股,输入卖出股数(留空=全部):`, maxShares);
+  if (shares === null) return;
+  const raw = shares.trim();
+  // 留空 = 全部卖出(显式传 null)。其余必须解析成正整数,否则中止——
+  // 以前 parseInt 失败得到 NaN,经 `|| 0` 变成 0,后端再把 0 当"全部卖出",打错一个字就清仓。
+  let s = null;
+  if (raw !== '') {
+    s = Number(raw);
+    if (!Number.isInteger(s) || s <= 0 || s > maxShares) {
+      alert(`卖出股数无效:"${raw}"。请输入 1 到 ${maxShares} 之间的整数,或留空全部卖出。`);
+      return;
+    }
+  }
+  try {
+    const resp = await fetch('/api/portfolio/sell', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code, shares: s})
+    });
+    const data = await resp.json();
+    alert(data.message);
+    if (data.success) location.reload();
+  } catch (err) {
+    alert('请求失败: ' + err.message);
+  }
+}
+
+{% if trades|length > 1 %}
+(function(){
+  // 用 |tojson 而不是 json.dumps + |safe:后者不转义 < 和 /,交易备注里写
+  // "<\/script><script>…<\/script>" 会提前闭合脚本块,构成存储型 XSS。
+  // (2026-11-20 修复:本注释过去直接写 <\/script> 字面量,HTML 解析器读到它就
+  // 真的提前闭合脚本块 —— 后面的 JS 全部漏到页面变成可见乱码,图表也不渲染。
+  // 注释里也必须写转义形式 <\/script>。)
+  const trades = {{ trades | tojson }};
+  const stampTaxRate = {{ stamp_tax_rate }};        // 与后端 sell() 同一费率
+  const totalEquity = {{ data.total_assets }};      // 总权益 = 现金 + 全部持仓市值
+  let eq = {{ data.summary.initial_capital }};
+  const dates = [], values = [];
+  // 倒序构建权益曲线
+  const sorted = [...trades].reverse();
+  for (const t of sorted) {
+    // 买:付出成交额 + 手续费;卖:到账成交额 - 手续费 - 印花税。
+    // 过去卖出漏扣印花税,每次卖出后曲线都比实际现金高出 0.05%(审计 L6)。
+    const amt = t.direction === 'buy'
+      ? -t.amount - (t.commission||0)
+      : t.amount - (t.commission||0) - t.amount * stampTaxRate;
+    eq += amt;
+    dates.push(t.trade_date);
+    values.push(eq);
+  }
+  // 末点补上当前持仓市值:否则整条曲线只是"可用现金",持仓浮盈完全看不出来(审计 L6)
+  dates.push('当前');
+  values.push(totalEquity);
+
+  function draw() {
+    const T = plotTheme();
+    Plotly.newPlot('equity-chart', [{
+      type: 'scatter', x: dates, y: values, mode: 'lines+markers',
+      line: {color: T.series, width: 2}, marker: {size: 4},
+      name: '账户权益', fill: 'tozeroy',
+      fillcolor: T.series + '22'  // hex8 透明度,跟随暗色模式的系列色
+    }], {
+      ...T.base,
+      xaxis: { ...T.base.xaxis, type: 'category' },
+      yaxis: { ...T.base.yaxis, tickformat: ',.0f' },
+      showlegend: false,
+    }, {displayModeBar: false, responsive: true});
+  }
+  draw();
+  registerChart(draw);
+})();
+{% endif %}
+</script>
+{% endblock %}
