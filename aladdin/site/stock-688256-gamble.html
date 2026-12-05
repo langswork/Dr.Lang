@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>寒武纪 688256 · Aladdin</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script src="static/plotly.min.js" charset="utf-8"></script>
+
+</head>
+<body class="">
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="static/logo-homer.png" alt="">
+      <span class="brand-copy">
+        <span class="brand-line">感觉上...</span>
+        <span class="brand-line">很有智慧</span>
+        <span class="brand-sub">Aladdin©Lang</span>
+      </span>
+    </a>
+    <nav class="nav">
+      
+      
+      <a href="book/dog.html" class="">老狗仓</a>
+      
+      <a href="book/gamble.html" class="">赌博机</a>
+      
+      <a href="rules.html" class="">规则</a>
+      
+      <a href="portfolio.html" class="">持仓</a>
+      
+      <a href="risk.html" class="">风险</a>
+      
+      <a href="morning-note.html" class="">晨报</a>
+      
+      <a href="backtest.html" class="">回测</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      </button>
+      <button id="refresh-btn" class="btn btn-quiet" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+
+
+<div class="card hero-card">
+  <div>
+    <div class="stock-name">寒武纪 <span style="color:var(--muted);font-weight:400">688256 · 赌博机</span></div>
+    <div class="hero" style="margin-top:4px">49.0</div>
+    <div class="hero-sub">中短期分 · 基本面、估值、近 3 到 6 个月走势 · 收盘 1010.99</div>
+    <div class="hero-sub" style="margin-top:6px">近3个月 -8.1% · 近半年 -17.9%</div>
+  </div>
+  <div style="flex:1;min-width:220px">
+    
+    <div class="dimbar">
+      <span class="lbl">基本面</span>
+      <span class="track"><span class="fill" style="width:58.0%"></span></span>
+      <span class="val">58.0</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">估值</span>
+      <span class="track"><span class="fill" style="width:38.8%"></span></span>
+      <span class="val">38.8</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">走势</span>
+      <span class="track"><span class="fill" style="width:45%"></span></span>
+      <span class="val">45.0</span>
+    </div>
+    
+    <div class="hero-sub" style="margin-top:6px">不是老狗仓的长期分。80 以上才考虑进，拿 3 到 6 个月。65 到 79 先看，不进。</div>
+  </div>
+  <div>
+    <span class="chip serious"><span class="dot"></span>卖出</span>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">K线(近120交易日,前复权,红涨绿跌)</h2>
+  <div id="kline" style="width:100%;height:420px"></div>
+</div>
+
+
+<div class="card accent">
+  <h2 class="card-title">💼 虚拟交易 <span style="color:var(--muted);font-weight:400;font-size:12px">模拟验证推荐合理性</span></h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">股数(整百股)</label>
+      <input type="number" id="trade-shares" value="100" min="100" step="100"
+             class="input" style="width:110px">
+    </div>
+    <div>
+      
+      <label class="field-label">参考价(最新收盘)</label>
+      <input type="text" id="trade-price"
+             value="1010.99" readonly
+             class="input" style="width:110px;background:var(--grid)">
+    </div>
+    <button onclick="doTrade('buy')" class="btn btn-good">买入</button>
+    <button onclick="doTrade('sell')" class="btn btn-danger">卖出</button>
+    <span id="trade-msg" style="font-size:13px"></span>
+  </div>
+  <div class="notes" style="margin-top:8px">
+    参考价 = 最新行情 2026-12-04 收盘价(与下单成交价同源)。
+    
+    手续费万2.5(最低5元) · 卖出印花税0.05% · <a href="portfolio.html">查看持仓 →</a>
+  </div>
+</div>
+
+<script>
+async function doTrade(dir) {
+  const shares = parseInt(document.getElementById('trade-shares').value);
+  const msg = document.getElementById('trade-msg');
+  msg.style.color = 'var(--ink-2)';
+  msg.textContent = '处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/' + dir, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code: '688256', shares, note: '个股页' + (dir==='buy'?'买入':'卖出')})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+  } catch (err) {
+    msg.style.color = 'var(--critical)';
+    msg.textContent = '请求失败: ' + err.message;
+  }
+}
+</script>
+
+
+
+<script>
+const K = {"close": [1219.5, 1240.0, 1335.0, 1306.99, 1320.0, 1507.46, 1456.99, 1413.0, 1453.0, 1505.0, 1458.0, 1482.0, 1595.55, 1485.33, 1372.0, 1353.0, 1369.75, 1388.0, 1413.55, 1535.01, 1400.0, 1390.0, 1411.0, 1347.46, 1279.22, 1190.58, 1209.0, 1350.02, 1310.0, 1249.0, 1225.0, 1241.02, 1128.0, 1146.9, 1042.43, 1106.0, 1028.0, 1078.21, 1136.9, 1168.15, 1199.93, 1124.0, 1090.64, 1105.38, 1105.5, 1093.0, 1156.0, 1162.5, 1050.49, 1010.88, 1035.0, 969.05, 1010.48, 1020.0, 1048.0, 1046.63, 1112.18, 1109.0, 1108.0, 1099.99, 1072.0, 1092.38, 1058.99, 1054.96, 1043.84, 1040.0, 1040.0, 1075.79, 1136.01, 1105.99, 1113.14, 1112.77, 1121.0, 1103.08, 1091.48, 1020.0, 1046.0, 1009.01, 981.0, 985.99, 971.88, 976.49, 929.0, 897.17, 915.0, 928.51, 921.0, 916.42, 883.94, 932.2, 968.0, 912.98, 958.0, 913.0, 880.0, 861.0, 767.93, 847.66, 845.0, 802.9, 851.21, 838.0, 900.0, 973.0, 978.88, 897.97, 904.8, 949.0, 934.0, 920.0, 914.8, 970.0, 907.9, 942.85, 1118.99, 1144.99, 1067.2, 1090.0, 1035.9, 1010.99], "dates": ["2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"], "high": [1255.0, 1260.0, 1345.99, 1335.91, 1329.87, 1540.0, 1494.94, 1506.0, 1468.88, 1536.25, 1518.98, 1541.94, 1620.0, 1588.97, 1448.66, 1412.0, 1389.86, 1439.98, 1479.31, 1548.0, 1569.97, 1504.96, 1425.98, 1425.0, 1357.77, 1278.0, 1278.53, 1357.46, 1382.8, 1336.0, 1265.0, 1248.0, 1226.0, 1166.66, 1136.0, 1179.5, 1105.0, 1097.87, 1161.94, 1185.0, 1210.0, 1213.0, 1123.99, 1134.55, 1170.0, 1123.3, 1156.68, 1170.0, 1138.0, 1068.9, 1061.47, 1039.0, 1029.24, 1036.85, 1055.0, 1090.71, 1115.0, 1140.96, 1130.0, 1129.86, 1120.0, 1104.99, 1100.5, 1070.19, 1058.9, 1047.33, 1048.98, 1109.99, 1148.88, 1137.0, 1154.79, 1137.5, 1145.0, 1126.0, 1126.0, 1080.0, 1053.2, 1052.0, 1028.33, 998.5, 1016.66, 998.8, 979.0, 908.0, 926.98, 948.0, 944.61, 944.04, 925.0, 942.0, 985.0, 967.79, 966.6, 952.6, 920.0, 907.61, 850.0, 850.0, 881.88, 830.0, 879.9, 885.0, 903.4, 1020.0, 1033.18, 961.98, 950.0, 972.0, 948.55, 940.0, 932.9, 998.0, 959.8, 956.58, 1126.88, 1149.8, 1119.63, 1100.0, 1055.96, 1060.0], "low": [1199.0, 1202.0, 1238.88, 1297.79, 1271.1, 1313.2, 1420.0, 1394.84, 1378.0, 1436.0, 1415.0, 1420.0, 1488.37, 1470.01, 1348.0, 1340.0, 1291.0, 1346.06, 1400.01, 1393.0, 1400.0, 1363.0, 1315.0, 1334.0, 1261.0, 1156.0, 1167.0, 1208.0, 1285.0, 1233.0, 1210.0, 1180.0, 1091.0, 1071.91, 1010.83, 1101.58, 1015.0, 1019.0, 1080.01, 1095.0, 1145.02, 1110.01, 1070.0, 1092.0, 1100.55, 1072.5, 1085.7, 1134.12, 1038.39, 995.0, 996.0, 950.0, 953.0, 1001.12, 1033.18, 1042.01, 1015.0, 1100.0, 1084.9, 1085.0, 1063.41, 1050.0, 1050.56, 1045.99, 1031.13, 1006.0, 998.88, 1040.02, 1076.2, 1103.52, 1103.59, 1101.0, 1113.77, 1100.56, 1091.0, 1020.0, 1013.0, 998.8, 973.0, 916.2, 963.0, 940.05, 924.0, 878.9, 895.68, 896.14, 885.0, 907.0, 882.0, 833.93, 908.1, 911.51, 930.45, 901.68, 861.89, 836.0, 750.01, 760.0, 812.52, 776.36, 819.32, 834.11, 822.0, 915.0, 968.01, 883.98, 886.0, 906.0, 876.0, 893.01, 875.9, 897.9, 900.1, 888.2, 942.0, 1079.0, 1050.67, 1020.55, 1027.5, 1009.01], "open": [1221.96, 1258.0, 1253.0, 1335.5, 1290.4, 1319.72, 1480.0, 1453.0, 1402.0, 1460.0, 1482.0, 1462.33, 1488.41, 1560.0, 1410.0, 1344.14, 1383.0, 1355.0, 1423.0, 1442.7, 1542.98, 1421.4, 1410.0, 1420.0, 1305.9, 1268.0, 1240.0, 1260.0, 1320.66, 1336.0, 1235.98, 1239.0, 1202.61, 1153.0, 1115.0, 1139.5, 1100.0, 1041.0, 1088.0, 1103.0, 1168.15, 1163.0, 1100.0, 1095.98, 1130.0, 1119.99, 1096.0, 1150.0, 1130.56, 1060.02, 999.98, 1035.0, 970.0, 1005.0, 1045.5, 1050.0, 1015.5, 1112.18, 1087.81, 1126.0, 1115.0, 1077.75, 1093.0, 1067.0, 1049.0, 1020.99, 1020.0, 1045.0, 1088.0, 1130.0, 1123.01, 1123.94, 1131.0, 1121.0, 1098.0, 1075.0, 1023.81, 1044.04, 1000.0, 979.1, 976.0, 955.0, 971.03, 887.9, 914.21, 900.0, 915.93, 935.1, 925.0, 870.0, 930.0, 967.79, 945.0, 944.17, 882.7, 907.61, 850.0, 767.93, 815.52, 795.0, 820.0, 872.0, 832.59, 915.0, 1018.87, 949.99, 910.0, 922.89, 922.0, 895.0, 901.11, 940.0, 945.0, 920.0, 949.95, 1105.0, 1114.0, 1078.0, 1055.0, 1045.0]};
+function draw() {
+  const T = plotTheme();
+  // 悬浮框附加当日涨跌幅(相对前一交易日收盘)
+  const pct = K.close.map((c, i) => {
+    if (i === 0 || !K.close[i-1]) return '涨跌幅 —';
+    const p = (c / K.close[i-1] - 1) * 100;
+    return '涨跌幅 ' + (p >= 0 ? '+' : '') + p.toFixed(2) + '%';
+  });
+  Plotly.newPlot('kline', [{
+    type: 'candlestick', x: K.dates,
+    open: K.open, high: K.high, low: K.low, close: K.close,
+    increasing: { line: { color: T.up, width: 1 }, fillcolor: T.up },
+    decreasing: { line: { color: T.down, width: 1 }, fillcolor: T.down },
+    text: pct, hoverinfo: 'x+y+text',
+    name: '日K',
+  }], {
+    ...T.base,
+    xaxis: { ...T.base.xaxis, rangeslider: { visible: false }, type: 'category', nticks: 10 },
+    yaxis: T.base.yaxis,
+    showlegend: false, dragmode: 'pan',
+  }, { displayModeBar: false, responsive: true });
+}
+draw();
+registerChart(draw);
+</script>
+
+  <footer class="site">
+  <div class="neon-line">富贵在天，生死有命！</div>
+  <div class="footer-note">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。</div>
+</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('/api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>

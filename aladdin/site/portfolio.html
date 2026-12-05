@@ -31,40 +31,38 @@
 <div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
 <header class="site">
   <div class="nav-inner">
-    <h1><a href="index.html">😈 Aladdin_lang</a></h1>
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="static/logo-homer.png" alt="">
+      <span class="brand-copy">
+        <span class="brand-line">感觉上...</span>
+        <span class="brand-line">很有智慧</span>
+        <span class="brand-sub">Aladdin©Lang</span>
+      </span>
+    </a>
     <nav class="nav">
       
       
-      <a href="index.html" class="">评分卡</a>
+      <a href="book/dog.html" class="">老狗仓</a>
       
-      <a href="cat-美股科技.html" class="">美股</a>
+      <a href="book/gamble.html" class="">赌博机</a>
       
-      <a href="morning-note.html" class="">晨报</a>
-      
-      <a href="screener.html" class="">筛选</a>
+      <a href="rules.html" class="">规则</a>
       
       <a href="portfolio.html" class="active">持仓</a>
       
-      <a href="sector.html" class="">行业</a>
-      
-      <a href="earnings.html" class="">财报</a>
-      
-      <a href="thesis.html" class="">论点</a>
-      
-      <a href="catalysts.html" class="">催化剂</a>
-      
       <a href="risk.html" class="">风险</a>
       
-      <a href="backtest.html" class="">回测</a>
+      <a href="morning-note.html" class="">晨报</a>
       
-      <a href="rules.html" class="">评分规则</a>
+      <a href="backtest.html" class="">回测</a>
       
     </nav>
     <div class="head-actions">
       <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
-        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
       </button>
-      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+      <button id="refresh-btn" class="btn btn-quiet" title="智能更新">立即更新</button>
     </div>
   </div>
 </header>
@@ -116,7 +114,7 @@
 <div class="cards-grid grid-4">
   <div class="card stat-card">
     <div class="stat-label">总资产</div>
-    <div class="stat-num">¥9993091</div>
+    <div class="stat-num">¥9929051</div>
   </div>
   <div class="card stat-card">
     <div class="stat-label">可用现金</div>
@@ -124,13 +122,13 @@
   </div>
   <div class="card stat-card">
     <div class="stat-label">持仓市值</div>
-    <div class="stat-num">¥9880372</div>
+    <div class="stat-num">¥9816332</div>
   </div>
   <div class="card stat-card">
     <div class="stat-label">总盈亏</div>
     <div class="stat-num" style="color:var(--critical)">
-      -131859
-      <span style="font-size:13px">(-1.3%)</span>
+      -195899
+      <span style="font-size:13px">(-2.0%)</span>
     </div>
   </div>
 </div>
@@ -155,108 +153,21 @@
     <tbody>
     
     <tr>
-      <td><a href="stock/600938.html" style="font-weight:650">中国海油</a></td>
-      <td>48400</td>
-      <td>¥30.97</td>
-      <td>¥30.85</td>
-      <td>¥1498948</td>
-      <td>¥1493140</td>
-	      <td style="font-weight:650">14.9%</td>
-	      <td style="color:var(--critical);font-weight:650">
-	        -2420<br><span style="font-size:11px">-0.2%</span>
-	      </td>
-      <td style="color:var(--critical);font-weight:650">
-        -5808
-      </td>
-      <td style="color:var(--critical)">
-        -0.4%
-      </td>
-      <td>
-        
-        <span class="chip warning" style="font-size:11px">
-          80 观察
-        </span>
-        
-      </td>
-      <td>
-        <button onclick="quickSell('600938', 48400)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
-      </td>
-    </tr>
-    
-    <tr>
-      <td><a href="stock/NVDA.html" style="font-weight:650">英伟达</a></td>
-      <td>1300</td>
-      <td>¥1094.46</td>
-      <td>¥1105.99</td>
-      <td>¥1422798</td>
-      <td>¥1437784</td>
-	      <td style="font-weight:650">14.4%</td>
-	      <td style="color:var(--good);font-weight:650">
-	        +19415<br><span style="font-size:11px">+1.4%</span>
-	      </td>
-      <td style="color:var(--good);font-weight:650">
-        +14986
-      </td>
-      <td style="color:var(--good)">
-        +1.1%
-      </td>
-      <td>
-        
-        <span class="chip warning" style="font-size:11px">
-          74 等待
-        </span>
-        
-      </td>
-      <td>
-        <button onclick="quickSell('NVDA', 1300)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
-      </td>
-    </tr>
-    
-    <tr>
-      <td><a href="stock/META.html" style="font-weight:650">Meta</a></td>
-      <td>300</td>
-      <td>¥4468.76</td>
-      <td>¥4592.66</td>
-      <td>¥1340626</td>
-      <td>¥1377797</td>
-	      <td style="font-weight:650">13.8%</td>
-	      <td style="color:var(--good);font-weight:650">
-	        +9809<br><span style="font-size:11px">+0.7%</span>
-	      </td>
-      <td style="color:var(--good);font-weight:650">
-        +37171
-      </td>
-      <td style="color:var(--good)">
-        +2.8%
-      </td>
-      <td>
-        
-        <span class="chip warning" style="font-size:11px">
-          72 等待
-        </span>
-        
-      </td>
-      <td>
-        <button onclick="quickSell('META', 300)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
-      </td>
-    </tr>
-    
-    <tr>
       <td><a href="stock/603259.html" style="font-weight:650">药明康德</a></td>
       <td>9700</td>
       <td>¥141.87</td>
-      <td>¥150.99</td>
+      <td>¥152.35</td>
       <td>¥1376127</td>
-      <td>¥1464603</td>
-	      <td style="font-weight:650">14.7%</td>
-	      <td style="color:var(--critical);font-weight:650">
-	        -24347<br><span style="font-size:11px">-1.6%</span>
+      <td>¥1477795</td>
+	      <td style="font-weight:650">14.9%</td>
+	      <td style="color:var(--good);font-weight:650">
+	        +485<br><span style="font-size:11px">+0.0%</span>
 	      </td>
       <td style="color:var(--good);font-weight:650">
-        +88476
+        +101668
       </td>
       <td style="color:var(--good)">
-        +6.4%
+        +7.4%
       </td>
       <td>
         
@@ -271,26 +182,84 @@
     </tr>
     
     <tr>
-      <td><a href="stock/002415.html" style="font-weight:650">海康威视</a></td>
-      <td>21200</td>
-      <td>¥37.65</td>
-      <td>¥34.15</td>
-      <td>¥798180</td>
-      <td>¥723980</td>
-	      <td style="font-weight:650">7.2%</td>
+      <td><a href="stock/NVDA.html" style="font-weight:650">英伟达</a></td>
+      <td>1300</td>
+      <td>¥1094.46</td>
+      <td>¥1091.63</td>
+      <td>¥1422798</td>
+      <td>¥1419122</td>
+	      <td style="font-weight:650">14.3%</td>
 	      <td style="color:var(--critical);font-weight:650">
-	        -2120<br><span style="font-size:11px">-0.3%</span>
+	        -10839<br><span style="font-size:11px">-0.8%</span>
 	      </td>
       <td style="color:var(--critical);font-weight:650">
-        -74200
+        -3676
       </td>
       <td style="color:var(--critical)">
-        -9.3%
+        -0.3%
+      </td>
+      <td>
+        
+        <span class="chip info" style="font-size:11px">
+          70 等待
+        </span>
+        
+      </td>
+      <td>
+        <button onclick="quickSell('NVDA', 1300)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+      </td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/600938.html" style="font-weight:650">中国海油</a></td>
+      <td>48400</td>
+      <td>¥30.97</td>
+      <td>¥29.96</td>
+      <td>¥1498948</td>
+      <td>¥1450064</td>
+	      <td style="font-weight:650">14.6%</td>
+	      <td style="color:var(--critical);font-weight:650">
+	        -31460<br><span style="font-size:11px">-2.1%</span>
+	      </td>
+      <td style="color:var(--critical);font-weight:650">
+        -48884
+      </td>
+      <td style="color:var(--critical)">
+        -3.3%
       </td>
       <td>
         
         <span class="chip warning" style="font-size:11px">
-          69 观察
+          70 观察
+        </span>
+        
+      </td>
+      <td>
+        <button onclick="quickSell('600938', 48400)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+      </td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002415.html" style="font-weight:650">海康威视</a></td>
+      <td>21200</td>
+      <td>¥37.65</td>
+      <td>¥33.88</td>
+      <td>¥798180</td>
+      <td>¥718256</td>
+	      <td style="font-weight:650">7.2%</td>
+	      <td style="color:var(--good);font-weight:650">
+	        +1484<br><span style="font-size:11px">+0.2%</span>
+	      </td>
+      <td style="color:var(--critical);font-weight:650">
+        -79924
+      </td>
+      <td style="color:var(--critical)">
+        -10.0%
+      </td>
+      <td>
+        
+        <span class="chip warning" style="font-size:11px">
+          66 观察
         </span>
         
       </td>
@@ -300,89 +269,31 @@
     </tr>
     
     <tr>
-      <td><a href="stock/688111.html" style="font-weight:650">金山办公</a></td>
-      <td>2000</td>
-      <td>¥269.58</td>
-      <td>¥226.50</td>
-      <td>¥539160</td>
-      <td>¥453000</td>
-	      <td style="font-weight:650">4.5%</td>
+      <td><a href="stock/META.html" style="font-weight:650">Meta</a></td>
+      <td>300</td>
+      <td>¥4468.76</td>
+      <td>¥4549.45</td>
+      <td>¥1340626</td>
+      <td>¥1364834</td>
+	      <td style="font-weight:650">13.7%</td>
 	      <td style="color:var(--critical);font-weight:650">
-	        -17280<br><span style="font-size:11px">-3.7%</span>
-	      </td>
-      <td style="color:var(--critical);font-weight:650">
-        -86160
-      </td>
-      <td style="color:var(--critical)">
-        -16.0%
-      </td>
-      <td>
-        
-        <span class="chip serious" style="font-size:11px">
-          54 卖出
-        </span>
-        
-      </td>
-      <td>
-        <button onclick="quickSell('688111', 2000)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
-      </td>
-    </tr>
-    
-    <tr>
-      <td><a href="stock/600900.html" style="font-weight:650">长江电力</a></td>
-      <td>30900</td>
-      <td>¥29.09</td>
-      <td>¥31.26</td>
-      <td>¥898881</td>
-      <td>¥965934</td>
-	      <td style="font-weight:650">9.7%</td>
-	      <td style="color:var(--good);font-weight:650">
-	        +7107<br><span style="font-size:11px">+0.7%</span>
+	        -40868<br><span style="font-size:11px">-2.9%</span>
 	      </td>
       <td style="color:var(--good);font-weight:650">
-        +67053
+        +24208
       </td>
       <td style="color:var(--good)">
-        +7.5%
+        +1.8%
       </td>
       <td>
         
-        <span class="chip serious" style="font-size:11px">
-          52 卖出
+        <span class="chip warning" style="font-size:11px">
+          65 观察
         </span>
         
       </td>
       <td>
-        <button onclick="quickSell('600900', 30900)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
-      </td>
-    </tr>
-    
-    <tr>
-      <td><a href="stock/002236.html" style="font-weight:650">大华股份</a></td>
-      <td>29900</td>
-      <td>¥16.72</td>
-      <td>¥14.23</td>
-      <td>¥499928</td>
-      <td>¥425477</td>
-	      <td style="font-weight:650">4.3%</td>
-	      <td style="color:var(--critical);font-weight:650">
-	        -11960<br><span style="font-size:11px">-2.7%</span>
-	      </td>
-      <td style="color:var(--critical);font-weight:650">
-        -74451
-      </td>
-      <td style="color:var(--critical)">
-        -14.9%
-      </td>
-      <td>
-        
-        <span class="chip serious" style="font-size:11px">
-          51 卖出
-        </span>
-        
-      </td>
-      <td>
-        <button onclick="quickSell('002236', 29900)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+        <button onclick="quickSell('META', 300)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
       </td>
     </tr>
     
@@ -390,23 +301,23 @@
       <td><a href="stock/002594.html" style="font-weight:650">比亚迪</a></td>
       <td>4100</td>
       <td>¥95.77</td>
-      <td>¥76.82</td>
+      <td>¥72.20</td>
       <td>¥392657</td>
-      <td>¥314962</td>
-	      <td style="font-weight:650">3.2%</td>
-	      <td style="color:var(--good);font-weight:650">
-	        +3444<br><span style="font-size:11px">+1.1%</span>
+      <td>¥296020</td>
+	      <td style="font-weight:650">3.0%</td>
+	      <td style="color:var(--critical);font-weight:650">
+	        -5617<br><span style="font-size:11px">-1.9%</span>
 	      </td>
       <td style="color:var(--critical);font-weight:650">
-        -77695
+        -96637
       </td>
       <td style="color:var(--critical)">
-        -19.8%
+        -24.6%
       </td>
       <td>
         
-        <span class="chip serious" style="font-size:11px">
-          50 卖出
+        <span class="chip info" style="font-size:11px">
+          60 等待
         </span>
         
       </td>
@@ -416,31 +327,60 @@
     </tr>
     
     <tr>
-      <td><a href="stock/600406.html" style="font-weight:650">国电南瑞</a></td>
-      <td>20500</td>
-      <td>¥24.35</td>
-      <td>¥24.26</td>
-      <td>¥499175</td>
-      <td>¥497330</td>
-	      <td style="font-weight:650">5.0%</td>
+      <td><a href="stock/688111.html" style="font-weight:650">金山办公</a></td>
+      <td>2000</td>
+      <td>¥269.58</td>
+      <td>¥227.49</td>
+      <td>¥539160</td>
+      <td>¥454980</td>
+	      <td style="font-weight:650">4.6%</td>
 	      <td style="color:var(--critical);font-weight:650">
-	        -2870<br><span style="font-size:11px">-0.6%</span>
+	        -620<br><span style="font-size:11px">-0.1%</span>
 	      </td>
       <td style="color:var(--critical);font-weight:650">
-        -1845
+        -84180
       </td>
       <td style="color:var(--critical)">
-        -0.4%
+        -15.6%
       </td>
       <td>
         
-        <span class="chip serious" style="font-size:11px">
-          49 卖出
+        <span class="chip info" style="font-size:11px">
+          60 等待
         </span>
         
       </td>
       <td>
-        <button onclick="quickSell('600406', 20500)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+        <button onclick="quickSell('688111', 2000)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+      </td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002236.html" style="font-weight:650">大华股份</a></td>
+      <td>29900</td>
+      <td>¥16.72</td>
+      <td>¥14.63</td>
+      <td>¥499928</td>
+      <td>¥437437</td>
+	      <td style="font-weight:650">4.4%</td>
+	      <td style="color:var(--critical);font-weight:650">
+	        -5980<br><span style="font-size:11px">-1.4%</span>
+	      </td>
+      <td style="color:var(--critical);font-weight:650">
+        -62491
+      </td>
+      <td style="color:var(--critical)">
+        -12.5%
+      </td>
+      <td>
+        
+        <span class="chip info" style="font-size:11px">
+          56 等待
+        </span>
+        
+      </td>
+      <td>
+        <button onclick="quickSell('002236', 29900)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
       </td>
     </tr>
     
@@ -448,23 +388,23 @@
       <td><a href="stock/601985.html" style="font-weight:650">中国核电</a></td>
       <td>44100</td>
       <td>¥9.06</td>
-      <td>¥9.79</td>
+      <td>¥9.80</td>
       <td>¥399546</td>
-      <td>¥431739</td>
-	      <td style="font-weight:650">4.3%</td>
-	      <td style="color:var(--critical);font-weight:650">
-	        -882<br><span style="font-size:11px">-0.2%</span>
+      <td>¥432180</td>
+	      <td style="font-weight:650">4.4%</td>
+	      <td style="color:var(--good);font-weight:650">
+	        +441<br><span style="font-size:11px">+0.1%</span>
 	      </td>
       <td style="color:var(--good);font-weight:650">
-        +32193
+        +32634
       </td>
       <td style="color:var(--good)">
-        +8.1%
+        +8.2%
       </td>
       <td>
         
-        <span class="chip serious" style="font-size:11px">
-          48 卖出
+        <span class="chip info" style="font-size:11px">
+          55 等待
         </span>
         
       </td>
@@ -474,26 +414,84 @@
     </tr>
     
     <tr>
-      <td><a href="stock/002230.html" style="font-weight:650">科大讯飞</a></td>
-      <td>8200</td>
-      <td>¥42.22</td>
-      <td>¥35.93</td>
-      <td>¥346204</td>
-      <td>¥294626</td>
-	      <td style="font-weight:650">2.9%</td>
-	      <td style="color:var(--critical);font-weight:650">
-	        -5986<br><span style="font-size:11px">-2.0%</span>
+      <td><a href="stock/600900.html" style="font-weight:650">长江电力</a></td>
+      <td>30900</td>
+      <td>¥29.09</td>
+      <td>¥31.15</td>
+      <td>¥898881</td>
+      <td>¥962535</td>
+	      <td style="font-weight:650">9.7%</td>
+	      <td style="color:var(--good);font-weight:650">
+	        +4635<br><span style="font-size:11px">+0.5%</span>
 	      </td>
-      <td style="color:var(--critical);font-weight:650">
-        -51578
+      <td style="color:var(--good);font-weight:650">
+        +63654
       </td>
-      <td style="color:var(--critical)">
-        -14.9%
+      <td style="color:var(--good)">
+        +7.1%
+      </td>
+      <td>
+        
+        <span class="chip info" style="font-size:11px">
+          55 等待
+        </span>
+        
+      </td>
+      <td>
+        <button onclick="quickSell('600900', 30900)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+      </td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/600406.html" style="font-weight:650">国电南瑞</a></td>
+      <td>20500</td>
+      <td>¥24.35</td>
+      <td>¥24.62</td>
+      <td>¥499175</td>
+      <td>¥504710</td>
+	      <td style="font-weight:650">5.1%</td>
+	      <td style="color:var(--good);font-weight:650">
+	        +3075<br><span style="font-size:11px">+0.6%</span>
+	      </td>
+      <td style="color:var(--good);font-weight:650">
+        +5535
+      </td>
+      <td style="color:var(--good)">
+        +1.1%
       </td>
       <td>
         
         <span class="chip serious" style="font-size:11px">
-          44 卖出
+          55 卖出
+        </span>
+        
+      </td>
+      <td>
+        <button onclick="quickSell('600406', 20500)" class="btn btn-danger" style="font-size:11px;padding:3px 10px">卖出</button>
+      </td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002230.html" style="font-weight:650">科大讯飞</a></td>
+      <td>8200</td>
+      <td>¥42.22</td>
+      <td>¥36.39</td>
+      <td>¥346204</td>
+      <td>¥298398</td>
+	      <td style="font-weight:650">3.0%</td>
+	      <td style="color:var(--critical);font-weight:650">
+	        -3362<br><span style="font-size:11px">-1.1%</span>
+	      </td>
+      <td style="color:var(--critical);font-weight:650">
+        -47806
+      </td>
+      <td style="color:var(--critical)">
+        -13.8%
+      </td>
+      <td>
+        
+        <span class="chip serious" style="font-size:11px">
+          48 卖出
         </span>
         
       </td>
@@ -739,9 +737,9 @@
   <div id="equity-chart" style="width:100%;height:320px"></div>
   <div class="notes">
     曲线按交易流水回推现金;末点「当前」为总权益
-    ¥9993091
+    ¥9929051
     (现金 ¥112720
-    + 持仓市值 ¥9880372)。
+    + 持仓市值 ¥9816332)。
   </div>
 </div>
 
@@ -839,7 +837,7 @@ async function quickSell(code, maxShares) {
   // 注释里也必须写转义形式 <\/script>。)
   const trades = [{"amount": 40261.0, "code": "600938", "commission": 10.07, "created_at": "2026-11-28 16:59:31", "direction": "buy", "id": 74, "name": "\u4e2d\u56fd\u6d77\u6cb9", "note": "V2.3\u7a33\u5065\u89c4\u5219\u00b7\u89c2\u5bdf\u6863 \u8865\u8db3\u4ed3\u4f4d\u81f3\u5355\u7968\u4e0a\u965015%\u5185", "price": 30.97, "shares": 1300, "trade_date": "2026-11-27"}, {"amount": 1458687.0, "code": "600938", "commission": 364.67, "created_at": "2026-11-28 16:56:43", "direction": "buy", "id": 70, "name": "\u4e2d\u56fd\u6d77\u6cb9", "note": "V2.3\u7a33\u5065\u89c4\u5219\u00b7\u89c2\u5bdf\u6863 \u7efc\u5408\u5206TOP4", "price": 30.97, "shares": 47100, "trade_date": "2026-11-27"}, {"amount": 785349.0, "code": "603259", "commission": 196.34, "created_at": "2026-11-28 16:56:43", "direction": "buy", "id": 71, "name": "\u836f\u660e\u5eb7\u5fb7", "note": "V2.3\u7a33\u5065\u89c4\u5219\u00b7\u89c2\u5bdf\u6863 \u7efc\u5408\u5206TOP4", "price": 153.99, "shares": 5100, "trade_date": "2026-11-27"}, {"amount": 1422798.0632781982, "code": "NVDA", "commission": 355.7, "created_at": "2026-11-28 16:56:43", "direction": "buy", "id": 72, "name": "\u82f1\u4f1f\u8fbe", "note": "V2.3\u7a33\u5065\u89c4\u5219\u00b7\u89c2\u5bdf\u6863 \u7efc\u5408\u5206TOP4(\u6c47\u73877.25\u6298\u7b97)", "price": 1094.460048675537, "shares": 1300, "trade_date": "2026-11-18"}, {"amount": 1340626.5106201172, "code": "META", "commission": 335.16, "created_at": "2026-11-28 16:56:43", "direction": "buy", "id": 73, "name": "Meta", "note": "V2.3\u7a33\u5065\u89c4\u5219\u00b7\u89c2\u5bdf\u6863 \u7efc\u5408\u5206TOP4(\u6c47\u73877.25\u6298\u7b97)", "price": 4468.755035400391, "shares": 300, "trade_date": "2026-11-18"}, {"amount": 898881.0, "code": "600900", "commission": 224.72, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 60, "name": "\u957f\u6c5f\u7535\u529b", "note": "\u538b\u8231\u77f3: \u6c34\u7535\u9f99\u5934 \u6ce2\u52a818% \u80a1\u606f\u7387\u9ad8 \u4e0e\u7ecf\u6d4e\u5468\u671f\u8131\u94a9", "price": 29.09, "shares": 30900, "trade_date": "2026-07-31"}, {"amount": 590778.0, "code": "603259", "commission": 147.69, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 61, "name": "\u836f\u660e\u5eb7\u5fb7", "note": "\u538b\u8231\u77f3: \u533b\u836f\u79d1\u6280 \u7814\u53d1\u58c1\u5792\u9ad8 \u5f31\u5468\u671f \u98ce\u9669\u520693", "price": 128.43, "shares": 4600, "trade_date": "2026-07-31"}, {"amount": 499175.00000000006, "code": "600406", "commission": 124.79, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 62, "name": "\u56fd\u7535\u5357\u745e", "note": "\u538b\u8231\u77f3: \u7535\u7f51\u8bbe\u5907 \u7b97\u529b\u57fa\u7840\u8bbe\u65bd\u4e0a\u6e38 \u53d7\u76caAI\u7528\u7535", "price": 24.35, "shares": 20500, "trade_date": "2026-07-31"}, {"amount": 798180.0, "code": "002415", "commission": 199.55, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 63, "name": "\u6d77\u5eb7\u5a01\u89c6", "note": "\u7a33\u5065\u578b: AI\u89c6\u89c9\u9f99\u5934 \u7efc\u540885\u5206 \u98ce\u9669\u520697 \u6ce2\u52a8\u4ec537%", "price": 37.65, "shares": 21200, "trade_date": "2026-07-31"}, {"amount": 539160.0, "code": "688111", "commission": 134.79, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 64, "name": "\u91d1\u5c71\u529e\u516c", "note": "\u7a33\u5065\u578b: \u529e\u516c\u8f6f\u4ef6SaaS \u9ad8\u6bdb\u5229\u7387 \u7528\u6237\u9ecf\u6027\u5f3a", "price": 269.58, "shares": 2000, "trade_date": "2026-07-31"}, {"amount": 399546.0, "code": "601985", "commission": 99.89, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 65, "name": "\u4e2d\u56fd\u6838\u7535", "note": "\u7a33\u5065\u578b: \u6838\u7535\u6e05\u6d01\u80fd\u6e90 \u6ce2\u52a8\u4ec520% \u653f\u7b56\u786e\u5b9a\u6027\u5f3a", "price": 9.06, "shares": 44100, "trade_date": "2026-07-31"}, {"amount": 499927.99999999994, "code": "002236", "commission": 124.98, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 66, "name": "\u5927\u534e\u80a1\u4efd", "note": "\u589e\u91cf\u578b: AI\u5b89\u9632\u7b2c\u4e8c\u540d \u98ce\u9669\u520698 \u4e0e\u6d77\u5eb7\u53cc\u9f99\u5934\u914d\u7f6e", "price": 16.72, "shares": 29900, "trade_date": "2026-07-31"}, {"amount": 392657.0, "code": "002594", "commission": 98.16, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 67, "name": "\u6bd4\u4e9a\u8fea", "note": "\u589e\u91cf\u578b: \u65b0\u80fd\u6e90+\u667a\u80fd\u9a7e\u9a76 \u4ea7\u4e1a\u94fe\u8bdd\u8bed\u6743\u5f3a", "price": 95.77, "shares": 4100, "trade_date": "2026-07-31"}, {"amount": 346204.0, "code": "002230", "commission": 86.55, "created_at": "2026-07-31 09:31:10", "direction": "buy", "id": 68, "name": "\u79d1\u5927\u8baf\u98de", "note": "\u589e\u91cf\u578b: AI\u8bed\u97f3\u9f99\u5934 \u5927\u6a21\u578b\u5e94\u7528\u843d\u5730 \u6210\u957f\u5f39\u6027\u5927", "price": 42.22, "shares": 8200, "trade_date": "2026-07-31"}];
   const stampTaxRate = 0.0005;        // 与后端 sell() 同一费率
-  const totalEquity = 9993091.46;      // 总权益 = 现金 + 全部持仓市值
+  const totalEquity = 9929051.09;      // 总权益 = 现金 + 全部持仓市值
   let eq = 10000000.0;
   const dates = [], values = [];
   // 倒序构建权益曲线
@@ -878,7 +876,10 @@ async function quickSell(code, maxShares) {
 
 </script>
 
-  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+  <footer class="site">
+  <div class="neon-line">富贵在天，生死有命！</div>
+  <div class="footer-note">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。</div>
+</footer>
 </div>
 <script>
 // 暗色模式（全局函数）

@@ -31,40 +31,38 @@
 <div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
 <header class="site">
   <div class="nav-inner">
-    <h1><a href="../index.html">😈 Aladdin_lang</a></h1>
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../static/logo-homer.png" alt="">
+      <span class="brand-copy">
+        <span class="brand-line">感觉上...</span>
+        <span class="brand-line">很有智慧</span>
+        <span class="brand-sub">Aladdin©Lang</span>
+      </span>
+    </a>
     <nav class="nav">
       
       
-      <a href="../index.html" class="">评分卡</a>
+      <a href="../book/dog.html" class="">老狗仓</a>
       
-      <a href="../cat-美股科技.html" class="">美股</a>
+      <a href="../book/gamble.html" class="">赌博机</a>
       
-      <a href="../morning-note.html" class="">晨报</a>
-      
-      <a href="../screener.html" class="">筛选</a>
+      <a href="../rules.html" class="">规则</a>
       
       <a href="../portfolio.html" class="">持仓</a>
       
-      <a href="../sector.html" class="">行业</a>
-      
-      <a href="../earnings.html" class="">财报</a>
-      
-      <a href="../thesis.html" class="">论点</a>
-      
-      <a href="../catalysts.html" class="">催化剂</a>
-      
       <a href="../risk.html" class="">风险</a>
       
-      <a href="../backtest.html" class="">回测</a>
+      <a href="../morning-note.html" class="">晨报</a>
       
-      <a href="../rules.html" class="">评分规则</a>
+      <a href="../backtest.html" class="">回测</a>
       
     </nav>
     <div class="head-actions">
       <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
-        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
       </button>
-      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+      <button id="refresh-btn" class="btn btn-quiet" title="智能更新">立即更新</button>
     </div>
   </div>
 </header>
@@ -97,63 +95,39 @@
   </script>
   
 
+
+
 <div class="card hero-card">
   <div>
-    <div class="stock-name">科大讯飞 <span style="color:var(--muted);font-weight:400">002230 · AI应用软件</span></div>
-    <div class="hero" style="margin-top:4px">44.0</div>
-    <div class="hero-sub">长期原始分 · 数据日期 2026-12-01 · 收盘 35.93
-      · 近一年 -37%
-    </div>
+    <div class="stock-name">科大讯飞 <span style="color:var(--muted);font-weight:400">002230 · 赌博机</span></div>
+    <div class="hero" style="margin-top:4px">47.5</div>
+    <div class="hero-sub">中短期分 · 基本面、估值、近 3 到 6 个月走势 · 收盘 36.39</div>
+    <div class="hero-sub" style="margin-top:6px">近3个月 -7.2% · 近半年 -13.7%</div>
   </div>
-  <div style="flex:1;min-width:260px">
+  <div style="flex:1;min-width:220px">
     
     <div class="dimbar">
       <span class="lbl">基本面</span>
-      <span class="track"><span class="fill" style="width:47.5%"></span></span>
-      <span class="val">48</span>
+      <span class="track"><span class="fill" style="width:49.2%"></span></span>
+      <span class="val">49.2</span>
     </div>
     
     <div class="dimbar">
       <span class="lbl">估值</span>
-      <span class="track"><span class="fill" style="width:37.2%"></span></span>
-      <span class="val">37</span>
+      <span class="track"><span class="fill" style="width:42.1%"></span></span>
+      <span class="val">42.1</span>
     </div>
     
     <div class="dimbar">
-      <span class="lbl">时机</span>
-      <span class="track"><span class="fill" style="width:50.6%"></span></span>
-      <span class="val">51</span>
+      <span class="lbl">走势</span>
+      <span class="track"><span class="fill" style="width:48.4%"></span></span>
+      <span class="val">48.4</span>
     </div>
     
+    <div class="hero-sub" style="margin-top:6px">不是老狗仓的长期分。80 以上才考虑进，拿 3 到 6 个月。65 到 79 先看，不进。</div>
   </div>
   <div>
     <span class="chip serious"><span class="dot"></span>卖出</span>
-    <div class="hero-sub" style="margin-top:6px">置信度 88%</div>
-  </div>
-</div>
-
-
-
-<div class="card">
-  <h2 class="card-title">长期评级 <span style="color:var(--muted);font-weight:400;font-size:12px">1 年以上视角:75% 基本面 + 20% 估值 + 5% 时机</span></h2>
-  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-    <div style="text-align:center">
-      <div style="font-size:11px;color:var(--muted)">长期原始分</div>
-      <div style="font-size:28px;font-weight:700">44.0</div>
-    </div>
-    <div style="text-align:center">
-      <div style="font-size:11px;color:var(--muted)">最终状态</div>
-      <span class="chip serious" style="font-size:15px">卖出</span>
-      
-    </div>
-    <div style="flex:1;min-width:220px">
-      
-      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 基本面&lt;55:长期不得输出买入</div>
-      
-      <div style="font-size:12px;color:var(--ink-2);margin-bottom:3px">· 目标对齐:隐含回报 7.3% = 股息 0.28% + 取较低增速 +7.1%(利润 —,营收 7.0503);距 10% 目标 -2.7pp,调节 -1.6</div>
-      
-      
-    </div>
   </div>
 </div>
 
@@ -161,308 +135,6 @@
 
 
 
-
-<div class="card">
-  <h2 class="card-title">预期修正 Revision <span style="color:var(--muted);font-weight:400;font-size:12px">券商研报 EPS 预测变化 · 覆盖 9 家</span></h2>
-  
-  <div style="font-size:13px">
-    30/60/90 天 EPS 修正:
-    <span style="color:var(--critical)">-4.4%</span> /
-    <span style="color:var(--critical)">-4.4%</span> /
-    <span style="color:var(--critical)">-4.4%</span>
-    · 评级变化 0
-    · 修正分 <b>41.2</b>
-  </div>
-  
-</div>
-
-
-
-
-
-<div class="card">
-  <h2 class="card-title">正反证据与监测指标</h2>
-  <div style="display:flex;gap:20px;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px">
-      <div style="font-size:12px;color:var(--good);margin-bottom:6px">▲ 正面证据(3)</div>
-      <div style="font-size:12px;margin-bottom:3px">· revenue_yoy: +7.1%(82分)</div>
-      
-    </div>
-    <div style="flex:1;min-width:220px">
-      <div style="font-size:12px;color:var(--critical);margin-bottom:6px">▼ 风险证据</div>
-      <div style="font-size:12px;margin-bottom:3px">· dividend_yield: +0.3%(32分)</div><div style="font-size:12px;margin-bottom:3px">· roe: +0.1%(38分)</div><div style="font-size:12px;margin-bottom:3px">· debt_ratio: +55.9%(45分)</div>
-      
-    </div>
-    <div style="flex:1;min-width:220px">
-      <div style="font-size:12px;color:var(--ink-2);margin-bottom:6px">◉ 监测指标(状态可能改变的条件)</div>
-      <div style="font-size:12px;margin-bottom:3px">· 券商 EPS 预测连续两期下修(Revision 引擎)</div><div style="font-size:12px;margin-bottom:3px">· 营收同比增速回落至 4% 以下</div><div style="font-size:12px;margin-bottom:3px">· PE 突破自身 5 年历史 P80(估值透支)</div>
-    </div>
-  </div>
-</div>
-
-
-
-
-
-<div class="card">
-  <h2 class="card-title">估值与预期 <span style="color:var(--muted);font-weight:400;font-size:12px">一致预期数据未接入,估值模块按可得子项重归一</span></h2>
-  <div class="scroll-x">
-  <table class="grid">
-    <tbody>
-      <tr><td>PE(TTM)</td><td>93.0</td></tr>
-      
-      
-      <tr><td>同行估值分位(越低越便宜)</td><td>22</td></tr>
-      <tr><td>自身5年历史分位</td><td>74</td></tr>
-      
-      <tr><td>股息率(TTM)</td><td>0.28%</td></tr>
-    </tbody>
-  </table>
-  </div>
-</div>
-
-
-
-
-
-	<div class="card">
-	  <h2 class="card-title">📊 可比公司分析 <span style="color:var(--muted);font-weight:400;font-size:12px">同赛道估值对比 · Comps Analysis</span></h2>
-	  <div class="scroll-x">
-	  <table class="grid">
-	    <thead><tr><th>股票</th><th>综合分</th><th>营收增速%</th><th>利润增速%</th><th>毛利率%</th><th>ROE%</th><th>负债率%</th><th>研发%</th></tr></thead>
-	    <tbody>
-	    
-	    <tr style="">
-	      <td><a href="../stock/META.html">Meta</a></td>
-	      <td>72</td>
-	      <td style="color:var(--good)">+26.1%</td>
-	      <td style="color:var(--good)">+264.8%</td>
-	      <td>81.0%</td>
-	      <td>32.3%</td>
-	      <td>29.7%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="">
-	      <td><a href="../stock/002415.html">海康威视</a></td>
-	      <td>69</td>
-	      <td style="color:var(--good)">+12.6%</td>
-	      <td style="color:var(--good)">+43.5%</td>
-	      <td>—%</td>
-	      <td>20.4%</td>
-	      <td>33.8%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="">
-	      <td><a href="../stock/GOOGL.html">谷歌</a></td>
-	      <td>68</td>
-	      <td style="color:var(--good)">+24.7%</td>
-	      <td style="color:var(--critical)">-25.3%</td>
-	      <td>60.9%</td>
-	      <td>44.3%</td>
-	      <td>18.2%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="">
-	      <td><a href="../stock/688111.html">金山办公</a></td>
-	      <td>54</td>
-	      <td style="color:var(--good)">+21.6%</td>
-	      <td style="color:var(--good)">+126.6%</td>
-	      <td>—%</td>
-	      <td>23.2%</td>
-	      <td>26.1%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="">
-	      <td><a href="../stock/601360.html">三六零</a></td>
-	      <td>53</td>
-	      <td style="color:var(--good)">+4.2%</td>
-	      <td style="color:var(--muted)">—%</td>
-	      <td>—%</td>
-	      <td>1.6%</td>
-	      <td>23.5%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="">
-	      <td><a href="../stock/002236.html">大华股份</a></td>
-	      <td>51</td>
-	      <td style="color:var(--good)">+9.6%</td>
-	      <td style="color:var(--critical)">-18.0%</td>
-	      <td>—%</td>
-	      <td>10.0%</td>
-	      <td>30.9%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="font-weight:650">
-	      <td><a href="../stock/002230.html">科大讯飞</a></td>
-	      <td>44</td>
-	      <td style="color:var(--good)">+7.1%</td>
-	      <td style="color:var(--muted)">—%</td>
-	      <td>—%</td>
-	      <td>0.1%</td>
-	      <td>55.9%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="">
-	      <td><a href="../stock/300418.html">昆仑万维</a></td>
-	      <td>38</td>
-	      <td style="color:var(--good)">+54.0%</td>
-	      <td style="color:var(--muted)">—%</td>
-	      <td>—%</td>
-	      <td>0.0%</td>
-	      <td>27.7%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    <tr style="">
-	      <td><a href="../stock/300624.html">万兴科技</a></td>
-	      <td>16</td>
-	      <td style="color:var(--critical)">-11.1%</td>
-	      <td style="color:var(--muted)">—%</td>
-	      <td>—%</td>
-	      <td>-14.6%</td>
-	      <td>37.1%</td>
-	      <td>—%</td>
-	    </tr>
-	    
-	    </tbody>
-	  </table>
-	  </div>
-	  <div class="notes">基于最新报告期财务数据，同赛道内排名。当前股票加粗显示。</div>
-	</div>
-
-
-
-<div class="card">
-  <h2 class="card-title">📊 盘后市场数据 <span style="color:var(--muted);font-weight:400;font-size:12px">龙虎榜 · 资金流 · 研报 · 筹码(东财公开数据)</span></h2>
-  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
-    
-    <div style="flex:1;min-width:220px">
-      <div class="notes" style="margin-bottom:6px">筹码分布(2026-12-01)</div>
-      <div class="scroll-x">
-      <table class="grid">
-        <tbody>
-          <tr><td>获利比例</td><td><b>7.4%</b></td></tr>
-          <tr><td>平均成本</td><td>41.32</td></tr>
-          <tr><td>筹码峰</td><td>39.40</td></tr>
-          <tr><td>10% ~ 90% 成本区间</td><td>36.23 ~ 48.61</td></tr>
-        </tbody>
-      </table>
-      </div>
-    </div>
-    
-    
-    <div style="flex:1;min-width:250px">
-      <div class="notes" style="margin-bottom:6px">日级资金流(万元)</div>
-      <div class="scroll-x">
-      <table class="grid">
-        <thead><tr><th>日期</th><th>主力净流入</th><th>超大单</th><th>大单</th></tr></thead>
-        <tbody>
-          
-          <tr>
-            <td>2026-12-01</td>
-            <td style="color:var(--critical)">-11243</td>
-            <td>-8948</td>
-            <td>-1964</td>
-          </tr>
-          
-          <tr>
-            <td>2026-11-30</td>
-            <td style="color:var(--good)">+5187</td>
-            <td>+5228</td>
-            <td>+365</td>
-          </tr>
-          
-          <tr>
-            <td>2026-11-20</td>
-            <td style="color:var(--good)">+4726</td>
-            <td>-805</td>
-            <td>+2087</td>
-          </tr>
-          
-          <tr>
-            <td>2026-11-19</td>
-            <td style="color:var(--critical)">-921</td>
-            <td>-5629</td>
-            <td>+3007</td>
-          </tr>
-          
-          <tr>
-            <td>2026-11-18</td>
-            <td style="color:var(--critical)">-2384</td>
-            <td>-1212</td>
-            <td>-679</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      </div>
-    </div>
-    
-    
-    
-    <div style="flex:1;min-width:250px">
-      <div class="notes" style="margin-bottom:6px">近期券商研报</div>
-      <div class="scroll-x">
-      <table class="grid">
-        <tbody>
-          
-          <tr>
-            <td>2026-05-08</td>
-            <td><span style="color:var(--good)">买入</span></td>
-            <td>信达证券</td>
-            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="盈利能力提升，AI大模型商业化加速落地">盈利能力提升，AI大模型商业化加速落地</td>
-          </tr>
-          
-          <tr>
-            <td>2026-02-03</td>
-            <td><span style="color:var(--good)">买入</span></td>
-            <td>中邮证券</td>
-            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="经营质量显著改善，C端业务打开增长天花板">经营质量显著改善，C端业务打开增长天花板</td>
-          </tr>
-          
-          <tr>
-            <td>2025-10-22</td>
-            <td><span style="color:var(--good)">买入</span></td>
-            <td>民生证券</td>
-            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="2025年三季报点评：Q3业绩亮眼，讯飞星火对标全球第一梯队">2025年三季报点评：Q3业绩亮眼，讯飞星火对标全球第一梯队</td>
-          </tr>
-          
-          <tr>
-            <td>2025-10-22</td>
-            <td><span style="color:var(--good)">买入</span></td>
-            <td>信达证券</td>
-            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="利润端高增速，大模型能力持续提升">利润端高增速，大模型能力持续提升</td>
-          </tr>
-          
-          <tr>
-            <td>2025-10-21</td>
-            <td><span style="color:var(--good)">买入</span></td>
-            <td>国金证券</td>
-            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="归母净利润及经营活动现金流量净额均实现增长">归母净利润及经营活动现金流量净额均实现增长</td>
-          </tr>
-          
-          <tr>
-            <td>2025-08-27</td>
-            <td><span style="color:var(--good)">买入</span></td>
-            <td>信达证券</td>
-            <td class="notes" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="星火大模型持续升级，AI赋能多领域应用突破">星火大模型持续升级，AI赋能多领域应用突破</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      </div>
-    </div>
-    
-  </div>
-  <div class="notes">龙虎榜盘后约 18:00 发布,完整采集后为 T-1。以上为市场公开信息展示,不参与评分。</div>
-</div>
 
 
 <div class="card">
@@ -483,7 +155,7 @@
       
       <label class="field-label">参考价(最新收盘)</label>
       <input type="text" id="trade-price"
-             value="35.93" readonly
+             value="36.39" readonly
              class="input" style="width:110px;background:var(--grid)">
     </div>
     <button onclick="doTrade('buy')" class="btn btn-good">买入</button>
@@ -491,7 +163,7 @@
     <span id="trade-msg" style="font-size:13px"></span>
   </div>
   <div class="notes" style="margin-top:8px">
-    参考价 = 最新行情 2026-12-01 收盘价(与下单成交价同源)。
+    参考价 = 最新行情 2026-12-04 收盘价(与下单成交价同源)。
     
     手续费万2.5(最低5元) · 卖出印花税0.05% · <a href="../portfolio.html">查看持仓 →</a>
   </div>
@@ -519,137 +191,10 @@ async function doTrade(dir) {
 }
 </script>
 
-<div class="card">
-  <h2 class="card-title">基本面明细(百分位基准:同分类股票)</h2>
-  <div class="scroll-x">
-  <table class="grid">
-    <thead><tr><th>指标</th><th>原始值</th><th>子分</th><th>备注</th></tr></thead>
-    <tbody>
-    
-    
-    
-    <tr>
-      <td>营收同比增速%</td>
-      <td>7.0503</td>
-      <td>27.8</td>
-      <td></td>
-    </tr>
-    
-    <tr>
-      <td>净利润同比增速%</td>
-      <td>缺失</td>
-      <td>40.0</td>
-      <td>缺失,按池中位数80%折算</td>
-    </tr>
-    
-    <tr>
-      <td>现金流/净利润</td>
-      <td>缺失</td>
-      <td>40.0</td>
-      <td>缺失,按池中位数80%折算</td>
-    </tr>
-    
-    <tr>
-      <td>资产负债率%</td>
-      <td>55.9154</td>
-      <td>5.6</td>
-      <td></td>
-    </tr>
-    
-    
-    </tbody>
-  </table>
-  </div>
-</div>
-
-<div class="card">
-  <h2 class="card-title">技术面 / 风险面明细</h2>
-  <div class="scroll-x">
-  <table class="grid">
-    <thead><tr><th>项</th><th>值</th></tr></thead>
-    <tbody>
-      
-      
-      <tr><td>均线排列(0-20)</td><td>2.0</td></tr>
-      
-      <tr><td>MACD(0-20)</td><td>13.0</td></tr>
-      
-      <tr><td>量价配合(0-20)</td><td>13.92</td></tr>
-      
-      <tr><td>相对强度RS(0-20)</td><td>10.3</td></tr>
-      
-      <tr><td>北向资金(0-20)</td><td>不可用</td></tr>
-      
-      <tr><td>60日年化波动率%</td><td>28.57(得分 72)</td></tr>
-      <tr><td>250日最大回撤%</td><td>46.72(得分 50)</td></tr>
-      <tr><td>流动性</td><td>得分 39(建仓约 0.009 天)</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <div class="notes">· 北向资金数据不可用(需东财源),该项不计入</div>
-  <div class="notes">· 股权质押/商誉/解禁/业绩地雷项待接入 Tushare 后启用,当前未计入</div>
-</div>
-
-
-  
-  <div class="notes">· 置信度构成:完整度 100.0% · 新鲜度 100.0% · 来源质量 90 · 交叉验证 55</div>
-  
-</div>
-
-
-
-<div class="card">
-  <h2 class="card-title">年报深度解析
-    <span style="color:var(--muted);font-weight:400;font-size:13px">2026年半年度报告(报告期 2026-06-30)</span>
-  </h2>
-  <div style="font-size:14px;margin-bottom:8px">
-    整体风险信号:<b>45</b> / 100(neutral)
-    <span style="color:var(--ink-2)">—— 披露宏观、创新、季节性三类常规风险，有应对措施，无重大异常信号</span>
-  </div>
-  <div class="scroll-x">
-  <table class="grid">
-    <thead><tr><th>关注点</th><th>风险分</th><th>信号</th><th>LLM 理由</th></tr></thead>
-    <tbody>
-    
-    <tr>
-      <td>在建产能与扩产计划</td>
-      <td>35</td>
-      <td style="color:var(--ink-2)">neutral</td>
-      <td style="color:var(--ink-2)">在建工程占比小且募投项目进度仅24%，扩产信号温和，无重大风险</td>
-    </tr>
-    
-    <tr>
-      <td>大客户依赖度</td>
-      <td>15</td>
-      <td style="color:var(--ink-2)">neutral</td>
-      <td style="color:var(--ink-2)">年报未披露大客户依赖度数据，仅提及G端/B端客户结构，无明确大客户集中风险信号。</td>
-    </tr>
-    
-    <tr>
-      <td>存货与应收账款异常</td>
-      <td>72</td>
-      <td style="color:var(--critical)">negative</td>
-      <td style="color:var(--ink-2)">应收账款占总资产33.68%且规模超172亿，存货同比增约30%，回款与存货积压风险突出。</td>
-    </tr>
-    
-    <tr>
-      <td>诉讼与对外担保</td>
-      <td>15</td>
-      <td style="color:var(--ink-2)">neutral</td>
-      <td style="color:var(--ink-2)">片段未披露诉讼或对外担保事项，仅见资产受限（保证金、质押、抵押），属常规经营，无明确风险信号。</td>
-    </tr>
-    
-    </tbody>
-  </table>
-  </div>
-  <div class="notes">分数越高风险越大;negative 且高分会作为"业绩地雷"证据小幅调低风险面得分。
-    
-    模型 deepseek:deepseek-chat · rubric-v1</div>
-</div>
 
 
 <script>
-const K = {"close": [44.02, 44.41, 42.19, 40.7, 40.3, 41.38, 41.18, 41.49, 42.51, 43.78, 42.15, 42.5, 41.58, 39.03, 39.37, 40.75, 40.94, 40.98, 41.41, 40.56, 39.86, 40.85, 42.27, 43.09, 41.9, 41.18, 41.35, 41.99, 41.12, 40.97, 41.7, 40.83, 40.49, 38.88, 39.73, 39.81, 40.07, 39.87, 42.22, 42.81, 43.49, 44.17, 43.68, 43.53, 43.49, 42.88, 42.59, 41.96, 41.78, 41.94, 41.18, 39.82, 39.91, 39.19, 38.93, 39.35, 39.66, 39.77, 40.06, 40.3, 40.22, 39.42, 39.2, 39.5, 39.44, 39.27, 39.04, 39.16, 39.15, 39.6, 39.0, 38.9, 38.34, 38.48, 38.81, 39.12, 38.72, 38.32, 37.25, 37.2, 37.22, 36.89, 37.4, 37.44, 37.22, 36.31, 36.3, 36.0, 36.12, 37.04, 37.1, 36.7, 38.2, 38.8, 38.19, 38.05, 37.5, 36.24, 37.45, 37.43, 38.24, 39.15, 38.25, 37.96, 38.53, 38.13, 37.29, 37.12, 36.74, 36.52, 36.34, 35.9, 34.5, 35.49, 35.46, 34.81, 33.86, 35.95, 36.66, 35.93], "dates": ["2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"], "high": [45.28, 44.8, 44.3, 41.8, 41.28, 41.67, 41.47, 41.85, 43.5, 44.48, 43.86, 42.78, 42.61, 41.33, 40.02, 41.4, 41.66, 41.9, 41.9, 41.38, 40.91, 41.21, 42.38, 44.2, 43.35, 42.47, 41.84, 42.45, 42.3, 41.23, 41.7, 41.44, 40.77, 40.04, 39.74, 40.45, 40.28, 40.66, 43.22, 43.78, 43.76, 45.33, 44.72, 43.86, 43.99, 43.65, 43.23, 43.16, 42.74, 41.95, 41.61, 40.85, 40.44, 39.64, 39.29, 39.35, 39.71, 39.78, 40.48, 40.45, 40.81, 39.99, 39.72, 40.1, 39.55, 39.57, 39.32, 39.27, 39.16, 39.75, 39.96, 39.08, 38.99, 38.68, 38.88, 39.37, 39.15, 38.8, 38.44, 37.46, 37.4, 37.59, 37.46, 37.63, 37.48, 37.1, 36.71, 36.79, 36.19, 37.09, 37.33, 37.14, 38.35, 38.89, 39.12, 38.57, 38.1, 37.49, 37.67, 37.7, 38.29, 39.5, 38.98, 38.87, 38.75, 38.42, 38.27, 37.74, 37.28, 36.95, 36.74, 36.43, 35.48, 35.56, 36.22, 35.73, 35.31, 35.98, 36.68, 36.79], "low": [43.86, 43.86, 42.01, 40.44, 40.15, 40.92, 40.77, 40.49, 40.86, 41.91, 41.95, 41.47, 41.3, 39.0, 38.98, 39.85, 40.37, 40.57, 40.44, 40.43, 39.78, 39.87, 40.41, 41.4, 41.63, 40.22, 40.46, 40.88, 40.03, 40.33, 40.49, 40.68, 40.03, 38.88, 38.55, 39.2, 39.3, 39.7, 40.3, 42.29, 42.7, 43.21, 43.41, 42.45, 42.81, 42.83, 42.47, 41.95, 41.16, 41.26, 40.4, 39.71, 39.82, 38.96, 38.67, 38.73, 39.05, 39.29, 39.93, 39.31, 40.11, 39.41, 39.18, 39.38, 39.2, 39.2, 38.9, 38.7, 38.15, 38.96, 39.0, 38.56, 38.32, 38.44, 38.51, 38.93, 38.71, 38.28, 37.25, 37.03, 37.06, 36.85, 36.0, 37.25, 36.6, 36.31, 35.5, 35.48, 35.5, 36.16, 36.82, 36.59, 36.07, 37.98, 38.18, 37.68, 37.22, 36.21, 36.21, 37.09, 37.18, 38.25, 37.8, 37.95, 38.06, 37.9, 37.29, 37.08, 36.48, 36.22, 36.0, 35.4, 34.38, 33.8, 35.39, 34.72, 33.76, 33.76, 35.61, 35.9], "open": [44.9, 44.21, 44.2, 41.8, 41.1, 40.92, 41.35, 41.17, 41.23, 42.09, 43.36, 42.15, 42.45, 41.18, 39.06, 39.92, 40.61, 41.29, 40.44, 41.29, 40.16, 40.2, 40.68, 41.89, 43.13, 41.95, 41.05, 41.09, 41.63, 40.6, 40.6, 41.36, 40.67, 40.0, 38.88, 39.21, 39.72, 39.8, 40.47, 42.3, 42.81, 43.5, 43.69, 43.43, 43.53, 43.55, 42.88, 42.62, 41.87, 41.77, 41.6, 40.7, 40.05, 39.64, 39.21, 38.87, 39.35, 39.67, 40.0, 39.51, 40.61, 39.9, 39.57, 39.54, 39.49, 39.36, 39.27, 38.98, 38.9, 39.1, 39.88, 38.88, 38.77, 38.49, 38.51, 38.99, 39.13, 38.76, 38.28, 37.1, 37.34, 37.22, 36.76, 37.4, 37.0, 37.1, 35.6, 36.6, 35.64, 36.4, 37.04, 36.95, 36.18, 38.0, 38.8, 38.5, 37.8, 37.01, 36.52, 37.35, 37.34, 38.3, 37.95, 38.58, 38.28, 38.31, 38.1, 37.32, 37.13, 36.5, 36.57, 36.2, 35.38, 34.06, 35.93, 35.15, 35.11, 33.9, 35.96, 36.34]};
+const K = {"close": [40.7, 40.3, 41.38, 41.18, 41.49, 42.51, 43.78, 42.15, 42.5, 41.58, 39.03, 39.37, 40.75, 40.94, 40.98, 41.41, 40.56, 39.86, 40.85, 42.27, 43.09, 41.9, 41.18, 41.35, 41.99, 41.12, 40.97, 41.7, 40.83, 40.49, 38.88, 39.73, 39.81, 40.07, 39.87, 42.22, 42.81, 43.49, 44.17, 43.68, 43.53, 43.49, 42.88, 42.59, 41.96, 41.78, 41.94, 41.18, 39.82, 39.91, 39.19, 38.93, 39.35, 39.66, 39.77, 40.06, 40.3, 40.22, 39.42, 39.2, 39.5, 39.44, 39.27, 39.04, 39.16, 39.15, 39.6, 39.0, 38.9, 38.34, 38.48, 38.81, 39.12, 38.72, 38.32, 37.25, 37.2, 37.22, 36.89, 37.4, 37.44, 37.22, 36.31, 36.3, 36.0, 36.12, 37.04, 37.1, 36.7, 38.2, 38.8, 38.19, 38.05, 37.5, 36.24, 37.45, 37.43, 38.24, 39.15, 38.25, 37.96, 38.53, 38.13, 37.29, 37.12, 36.74, 36.52, 36.34, 35.9, 34.5, 35.49, 35.46, 34.81, 33.86, 35.95, 36.66, 35.93, 36.54, 36.8, 36.39], "dates": ["2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"], "high": [41.8, 41.28, 41.67, 41.47, 41.85, 43.5, 44.48, 43.86, 42.78, 42.61, 41.33, 40.02, 41.4, 41.66, 41.9, 41.9, 41.38, 40.91, 41.21, 42.38, 44.2, 43.35, 42.47, 41.84, 42.45, 42.3, 41.23, 41.7, 41.44, 40.77, 40.04, 39.74, 40.45, 40.28, 40.66, 43.22, 43.78, 43.76, 45.33, 44.72, 43.86, 43.99, 43.65, 43.23, 43.16, 42.74, 41.95, 41.61, 40.85, 40.44, 39.64, 39.29, 39.35, 39.71, 39.78, 40.48, 40.45, 40.81, 39.99, 39.72, 40.1, 39.55, 39.57, 39.32, 39.27, 39.16, 39.75, 39.96, 39.08, 38.99, 38.68, 38.88, 39.37, 39.15, 38.8, 38.44, 37.46, 37.4, 37.59, 37.46, 37.63, 37.48, 37.1, 36.71, 36.79, 36.19, 37.09, 37.33, 37.14, 38.35, 38.89, 39.12, 38.57, 38.1, 37.49, 37.67, 37.7, 38.29, 39.5, 38.98, 38.87, 38.75, 38.42, 38.27, 37.74, 37.28, 36.95, 36.74, 36.43, 35.48, 35.56, 36.22, 35.73, 35.31, 35.98, 36.68, 36.79, 36.88, 37.32, 37.44], "low": [40.44, 40.15, 40.92, 40.77, 40.49, 40.86, 41.91, 41.95, 41.47, 41.3, 39.0, 38.98, 39.85, 40.37, 40.57, 40.44, 40.43, 39.78, 39.87, 40.41, 41.4, 41.63, 40.22, 40.46, 40.88, 40.03, 40.33, 40.49, 40.68, 40.03, 38.88, 38.55, 39.2, 39.3, 39.7, 40.3, 42.29, 42.7, 43.21, 43.41, 42.45, 42.81, 42.83, 42.47, 41.95, 41.16, 41.26, 40.4, 39.71, 39.82, 38.96, 38.67, 38.73, 39.05, 39.29, 39.93, 39.31, 40.11, 39.41, 39.18, 39.38, 39.2, 39.2, 38.9, 38.7, 38.15, 38.96, 39.0, 38.56, 38.32, 38.44, 38.51, 38.93, 38.71, 38.28, 37.25, 37.03, 37.06, 36.85, 36.0, 37.25, 36.6, 36.31, 35.5, 35.48, 35.5, 36.16, 36.82, 36.59, 36.07, 37.98, 38.18, 37.68, 37.22, 36.21, 36.21, 37.09, 37.18, 38.25, 37.8, 37.95, 38.06, 37.9, 37.29, 37.08, 36.48, 36.22, 36.0, 35.4, 34.38, 33.8, 35.39, 34.72, 33.76, 33.76, 35.61, 35.9, 36.18, 36.4, 36.24], "open": [41.8, 41.1, 40.92, 41.35, 41.17, 41.23, 42.09, 43.36, 42.15, 42.45, 41.18, 39.06, 39.92, 40.61, 41.29, 40.44, 41.29, 40.16, 40.2, 40.68, 41.89, 43.13, 41.95, 41.05, 41.09, 41.63, 40.6, 40.6, 41.36, 40.67, 40.0, 38.88, 39.21, 39.72, 39.8, 40.47, 42.3, 42.81, 43.5, 43.69, 43.43, 43.53, 43.55, 42.88, 42.62, 41.87, 41.77, 41.6, 40.7, 40.05, 39.64, 39.21, 38.87, 39.35, 39.67, 40.0, 39.51, 40.61, 39.9, 39.57, 39.54, 39.49, 39.36, 39.27, 38.98, 38.9, 39.1, 39.88, 38.88, 38.77, 38.49, 38.51, 38.99, 39.13, 38.76, 38.28, 37.1, 37.34, 37.22, 36.76, 37.4, 37.0, 37.1, 35.6, 36.6, 35.64, 36.4, 37.04, 36.95, 36.18, 38.0, 38.8, 38.5, 37.8, 37.01, 36.52, 37.35, 37.34, 38.3, 37.95, 38.58, 38.28, 38.31, 38.1, 37.32, 37.13, 36.5, 36.57, 36.2, 35.38, 34.06, 35.93, 35.15, 35.11, 33.9, 35.96, 36.34, 36.2, 36.65, 37.2]};
 function draw() {
   const T = plotTheme();
   // 悬浮框附加当日涨跌幅(相对前一交易日收盘)
@@ -676,7 +221,10 @@ draw();
 registerChart(draw);
 </script>
 
-  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+  <footer class="site">
+  <div class="neon-line">富贵在天，生死有命！</div>
+  <div class="footer-note">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。</div>
+</footer>
 </div>
 <script>
 // 暗色模式（全局函数）

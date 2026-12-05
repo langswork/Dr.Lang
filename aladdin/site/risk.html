@@ -31,40 +31,38 @@
 <div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
 <header class="site">
   <div class="nav-inner">
-    <h1><a href="index.html">😈 Aladdin_lang</a></h1>
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="static/logo-homer.png" alt="">
+      <span class="brand-copy">
+        <span class="brand-line">感觉上...</span>
+        <span class="brand-line">很有智慧</span>
+        <span class="brand-sub">Aladdin©Lang</span>
+      </span>
+    </a>
     <nav class="nav">
       
       
-      <a href="index.html" class="">评分卡</a>
+      <a href="book/dog.html" class="">老狗仓</a>
       
-      <a href="cat-美股科技.html" class="">美股</a>
+      <a href="book/gamble.html" class="">赌博机</a>
       
-      <a href="morning-note.html" class="">晨报</a>
-      
-      <a href="screener.html" class="">筛选</a>
+      <a href="rules.html" class="">规则</a>
       
       <a href="portfolio.html" class="">持仓</a>
       
-      <a href="sector.html" class="">行业</a>
-      
-      <a href="earnings.html" class="">财报</a>
-      
-      <a href="thesis.html" class="">论点</a>
-      
-      <a href="catalysts.html" class="">催化剂</a>
-      
       <a href="risk.html" class="active">风险</a>
       
-      <a href="backtest.html" class="">回测</a>
+      <a href="morning-note.html" class="">晨报</a>
       
-      <a href="rules.html" class="">评分规则</a>
+      <a href="backtest.html" class="">回测</a>
       
     </nav>
     <div class="head-actions">
       <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
-        <span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true" style="display:none">☀️</span>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
       </button>
-      <button id="refresh-btn" class="btn btn-primary" title="智能更新">立即更新</button>
+      <button id="refresh-btn" class="btn btn-quiet" title="智能更新">立即更新</button>
     </div>
   </div>
 </header>
@@ -101,13 +99,13 @@
 
 <div class="card" style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
   <div>
-    <div class="hero">1.68%</div>
+    <div class="hero">1.67%</div>
     <div class="hero-sub">单日 VaR(95%,历史模拟,250 交易日窗口)</div>
   </div>
   <div style="flex:1;min-width:220px;font-size:13px;color:var(--ink-2)">
     
     <div>口径:虚拟组合持仓 12 只</div>
-    <div>快照日期:2026-12-02 · 随每日流水线更新,本页打开时实时重算</div>
+    <div>快照日期:2026-12-05 · 随每日流水线更新,本页打开时实时重算</div>
   </div>
   
   <div><span class="chip serious"><span class="dot"></span>5 项风控警报</span></div>
@@ -121,87 +119,87 @@
     <tbody>
     
     <tr>
-      <td><a href="stock/600938.html">600938</a></td>
-      <td>中国海油</td><td>石油油气</td>
-      <td>15.1%</td>
-      <td>1,493,140</td>
+      <td><a href="stock/603259.html">603259</a></td>
+      <td>药明康德</td><td>医药科技</td>
+      <td>15.0%</td>
+      <td>1,477,795</td>
     </tr>
     
     <tr>
-      <td><a href="stock/603259.html">603259</a></td>
-      <td>药明康德</td><td>医药科技</td>
+      <td><a href="stock/600938.html">600938</a></td>
+      <td>中国海油</td><td>石油油气</td>
       <td>14.8%</td>
-      <td>1,464,603</td>
+      <td>1,450,064</td>
     </tr>
     
     <tr>
       <td><a href="stock/NVDA.html">NVDA</a></td>
       <td>英伟达</td><td>算力芯片</td>
       <td>14.5%</td>
-      <td>1,437,784</td>
+      <td>1,419,122</td>
     </tr>
     
     <tr>
       <td><a href="stock/META.html">META</a></td>
       <td>Meta</td><td>AI应用软件</td>
       <td>13.9%</td>
-      <td>1,377,797</td>
+      <td>1,364,834</td>
     </tr>
     
     <tr>
       <td><a href="stock/600900.html">600900</a></td>
       <td>长江电力</td><td>电力</td>
       <td>9.8%</td>
-      <td>965,934</td>
+      <td>962,535</td>
     </tr>
     
     <tr>
       <td><a href="stock/002415.html">002415</a></td>
       <td>海康威视</td><td>AI应用软件</td>
       <td>7.3%</td>
-      <td>723,980</td>
+      <td>718,256</td>
     </tr>
     
     <tr>
       <td><a href="stock/600406.html">600406</a></td>
       <td>国电南瑞</td><td>电网设备</td>
-      <td>5.0%</td>
-      <td>497,330</td>
+      <td>5.1%</td>
+      <td>504,710</td>
     </tr>
     
     <tr>
       <td><a href="stock/688111.html">688111</a></td>
       <td>金山办公</td><td>AI应用软件</td>
       <td>4.6%</td>
-      <td>453,000</td>
+      <td>454,980</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002236.html">002236</a></td>
+      <td>大华股份</td><td>AI应用软件</td>
+      <td>4.5%</td>
+      <td>437,437</td>
     </tr>
     
     <tr>
       <td><a href="stock/601985.html">601985</a></td>
       <td>中国核电</td><td>电力</td>
       <td>4.4%</td>
-      <td>431,739</td>
-    </tr>
-    
-    <tr>
-      <td><a href="stock/002236.html">002236</a></td>
-      <td>大华股份</td><td>AI应用软件</td>
-      <td>4.3%</td>
-      <td>425,477</td>
-    </tr>
-    
-    <tr>
-      <td><a href="stock/002594.html">002594</a></td>
-      <td>比亚迪</td><td>智能驾驶</td>
-      <td>3.2%</td>
-      <td>314,962</td>
+      <td>432,180</td>
     </tr>
     
     <tr>
       <td><a href="stock/002230.html">002230</a></td>
       <td>科大讯飞</td><td>AI应用软件</td>
       <td>3.0%</td>
-      <td>294,626</td>
+      <td>298,398</td>
+    </tr>
+    
+    <tr>
+      <td><a href="stock/002594.html">002594</a></td>
+      <td>比亚迪</td><td>智能驾驶</td>
+      <td>3.0%</td>
+      <td>296,020</td>
     </tr>
     
     </tbody>
@@ -211,7 +209,7 @@
   <div id="weight-chart" style="width:100%;height:468px;margin-top:12px"></div>
   
   
-  <div class="notes" style="color:var(--critical)">⚠ 单票超限:600938 占比 15.1% 超过上限 15.0%</div>
+  <div class="notes" style="color:var(--critical)">⚠ 单票超限:603259 占比 15.1% 超过上限 15.0%</div>
   
 </div>
 
@@ -230,13 +228,13 @@
     
     <tr>
       <td>单日板块跌停(最坏赛道)</td>
-      <td style="color:var(--critical)">-3.77%</td>
+      <td style="color:var(--critical)">-3.8%</td>
       <td style="color:var(--ink-2)">假设「AI应用软件」内持仓全部跌停(主板-10%/科创创业-20%)</td>
     </tr>
     
     <tr>
       <td>美国出口管制升级</td>
-      <td style="color:var(--critical)">-4.75%</td>
+      <td style="color:var(--critical)">-4.73%</td>
       <td style="color:var(--ink-2)">算力芯片/服务器/光模块 -15%,其余 -3%(固定假设)</td>
     </tr>
     
@@ -256,16 +254,17 @@
 </div>
 
 <div class="card">
-  <h2 class="card-title">止损纪律(个股 -12% 减仓 · 组合 -8% 降仓)</h2>
+  <h2 class="card-title">两套减仓纪律</h2>
+  <div style="font-size:13px;color:var(--ink-2);margin-bottom:8px">老狗仓不按个股跌 12% 机械卖出。赌博机近半年回撤超过 20%，才按卖出减。下面若出现警报，只针对虚拟持仓。</div>
   
   
-  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -16.0%,触发减仓提示</div>
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -15.6%,触发减仓提示</div>
   
-  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -14.9%,触发减仓提示</div>
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -12.5%,触发减仓提示</div>
   
-  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -19.8%,触发减仓提示</div>
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -24.6%,触发减仓提示</div>
   
-  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -14.9%,触发减仓提示</div>
+  <div class="notes" style="color:var(--critical)">⚠ [个股止损] 现价较成本回撤 -13.8%,触发减仓提示</div>
   
   
 </div>
@@ -273,8 +272,8 @@
 
 <script>
 (function(){
-  const members = [{"code": "600938", "name": "\u4e2d\u56fd\u6d77\u6cb9", "sector": "\u77f3\u6cb9\u6cb9\u6c14", "value": 1493140.0, "weight": 0.1511}, {"code": "603259", "name": "\u836f\u660e\u5eb7\u5fb7", "sector": "\u533b\u836f\u79d1\u6280", "value": 1464603.0, "weight": 0.1482}, {"code": "NVDA", "name": "\u82f1\u4f1f\u8fbe", "sector": "\u7b97\u529b\u82af\u7247", "value": 1437784.0, "weight": 0.1455}, {"code": "META", "name": "Meta", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 1377797.0, "weight": 0.1394}, {"code": "600900", "name": "\u957f\u6c5f\u7535\u529b", "sector": "\u7535\u529b", "value": 965934.0, "weight": 0.0978}, {"code": "002415", "name": "\u6d77\u5eb7\u5a01\u89c6", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 723980.0, "weight": 0.0733}, {"code": "600406", "name": "\u56fd\u7535\u5357\u745e", "sector": "\u7535\u7f51\u8bbe\u5907", "value": 497330.0, "weight": 0.0503}, {"code": "688111", "name": "\u91d1\u5c71\u529e\u516c", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 453000.0, "weight": 0.0458}, {"code": "601985", "name": "\u4e2d\u56fd\u6838\u7535", "sector": "\u7535\u529b", "value": 431739.0, "weight": 0.0437}, {"code": "002236", "name": "\u5927\u534e\u80a1\u4efd", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 425477.0, "weight": 0.0431}, {"code": "002594", "name": "\u6bd4\u4e9a\u8fea", "sector": "\u667a\u80fd\u9a7e\u9a76", "value": 314962.0, "weight": 0.0319}, {"code": "002230", "name": "\u79d1\u5927\u8baf\u98de", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 294626.0, "weight": 0.0298}];
-  const stress = [{"loss_pct": 0.0, "name": "\u6d41\u52a8\u6027\u51b2\u51fb(\u6025\u901f\u6e05\u4ed3)", "note": "\u6309\u5355\u65e5\u6210\u4ea4\u2264\u65e5\u5747\u989d2%\u6d4b\u7b97,\u6700\u957f\u6e05\u4ed3 0.1 \u5929,\u6bcf\u591a1\u5929\u51b2\u51fb\u6210\u672c0.5%"}, {"loss_pct": 3.77, "name": "\u5355\u65e5\u677f\u5757\u8dcc\u505c(\u6700\u574f\u8d5b\u9053)", "note": "\u5047\u8bbe\u300cAI\u5e94\u7528\u8f6f\u4ef6\u300d\u5185\u6301\u4ed3\u5168\u90e8\u8dcc\u505c(\u4e3b\u677f-10%/\u79d1\u521b\u521b\u4e1a-20%)"}, {"loss_pct": 4.75, "name": "\u7f8e\u56fd\u51fa\u53e3\u7ba1\u5236\u5347\u7ea7", "note": "\u7b97\u529b\u82af\u7247/\u670d\u52a1\u5668/\u5149\u6a21\u5757 -15%,\u5176\u4f59 -3%(\u56fa\u5b9a\u5047\u8bbe)"}];
+  const members = [{"code": "603259", "name": "\u836f\u660e\u5eb7\u5fb7", "sector": "\u533b\u836f\u79d1\u6280", "value": 1477795.0, "weight": 0.1505}, {"code": "600938", "name": "\u4e2d\u56fd\u6d77\u6cb9", "sector": "\u77f3\u6cb9\u6cb9\u6c14", "value": 1450064.0, "weight": 0.1477}, {"code": "NVDA", "name": "\u82f1\u4f1f\u8fbe", "sector": "\u7b97\u529b\u82af\u7247", "value": 1419122.0, "weight": 0.1446}, {"code": "META", "name": "Meta", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 1364834.0, "weight": 0.139}, {"code": "600900", "name": "\u957f\u6c5f\u7535\u529b", "sector": "\u7535\u529b", "value": 962535.0, "weight": 0.0981}, {"code": "002415", "name": "\u6d77\u5eb7\u5a01\u89c6", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 718256.0, "weight": 0.0732}, {"code": "600406", "name": "\u56fd\u7535\u5357\u745e", "sector": "\u7535\u7f51\u8bbe\u5907", "value": 504710.0, "weight": 0.0514}, {"code": "688111", "name": "\u91d1\u5c71\u529e\u516c", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 454980.0, "weight": 0.0463}, {"code": "002236", "name": "\u5927\u534e\u80a1\u4efd", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 437437.0, "weight": 0.0446}, {"code": "601985", "name": "\u4e2d\u56fd\u6838\u7535", "sector": "\u7535\u529b", "value": 432180.0, "weight": 0.044}, {"code": "002230", "name": "\u79d1\u5927\u8baf\u98de", "sector": "AI\u5e94\u7528\u8f6f\u4ef6", "value": 298398.0, "weight": 0.0304}, {"code": "002594", "name": "\u6bd4\u4e9a\u8fea", "sector": "\u667a\u80fd\u9a7e\u9a76", "value": 296020.0, "weight": 0.0302}];
+  const stress = [{"loss_pct": 0.0, "name": "\u6d41\u52a8\u6027\u51b2\u51fb(\u6025\u901f\u6e05\u4ed3)", "note": "\u6309\u5355\u65e5\u6210\u4ea4\u2264\u65e5\u5747\u989d2%\u6d4b\u7b97,\u6700\u957f\u6e05\u4ed3 0.1 \u5929,\u6bcf\u591a1\u5929\u51b2\u51fb\u6210\u672c0.5%"}, {"loss_pct": 3.8, "name": "\u5355\u65e5\u677f\u5757\u8dcc\u505c(\u6700\u574f\u8d5b\u9053)", "note": "\u5047\u8bbe\u300cAI\u5e94\u7528\u8f6f\u4ef6\u300d\u5185\u6301\u4ed3\u5168\u90e8\u8dcc\u505c(\u4e3b\u677f-10%/\u79d1\u521b\u521b\u4e1a-20%)"}, {"loss_pct": 4.73, "name": "\u7f8e\u56fd\u51fa\u53e3\u7ba1\u5236\u5347\u7ea7", "note": "\u7b97\u529b\u82af\u7247/\u670d\u52a1\u5668/\u5149\u6a21\u5757 -15%,\u5176\u4f59 -3%(\u56fa\u5b9a\u5047\u8bbe)"}];
   function draw(){
     const T = plotTheme();
     // 权重条形图:量级任务,单色(系列蓝);数值直接标注,文字用 ink token 不用系列色
@@ -328,7 +327,10 @@
 
 
 
-  <footer class="site">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。内容仅供参考,不构成投资建议。</footer>
+  <footer class="site">
+  <div class="neon-line">富贵在天，生死有命！</div>
+  <div class="footer-note">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。</div>
+</footer>
 </div>
 <script>
 // 暗色模式（全局函数）

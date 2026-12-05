@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>苹果 AAPL · Aladdin</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="static/style.css">
+<script>
+/* 必须在首帧绘制前加 dark,否则暗色用户会先看到一帧白底。
+   与 body 末尾的 toggleDark 共用 aladdin-dark。 */
+(function () {
+  try {
+    if (localStorage.getItem('aladdin-dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script src="static/plotly.min.js" charset="utf-8"></script>
+
+</head>
+<body class="">
+<script>if (document.documentElement.classList.contains('dark')) document.body.classList.add('dark');</script>
+<div id="update-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:2px;background:var(--series-1);z-index:9999;animation:updatePulse 1.5s ease-in-out infinite"></div>
+<header class="site">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="static/logo-homer.png" alt="">
+      <span class="brand-copy">
+        <span class="brand-line">感觉上...</span>
+        <span class="brand-line">很有智慧</span>
+        <span class="brand-sub">Aladdin©Lang</span>
+      </span>
+    </a>
+    <nav class="nav">
+      
+      
+      <a href="book/dog.html" class="">老狗仓</a>
+      
+      <a href="book/gamble.html" class="">赌博机</a>
+      
+      <a href="rules.html" class="">规则</a>
+      
+      <a href="portfolio.html" class="">持仓</a>
+      
+      <a href="risk.html" class="">风险</a>
+      
+      <a href="morning-note.html" class="">晨报</a>
+      
+      <a href="backtest.html" class="">回测</a>
+      
+    </nav>
+    <div class="head-actions">
+      <button id="dark-toggle" onclick="toggleDark()" title="暗色模式" aria-label="切换暗色模式" class="icon-btn">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      </button>
+      <button id="refresh-btn" class="btn btn-quiet" title="智能更新">立即更新</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <script>
+  /* ===== 图表公共主题(供各页 Plotly 图使用)=====
+     必须从 document.body 读 token:暗色变量覆盖在 body.dark 上,
+     读 documentElement 会永远拿到浅色值(2026-09-19 修复)。
+     2026-11-20 从内容块之后挪到这里:各页内容块脚本里的 draw()
+     先于本脚本执行,plotTheme/registerChart 未定义 -> ReferenceError,
+     四个图表页(K线/权益/净值/风险)全部静默空白。 */
+  window.__chartRedraws = window.__chartRedraws || [];
+  window.registerChart = function(fn) { window.__chartRedraws.push(fn); };
+  window.plotTheme = function() {
+    const cs = getComputedStyle(document.body);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      ink: v('--ink'), ink2: v('--ink-2'), muted: v('--muted'), grid: v('--grid'),
+      series: v('--series-1'), up: v('--up'), down: v('--down'),
+      good: v('--good'), warning: v('--warning'), critical: v('--critical'),
+      base: {
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: v('--ink-2'), size: 12 },
+        margin: { l: 44, r: 12, t: 8, b: 32 },
+        xaxis: { gridcolor: v('--grid'), nticks: 8 },
+        yaxis: { gridcolor: v('--grid') },
+      }
+    };
+  };
+  </script>
+  
+
+
+
+<div class="card hero-card">
+  <div>
+    <div class="stock-name">苹果 <span style="color:var(--muted);font-weight:400">AAPL · 赌博机</span></div>
+    <div class="hero" style="margin-top:4px">66.8</div>
+    <div class="hero-sub">中短期分 · 基本面、估值、近 3 到 6 个月走势 · 收盘 346.85</div>
+    <div class="hero-sub" style="margin-top:6px">近3个月 +10.1% · 近半年 +19.3%</div>
+  </div>
+  <div style="flex:1;min-width:220px">
+    
+    <div class="dimbar">
+      <span class="lbl">基本面</span>
+      <span class="track"><span class="fill" style="width:64.1%"></span></span>
+      <span class="val">64.1</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">估值</span>
+      <span class="track"><span class="fill" style="width:37.6%"></span></span>
+      <span class="val">37.6</span>
+    </div>
+    
+    <div class="dimbar">
+      <span class="lbl">走势</span>
+      <span class="track"><span class="fill" style="width:84.0%"></span></span>
+      <span class="val">84.0</span>
+    </div>
+    
+    <div class="hero-sub" style="margin-top:6px">不是老狗仓的长期分。80 以上才考虑进，拿 3 到 6 个月。65 到 79 先看，不进。</div>
+  </div>
+  <div>
+    <span class="chip warning"><span class="dot"></span>观察</span>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="card">
+  <h2 class="card-title">K线(近120交易日,前复权,红涨绿跌)</h2>
+  <div id="kline" style="width:100%;height:420px"></div>
+</div>
+
+
+<div class="card accent">
+  <h2 class="card-title">💼 虚拟交易 <span style="color:var(--muted);font-weight:400;font-size:12px">模拟验证推荐合理性</span></h2>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <div>
+      <label class="field-label">股数(整百股)</label>
+      <input type="number" id="trade-shares" value="100" min="100" step="100"
+             class="input" style="width:110px">
+    </div>
+    <div>
+      
+      <label class="field-label">参考价(最新收盘)</label>
+      <input type="text" id="trade-price"
+             value="346.85" readonly
+             class="input" style="width:110px;background:var(--grid)">
+    </div>
+    <button onclick="doTrade('buy')" class="btn btn-good">买入</button>
+    <button onclick="doTrade('sell')" class="btn btn-danger">卖出</button>
+    <span id="trade-msg" style="font-size:13px"></span>
+  </div>
+  <div class="notes" style="margin-top:8px">
+    参考价 = 最新行情 2026-12-03 收盘价(与下单成交价同源)。
+    
+    手续费万2.5(最低5元) · 卖出印花税0.05% · <a href="portfolio.html">查看持仓 →</a>
+  </div>
+</div>
+
+<script>
+async function doTrade(dir) {
+  const shares = parseInt(document.getElementById('trade-shares').value);
+  const msg = document.getElementById('trade-msg');
+  msg.style.color = 'var(--ink-2)';
+  msg.textContent = '处理中…';
+  try {
+    const resp = await fetch('/api/portfolio/' + dir, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code: 'AAPL', shares, note: '个股页' + (dir==='buy'?'买入':'卖出')})
+    });
+    const data = await resp.json();
+    msg.style.color = data.success ? 'var(--good)' : 'var(--critical)';
+    msg.textContent = data.message;
+  } catch (err) {
+    msg.style.color = 'var(--critical)';
+    msg.textContent = '请求失败: ' + err.message;
+  }
+}
+</script>
+
+
+
+<script>
+const K = {"close": [295.9397277832031, 298.755126953125, 295.4704895019531, 297.52716064453125, 296.5287780761719, 293.8231201171875, 292.6051025390625, 274.7041931152344, 283.3201904296875, 281.28350830078125, 288.8911437988281, 293.90301513671875, 308.12994384765625, 312.15338134765625, 310.1566467285156, 312.8822326660156, 315.7076416015625, 314.80908203125, 316.7958679199219, 314.3498229980469, 326.9693603515625, 332.72003173828125, 333.1992492675781, 326.0608215332031, 327.2089538574219, 325.3619689941406, 321.1387939453125, 332.48040771484375, 336.3641052246094, 339.5289611816406, 337.64202880859375, 332.8897399902344, 308.40948486328125, 302.9283752441406, 308.87872314453125, 310.49609375, 311.90380859375, 312.8222961425781, 308.0259704589844, 304.6784973144531, 302.0205078125, 305.0282287597656, 305.6977233886719, 305.35797119140625, 309.79461669921875, 316.5894470214844, 311.0636291503906, 309.1151428222656, 310.1043701171875, 309.6647033691406, 313.2120361328125, 314.3411560058594, 319.457275390625, 316.60943603515625, 324.8831481933594, 324.7132568359375, 327.9607849121094, 319.72705078125, 315.97991943359375, 315.1005859375, 326.3220520019531, 332.0177001953125, 332.82708740234375, 331.08843994140625, 332.1576232910156, 336.744140625, 335.8747863769531, 338.72265625, 339.4920349121094, 336.76409912109375, 335.66497802734375, 340.8110656738281, 338.14306640625, 329.14990234375, 332.76715087890625, 330.0692138671875, 333.4366455078125, 332.63726806640625, 333.376708984375, 336.4143981933594, 340.16156005859375, 336.3844299316406, 340.71112060546875, 341.0108947753906, 342.6996154785156, 341.7403259277344, 343.19921875, 342.67962646484375, 339.24224853515625, 343.72882080078125, 347.95562744140625, 347.46600341796875, 343.6488952636719, 346.83648681640625, 343.5689392089844, 348.6451110839844, 344.36834716796875, 338.0631408691406, 331.64801025390625, 349.2446594238281, 343.90869140625, 342.11004638671875, 350.4237365722656, 348.2453918457031, 355.3599853515625, 354.8800048828125, 356.2699890136719, 352.7799987792969, 351.9100036621094, 352.45001220703125, 349.2099914550781, 342.55999755859375, 349.0799865722656, 354.07000732421875, 355.5799865722656, 358.5400085449219, 354.0, 351.19000244140625, 350.95001220703125, 346.8500061035156], "dates": ["2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"], "high": [297.297509567491, 299.9931384798735, 301.5805684965097, 300.0830103808014, 301.93001615760494, 301.1512535927992, 299.2144015987722, 288.33207115462955, 285.4866877875892, 287.9027710896293, 289.47022110388207, 296.10942569891847, 308.91867237286357, 313.69089452161876, 314.96884427974135, 314.30990834226975, 316.01713688253164, 316.3965020361269, 322.92593405259584, 315.6776850835067, 328.19737838339483, 334.1377138636202, 334.4472239597688, 333.16928009976823, 329.0659559469883, 328.4669151785731, 322.77612068745503, 333.8282264480189, 339.0197988578472, 342.33443622064635, 344.0116960870189, 334.20760852215034, 310.1865995571152, 311.29477135087797, 309.9170465860754, 311.2049348220181, 315.7775267401781, 314.2999090583551, 308.0259704589844, 309.73465301302303, 305.4279223292006, 305.7676571266331, 307.2565365602179, 307.42640682231576, 311.2534996943835, 319.03759916204257, 320.03682194433105, 312.1428411798995, 313.12206619857136, 313.3519041886126, 315.1905133699127, 315.1605407767624, 322.1252310779889, 320.99608704699364, 327.05148353242305, 328.1506473629095, 330.55881685716054, 328.68023899273277, 320.45652908844465, 318.9076908942938, 326.49190584891824, 335.96471320306256, 335.2452633753773, 331.5281083288805, 335.2252997299445, 338.08311960198404, 338.2329798267915, 339.38215883516403, 345.0777868823867, 341.54046858042733, 338.6526982172852, 341.4106162504215, 342.72957782611303, 336.8340662766962, 339.242242058781, 332.22757755965046, 334.28600623706353, 335.95472418226797, 334.1261395753859, 338.4128797021117, 341.31068085777093, 338.3529049884302, 342.36986391397573, 347.88567631691365, 346.82648485257675, 347.5858902332743, 347.55592426812257, 345.7373007311796, 342.7995433114655, 344.9878739221836, 348.0955052942414, 351.4629664920778, 346.82647357876056, 347.51596323986246, 346.9164018744799, 351.16318692125066, 348.92488258303473, 343.5389607114824, 334.2460423923097, 354.23086122417476, 355.1101713190276, 345.5274631261878, 352.06247552420075, 353.60130744852154, 355.63977153592054, 359.3699951171875, 360.8299865722656, 357.1300048828125, 355.3599853515625, 356.4200134277344, 355.2799987792969, 354.3399963378906, 352.6000061035156, 354.3999938964844, 356.75, 359.5, 359.44000244140625, 351.7200012207031, 352.30999755859375, 349.489990234375], "low": [291.2273743215101, 293.49367698586644, 293.88303893959954, 295.14101840451826, 296.27918313969974, 293.70331943355427, 292.46534522760976, 273.30646750291004, 273.76568937543993, 279.39658636783633, 280.2452021564439, 288.731415705554, 293.2041545562896, 306.50254893905395, 309.64746332273324, 306.5524784780053, 307.6607033601006, 311.66419219260223, 315.2683481602765, 311.40462111444884, 316.8058620505433, 326.26051379908114, 328.46693898459324, 323.1555329592373, 321.69790886966683, 322.8160825257084, 318.83253944821104, 321.0988848522799, 333.4787732940009, 335.05623954341655, 336.8033935276282, 329.05596555313133, 299.51391784704816, 302.0697528778049, 300.8317850258591, 305.17474323415297, 308.7289684309838, 310.23649639106617, 304.3787172418207, 302.5601118273884, 300.3417907204876, 301.8206441260921, 304.06895604412364, 302.70998935431317, 305.5078652298664, 309.36495560467966, 310.414128770389, 306.7769230455749, 309.7346559194824, 307.9759840564, 308.5655420888632, 309.16509600423905, 315.2105022640386, 312.56249272275693, 314.49105054768256, 323.28434992058067, 323.8638919019602, 317.61863702881004, 314.6609142905026, 309.6647136196992, 316.26969271350265, 326.05223192854254, 331.08841829833887, 328.10071973533206, 330.4489301370513, 329.9293112319725, 332.27751370444776, 332.79713514970183, 338.49279419124963, 335.2452641927524, 334.0461823397974, 334.2760223283369, 337.783354370688, 328.4504521039351, 329.889363071148, 325.5626282990537, 330.35896694678166, 331.3981887996071, 330.3689844542406, 332.5273370215204, 335.64497221241027, 330.44893727450153, 337.343684148592, 340.4812983743703, 341.460566647442, 341.34063573898095, 340.2014965061716, 339.8617602211514, 338.4428681001418, 338.5727347969527, 342.0201347377777, 345.48749571829785, 340.7710769804186, 342.1300711999012, 343.25917701102946, 347.0363175393685, 334.09615339970134, 335.5650389718948, 325.0829909815337, 340.7311083485066, 341.8002776337209, 338.043129266817, 344.5182201560166, 346.1969300803513, 349.0647504618961, 354.4100036621094, 355.75, 351.30999755859375, 349.6700134277344, 351.4700012207031, 346.4700012207031, 340.55999755859375, 345.44000244140625, 345.8800048828125, 345.1300048828125, 355.6400146484375, 352.1099853515625, 348.45001220703125, 349.4599914550781, 343.7200012207031], "open": [293.6434361635903, 294.7716017629297, 300.36254402276194, 297.6269742455615, 296.8282798126857, 297.0578909159311, 294.88140698553, 286.9343455423052, 274.55441787058106, 286.2654441006492, 280.71444184786424, 292.96453579986587, 293.6434440790786, 306.8619509841179, 314.7791496959452, 311.40461972326744, 310.0069018352957, 314.2100481410006, 316.5063292687618, 313.2516296841028, 317.10536378117007, 327.4785382633982, 331.44212161930346, 332.96962244127945, 322.6064380548673, 327.3387412636973, 321.20868783143754, 321.26862281286765, 333.9979502327292, 339.4790543829798, 339.17954205776226, 332.56028809132084, 304.316121892412, 309.0783672474362, 302.2395040894955, 308.85873638012015, 313.8306741200706, 310.94536791092236, 306.59703297777077, 307.5163373532009, 304.8683499651965, 303.9790077180794, 305.7676775616741, 305.9774955652461, 307.34646459918287, 309.90455417132193, 317.2189557480575, 311.81307464410474, 311.23351704168635, 310.5540422769518, 310.06440326577365, 310.31421682009085, 316.6094331950915, 319.357348082891, 316.739342223188, 326.6218102763626, 324.6233245998199, 328.06071463244626, 316.8592561956545, 315.2504659565846, 316.42957488938026, 327.20138314216535, 334.5358109987695, 329.8893692891747, 332.277527302605, 334.51582272240245, 337.653433629691, 335.0254531043738, 339.88175343055997, 340.821014036601, 336.4643584578484, 335.78488568878873, 340.1115719192743, 336.71416226383695, 330.54883514552023, 329.74944950658386, 333.0069793075774, 332.5673138952144, 332.0277278216737, 336.7041560561549, 336.56428714839717, 331.448178051873, 337.9632085360472, 344.40833787036837, 344.34835669602046, 346.6865796849774, 345.8272267961948, 340.52126277782884, 339.60196058259004, 339.1023311823285, 344.6781188857333, 348.85493222912936, 343.6588974295357, 342.90947780196194, 346.65662001147757, 347.7357982969248, 346.45675669200665, 342.40984426922995, 325.3328011776416, 341.31068508548856, 353.6213124070946, 338.4728259596513, 344.7380543379794, 351.083231821072, 349.28458464206363, 357.80999755859375, 357.9599914550781, 357.1300048828125, 352.8299865722656, 351.94000244140625, 352.9100036621094, 352.8699951171875, 347.8699951171875, 348.05999755859375, 353.4800109863281, 358.2099914550781, 359.04998779296875, 350.989990234375, 352.07000732421875, 349.489990234375]};
+function draw() {
+  const T = plotTheme();
+  // 悬浮框附加当日涨跌幅(相对前一交易日收盘)
+  const pct = K.close.map((c, i) => {
+    if (i === 0 || !K.close[i-1]) return '涨跌幅 —';
+    const p = (c / K.close[i-1] - 1) * 100;
+    return '涨跌幅 ' + (p >= 0 ? '+' : '') + p.toFixed(2) + '%';
+  });
+  Plotly.newPlot('kline', [{
+    type: 'candlestick', x: K.dates,
+    open: K.open, high: K.high, low: K.low, close: K.close,
+    increasing: { line: { color: T.up, width: 1 }, fillcolor: T.up },
+    decreasing: { line: { color: T.down, width: 1 }, fillcolor: T.down },
+    text: pct, hoverinfo: 'x+y+text',
+    name: '日K',
+  }], {
+    ...T.base,
+    xaxis: { ...T.base.xaxis, rangeslider: { visible: false }, type: 'category', nticks: 10 },
+    yaxis: T.base.yaxis,
+    showlegend: false, dragmode: 'pan',
+  }, { displayModeBar: false, responsive: true });
+}
+draw();
+registerChart(draw);
+</script>
+
+  <footer class="site">
+  <div class="neon-line">富贵在天，生死有命！</div>
+  <div class="footer-note">本系统输出为量化研究参考,不构成投资建议。数据来源: AKShare(新浪/东财)。</div>
+</footer>
+</div>
+<script>
+// 暗色模式（全局函数）
+function toggleDark() {
+  var isDark = document.body.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('aladdin-dark', isDark ? '1' : '0');
+  document.querySelector('#dark-toggle .icon-moon').style.display = isDark ? 'none' : 'inline';
+  document.querySelector('#dark-toggle .icon-sun').style.display = isDark ? 'inline' : 'none';
+  // 图表跟着重绘:设计 token 定义在 body.dark 上,不重画图表就停在旧模式的颜色
+  (window.__chartRedraws || []).forEach(function(fn){ try { fn(); } catch(e){} });
+}
+if (localStorage.getItem('aladdin-dark') === '1') {
+  document.documentElement.classList.add('dark');
+  document.body.classList.add('dark');
+  var m = document.querySelector('#dark-toggle .icon-moon');
+  var s = document.querySelector('#dark-toggle .icon-sun');
+  if(m) m.style.display = 'none';
+  if(s) s.style.display = 'inline';
+}
+
+
+
+
+// 更新按钮轮询
+(function(){
+  const bar = document.getElementById('update-bar');
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  let pollTimer = null;
+  const IDLE_HTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8)"></span>立即更新';
+
+  async function poll(){
+    try {
+      const st = await (await fetch('/api/refresh/status')).json();
+      if (st.running){
+        if (bar) bar.style.display = 'block';
+        if (st.stale === true){
+          // 僵死(超过 45 分钟,看门狗已允许新运行接管):不能继续把按钮置灰 ——
+          // 否则页面永远显示"更新中…",用户什么也做不了,只能干等。
+          // 恢复可用并给出提示,但仍保持 10s 轮询,直到这一轮 running 真正结束。
+          btn.disabled = false;
+          btn.innerHTML = IDLE_HTML;
+          btn.title = '上次运行疑似僵死(超过45分钟),可重新触发';
+          pollTimer = setTimeout(poll, 10000);
+        } else {
+          btn.disabled = true;
+          btn.innerHTML = '⏳ 更新中…';
+          pollTimer = setTimeout(poll, 5000);
+        }
+      } else {
+        if (bar) bar.style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = IDLE_HTML;
+        if (st.ok === false) { btn.title = '上次失败: ' + (st.error || ''); showToast('❌ 更新失败', 4000); }
+        pollTimer = null;
+        if (btn.dataset.wasRunning === 'true') { showToast('✅ 更新完成', 2000); setTimeout(() => location.reload(), 2500); }
+        btn.dataset.wasRunning = 'false';
+      }
+    } catch (e) { pollTimer = setTimeout(poll, 10000); }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.dataset.wasRunning = 'true';
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 启动中…';
+    if (bar) bar.style.display = 'block';
+    try {
+      await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({skip_fetch: 'smart'}) });
+    } catch (e) {
+      btn.title = '启动请求失败: ' + (e && e.message ? e.message : '网络错误');
+    }
+    poll();  // 无论启动请求成败都要恢复轮询,否则按钮永远停在「启动中…」
+  });
+
+  function showToast(msg, duration) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+      background:'var(--surface)',color:'var(--ink)',padding:'10px 24px',borderRadius:'12px',
+      fontSize:'14px',fontWeight:'600',zIndex:'99999',boxShadow:'0 8px 32px rgba(0,0,0,.15)',
+      animation:'toastIn .3s ease'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(() => t.remove(), 300); }, duration);
+  }
+
+  window.addEventListener('beforeunload', () => { if (pollTimer) clearTimeout(pollTimer); });
+  poll();
+})();
+</script>
+</body>
+</html>
